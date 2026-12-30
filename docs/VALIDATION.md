@@ -1,5 +1,25 @@
 # 1.1.84 归档验收
 
+## GitHub 与本机构建复验
+
+本地命令及环境要求见[同事构建说明](ACTIONS.md)。请使用 `main`，历史标签 `v1.1.84` 留作初次归档。下表记录实际执行的代码版本。
+
+| 构建位置 | 代码 | 结果 |
+|---|---|---|
+| [GitHub Actions 整盘任务](https://github.com/miandui123/MINIAI-S900/actions/runs/52689721265) | `0f91393` | TF 和 SSD 配套 eMMC 两个任务均通过。候选附件加密保存在私有 Releases |
+| [GitHub Actions 桌面任务](https://github.com/miandui123/MINIAI-S900/actions/runs/52692768063) | `a4917b4` | 38 项单元测试、ARM64 编译和按键模拟通过 |
+| WSL 2 Ubuntu 22.04 | `a4917b4` | `bash build.sh desktop` 生成 12,626,629 字节的升级包，与原签名包逐字节一致 |
+| WSL 2 Ubuntu 22.04 | `a4917b4` | `bash build.sh` 生成 20 GiB TF，回读、模拟首启和扩容通过 |
+| WSL 2 Ubuntu 22.04 | `a4917b4` | `bash build.sh ssd` 生成 20 GiB SSD 和配对的 3 GiB eMMC，六个文件系统、配对标识、模拟首启和两种容量扩容均通过 |
+
+### 本地复验过程
+
+- 以本机已有的 GitHub 账号和 WSL root 用户测试，使用独立 HOME 和新克隆，通过已登录的 Windows GitHub CLI 获取授权。首次联网测试从 GitHub 获取了全部依赖。中断重试时复用了已校验的 24 个文件，补齐其余 138 个。构建器已验证完整底包，随后 WSL 在整盘检查完成前停止，临时目录丢失。
+- 再次克隆到持久目录，核对 GitHub Release 的全部 162 个附件与仓库清单。复测用校验一致的 160 个加密分片恢复缓存，通过 GitHub 重新获取另两个文件。SSD 和桌面构建复用了缓存，分别取得新的授权。
+- 在三个输出目录中分别执行 `sha256sum -c SHA256SUMS`，全部通过。整盘摘要会受写入时间和配对标识影响，签名升级包摘要固定。测试未烧录或启动实体设备。
+
+## 初次归档
+
 本次以 19 号的 SSD 桌面为运行基准。只读采集了程序文件。没有在设备上安装、重启、发版或写入用户介质。
 
 | 检查对象 | 验收内容 |
