@@ -1,0 +1,3 @@
+[D-BUS Service]
+Name=cn.tsingwin.S800.OpenLink
+Exec=/usr/bin/python3 -IB /opt/s800-office/open-link.py

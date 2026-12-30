@@ -1,0 +1,92 @@
+#!/bin/sh
+# Invoked only by OpenWrt preinit after failsafe and stock root discovery.
+set -u
+umask 077
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+ctl=/etc/miniai-nvme
+lo=/mnt/.mn-ro
+rw=/mnt/.mn-rw
+next=/mnt/.mn-system
+mode=
+case "$#" in
+  0) ;;
+  1) [ "$1" = --sandbox ] && [ "$(readlink /proc/self/ns/mnt)" != "$(readlink /proc/1/ns/mnt)" ] || exit 2
+     mode=--sandbox ;;
+  *) exit 2 ;;
+esac
+note() {
+    if [ -n "$mode" ]; then echo "$*"; else echo "<5>MINIAI: $*" >/dev/kmsg; fi
+}
+fail() {
+    note "NVMe unavailable ($1); maintenance only"
+    for dst in "$next" "$rw" "$lo"; do
+        umount -l "$dst" >/dev/null 2>&1 || :
+    done
+    echo "$1" >"$ctl/last-failure"
+    rm -f "$ctl/attempt" "$ctl/retrying" "$ctl/timed-out"
+    sync
+    exit 1
+}
+[ -f "$ctl/enabled" ] && [ ! -e "$ctl/disabled" ] || exit 0
+# Interrupted startup: retry a verified SSD once. A real health timeout or
+# two unsuccessful attempts must not loop. Maintenance never runs the old desktop.
+if [ -f "$ctl/attempt" ]; then
+    if [ -f "$ctl/retrying" ] || [ -f "$ctl/timed-out" ]; then
+        note 'SSD startup failed repeatedly or timed out; maintenance only'
+        mv -f "$ctl/attempt" "$ctl/last-unconfirmed" || exit 1
+        rm -f "$ctl/retrying" "$ctl/timed-out"
+        sync
+        exit 0
+    fi
+    mv -f "$ctl/attempt" "$ctl/retrying" || exit 1
+    sync
+    note 'interrupted startup; retrying validated SSD'
+else
+    rm -f "$ctl/retrying" "$ctl/timed-out"
+fi
+[ -r "$ctl/targets" ] || exit 0
+. "$ctl/targets"
+grep -qw 'root=/dev/mmcblk2p8' /proc/cmdline || exit 0
+grep -qw 'data=/dev/mmcblk2p9' /proc/cmdline || exit 0
+if [ ! -b /dev/nvme0n1p3 ]; then
+    sleep 1
+    for retry in 1 2 3 4 5; do
+        [ ! -b /dev/nvme0n1p3 ] || break
+        sleep 1
+    done
+    [ -b /dev/nvme0n1p3 ] || fail 'NVMe absent' 
+fi
+for mp in "$next" "$rw" "$lo"; do
+    [ -d "$mp" ] && [ ! -L "$mp" ] && ! mountpoint -q "$mp" || exit 1
+done
+# An unacknowledged attempt prevents a reboot loop even if access to the disk stalls.
+cat /proc/sys/kernel/random/boot_id >"$ctl/attempt" || exit 1
+fsync "$ctl/attempt" || exit 1
+sync
+[ "$(sha256sum /sys/class/nvme/nvme0/serial | cut -d' ' -f1)" = "$drive" ] || fail 'drive identity'
+for i in 1 2 3; do
+    case "$i" in
+        1) uuid=$ro_id ;;
+        2) uuid=$rw_id ;;
+        3) uuid=$opt_id ;;
+    esac
+    [ "$(/usr/sbin/blkid -p -s UUID -o value "/dev/nvme0n1p$i")" = "$uuid" ] || fail "UUID p$i"
+done
+mount -n -t ext4 -o ro,noatime /dev/nvme0n1p1 "$lo" || fail 'base mount'
+mount -n -t ext4 -o rw,noatime,errors=remount-ro /dev/nvme0n1p2 "$rw" || fail 'settings mount'
+[ -d "$rw/root" ] && [ -d "$rw/work" ] || fail 'overlay directories'
+mount -n -t overlay -o "noatime,lowerdir=$lo,upperdir=$rw/root,workdir=$rw/work" overlay "$next" || fail 'root mount'
+mount -n -t ext4 -o rw,noatime,errors=remount-ro /dev/nvme0n1p3 "$next/opt" || fail 'desktop mount'
+[ "$(cat "$next/opt/.miniai-medium")" = NVME ] || fail 'desktop identity'
+[ -x "$next/opt/m6-desktop/system/usr/local/libexec/m6-init.py" ] || fail 'desktop files'
+[ -x "$next/sbin/procd" ] && [ -x "$next/etc/rc.d/S99miniai-nvme-ok" ] || fail 'system files'
+[ -d "$next/lib/modules/$(uname -r)" ] || fail 'kernel modules'
+[ "$(cat "$next/etc/miniai-nvme-id")" = "$rw_id" ] || fail 'system identity'
+[ "$(cat "$next/opt/.miniai-nvme-id")" = "$opt_id" ] || fail 'application identity'
+# Check an actual write on both SSD filesystems, with no changes to user data.
+for mp in "$next/etc" "$next/opt"; do
+    f=$(mktemp "$mp/.miniai-boot.XXXXXX") || fail 'read-only SSD'
+    echo ok >"$f" && fsync "$f" && rm -f "$f" || fail 'SSD write error'
+done
+/usr/libexec/miniai-switch $mode || fail 'handover'
+exit 0

@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=MINIAI 上手指南
+Name[zh_CN]=MINIAI 上手指南
+GenericName=桌面帮助
+Comment=新手使用指南 说明书 教程 帮助 常见问题 桌面操作 分屏 快捷键 zhinan bangzhu jiaocheng help guide
+Icon=/opt/m6-shell/icons/info.svg
+TryExec=/usr/bin/firefox
+Exec=/usr/bin/firefox --new-tab file:///opt/s800-desktop-v11/guide.html
+Terminal=false
+StartupNotify=false
+Categories=Utility;Documentation;

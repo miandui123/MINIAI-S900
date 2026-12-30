@@ -1,0 +1,84 @@
+#!/bin/sh
+set -eu
+umask 077
+export IBUS_ADDRESS=unix:path="$XDG_RUNTIME_DIR/ibus-r5s"
+run="$XDG_RUNTIME_DIR/m6-sogou"
+pref="$HOME/.config/m6-input-method"
+engine(){ ibus engine 2>/dev/null || :; }
+select_engine(){
+    gdbus call --address "$IBUS_ADDRESS" --dest org.freedesktop.IBus \
+        --object-path /org/freedesktop/IBus --method org.freedesktop.IBus.SetGlobalEngine "$1" >/dev/null 2>&1
+}
+available(){
+    test -s "$run/ready" && test -f "$run/fcitx/service-ready" && test -S "$run/fcitx/bus" &&
+        kill -0 "$(cat "$run/ready")" 2>/dev/null
+}
+start_sogou(){
+    mkdir -p "$run"
+    nohup /opt/sogou/daemon.py </dev/null >/dev/null 2>&1 &
+}
+chinese(){
+    if [ "$(cat "$pref" 2>/dev/null || :)" != libpinyin ]; then
+        if available && select_engine m6-sogou; then return; fi
+        start_sogou
+        return
+    fi
+    select_engine libpinyin
+}
+case "${1:-status}" in
+    status)
+        case "$(engine)" in
+            m6-sogou) printf '搜\n' ;;
+            libpinyin) printf '中\n' ;;
+            xkb:*) printf '英\n' ;;
+            *) printf '⌨\n' ;;
+        esac ;;
+    start)
+        mkdir -p "$run"; rm -f "$run/english"
+        if [ ! -S "$XDG_RUNTIME_DIR/ibus-r5s" ] || ! gdbus call --address "$IBUS_ADDRESS" --dest org.freedesktop.DBus --object-path /org/freedesktop/DBus --method org.freedesktop.DBus.NameHasOwner org.freedesktop.IBus >/dev/null 2>&1; then
+            ibus-daemon --daemonize --panel=/opt/sogou/ibus-panel --address="$IBUS_ADDRESS"
+        fi
+        # Prepare in parallel with the IM engine. Never interrupt a running manager.
+        if [ -S /tmp/.X11-unix/X0 ] && [ -s "$XDG_RUNTIME_DIR/session-bus" ] &&
+           [ ! -s "$XDG_RUNTIME_DIR/m6-shell.ready" ] &&
+           [ -f /opt/s800-desktop-v11/files.py ]; then
+            DISPLAY="${DISPLAY:-:0}" GTK_IM_MODULE=ibus GDK_BACKEND=x11 \
+                /usr/bin/python3 -IB /opt/s800-desktop-v11/files.py prime </dev/null >/dev/null 2>&1 &
+            wait_files=yes
+        fi
+        for n in $(seq 1 30); do
+            if select_engine libpinyin; then break; fi
+            sleep .1
+        done
+        if [ "$(cat "$pref")" = libpinyin ]; then select_engine libpinyin; else start_sogou; fi
+        if [ "${wait_files:-}" = yes ]; then
+            gdbus wait --session --timeout 9 org.xfce.Thunar >/dev/null 2>&1 || :
+        fi ;;
+    toggle)
+        case "$(engine)" in
+            libpinyin|m6-sogou) touch "$run/english"; select_engine xkb:us::eng ;;
+            *) rm -f "$run/english"; chinese ;;
+        esac ;;
+    sogou)
+        rm -f "$run/english"
+        mkdir -p "$HOME/.config"
+        printf 'm6-sogou\n' > "$pref"
+        if ! available; then
+            start_sogou
+            for n in $(seq 1 110); do available && break; sleep .1; done
+        fi
+        if ! available || ! select_engine m6-sogou; then
+            select_engine libpinyin || :
+            notify-send '输入法' '搜狗尚未就绪，当前使用系统拼音。' || :
+            exit 1
+        fi ;;
+    pinyin)
+        mkdir -p "$HOME/.config"
+        printf 'libpinyin\n' > "$pref"
+        select_engine libpinyin ;;
+    english) touch "$run/english"; select_engine xkb:us::eng ;;
+    settings)
+        if ! available; then "$0" sogou; fi
+        exec /opt/sogou/box settings </dev/null >/dev/null 2>&1 ;;
+    *) exit 2 ;;
+esac

@@ -1,0 +1,86 @@
+<?xml version='1.0' encoding='utf-8'?>
+<openbox_menu>
+  <menu id="m6-snap" label="分屏布局      Win+Z" icon="/opt/m6-shell/icons/tiles.svg">
+    <separator label="分屏布局" />
+    <item label="_1    左半屏" icon="/opt/m6-shell/icons/snap-left.svg">
+      <action name="SnapToEdge" direction="left" />
+    </item>
+    <item label="_2    右半屏" icon="/opt/m6-shell/icons/snap-right.svg">
+      <action name="SnapToEdge" direction="right" />
+    </item>
+    <separator />
+    <item label="_3    左上角" icon="/opt/m6-shell/icons/snap-up-left.svg">
+      <action name="SnapToEdge" direction="up-left" />
+    </item>
+    <item label="_4    右上角" icon="/opt/m6-shell/icons/snap-up-right.svg">
+      <action name="SnapToEdge" direction="up-right" />
+    </item>
+    <item label="_5    左下角" icon="/opt/m6-shell/icons/snap-down-left.svg">
+      <action name="SnapToEdge" direction="down-left" />
+    </item>
+    <item label="_6    右下角" icon="/opt/m6-shell/icons/snap-down-right.svg">
+      <action name="SnapToEdge" direction="down-right" />
+    </item>
+    <menu id="m6-thirds" label="_7    三栏与宽屏" icon="/opt/m6-shell/icons/snap-thirdcenter.svg">
+      <item label="_1    左侧三分之一" icon="/opt/m6-shell/icons/snap-thirdleft.svg">
+        <action name="SnapToRegion" region="m6-left" />
+      </item>
+      <item label="_2    中间三分之一" icon="/opt/m6-shell/icons/snap-thirdcenter.svg">
+        <action name="SnapToRegion" region="m6-center" />
+      </item>
+      <item label="_3    右侧三分之一" icon="/opt/m6-shell/icons/snap-thirdright.svg">
+        <action name="SnapToRegion" region="m6-right" />
+      </item>
+      <item label="_4    左侧三分之二" icon="/opt/m6-shell/icons/snap-thirdwideleft.svg">
+        <action name="SnapToRegion" region="m6-wideleft" />
+      </item>
+      <item label="_5    右侧三分之二" icon="/opt/m6-shell/icons/snap-thirdwideright.svg">
+        <action name="SnapToRegion" region="m6-wideright" />
+      </item>
+    </menu>
+    <separator />
+    <item label="_8    最大化" icon="/opt/m6-shell/icons/max.svg">
+      <action name="Maximize" />
+    </item>
+    <item label="_9    还原窗口" icon="/opt/m6-shell/icons/windows.svg">
+      <action name="UnSnap" />
+    </item>
+  </menu>
+  <menu id="client-menu" label="窗口">
+    <item label="还原" icon="/opt/m6-shell/icons/windows.svg">
+      <action name="UnSnap" />
+    </item>
+    <item label="最小化" icon="/opt/m6-shell/icons/min.svg">
+      <action name="Iconify" />
+    </item>
+    <item label="最大化 / 还原" icon="/opt/m6-shell/icons/max.svg">
+      <action name="ToggleMaximize" />
+    </item>
+    <menu id="m6-snap" />
+    <separator />
+    <item label="保持置顶 / 取消置顶" icon="/opt/m6-shell/icons/pin.svg">
+      <action name="ToggleAlwaysOnTop" />
+    </item>
+    <item label="全屏 / 退出全屏" icon="/opt/m6-shell/icons/screen.svg">
+      <action name="ToggleFullscreen" />
+    </item>
+    <menu id="m6-window-more" label="更多窗口操作" icon="/opt/m6-shell/icons/more.svg">
+      <item label="移动" icon="/opt/m6-shell/icons/open.svg">
+        <action name="Move" />
+      </item>
+      <item label="调整大小" icon="/opt/m6-shell/icons/tiles.svg">
+        <action name="Resize" />
+      </item>
+      <item label="移到最下层" icon="/opt/m6-shell/icons/down.svg">
+        <action name="Lower" />
+      </item>
+      <item label="切换标题栏" icon="/opt/m6-shell/icons/view.svg">
+        <action name="ToggleDecorations" />
+      </item>
+    </menu>
+    <separator />
+    <item label="关闭                         Alt+F4" icon="/opt/m6-shell/icons/close.svg">
+      <action name="Close" />
+    </item>
+  </menu>
+</openbox_menu>

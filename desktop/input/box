@@ -1,0 +1,125 @@
+#!/usr/bin/python3 -IB
+"""Start only the private Sogou desktop with local raster buffers.
+Qt 5.9.2 probes SysV SHM directly even though Xwayland lives in another
+IPC namespace. Reject shmget in this sandbox. Use the ordinary Qt pixmap
+path without weakening the existing isolation or changing the display server.
+"""
+import ctypes as C
+import errno
+import os
+import sys
+
+
+def limit():
+    lib = C.CDLL('libseccomp.so.2')
+    ptr = C.c_void_p
+    code = C.c_uint32
+    lib.seccomp_init.argtypes = [code]
+    lib.seccomp_init.restype = ptr
+    lib.seccomp_release.argtypes = [ptr]
+    lib.seccomp_release.restype = None
+    lib.seccomp_syscall_resolve_name.argtypes = [C.c_char_p]
+    lib.seccomp_rule_add.argtypes = [ptr,code,C.c_int,C.c_uint]
+    lib.seccomp_export_bpf.argtypes = [ptr,C.c_int]
+    nr = lib.seccomp_syscall_resolve_name(b'shmget')
+    if nr < 0:
+        raise RuntimeError('No shmget number')
+    ctx = lib.seccomp_init(0x7fff0000)  # SCMP_ACT_ALLOW
+    if not ctx:
+        raise RuntimeError('No seccomp context')
+    fd = None
+    try:
+        if lib.seccomp_rule_add(ctx, 0x00050000 | errno.ENOSYS, nr, 0):
+            raise RuntimeError('Cannot apply private IPC limit')
+        fd = os.memfd_create('sg-local-raster', os.MFD_CLOEXEC)
+        if lib.seccomp_export_bpf(ctx, fd) or os.fstat(fd).st_size <= 0:
+            raise RuntimeError('Cannot export filter')
+        os.lseek(fd, 0, os.SEEK_SET)
+        return fd
+    except BaseException:
+        if fd is not None:
+            os.close(fd)
+        raise
+    finally:
+        lib.seccomp_release(ctx)
+
+
+# Original launch recipe. Freeze all the existing mounts and namespaces.
+LAUNCH = r'''#!/bin/sh
+set -eu
+[ "$(id -u)" = 1000 ] || exit 1
+umask 077
+dst=/opt/sogou/runtime
+data="$HOME/.local/share/m6-sogou"
+run="$XDG_RUNTIME_DIR/m6-sogou/fcitx"
+case "${1:-run}" in
+ run) program=/usr/local/bin/sg-session; parent_flag=--die-with-parent ;;
+ settings) program=/opt/sogoupinyin/files/bin/sogoupinyin-configtool; parent_flag= ;;
+ *) exit 2 ;;
+esac
+mkdir -p "$data/profile/.config/fcitx" "$run"
+if ! [ -s "$data/profile/.config/fcitx/profile" ]; then
+ cat >"$data/profile/.config/fcitx/profile" <<'EOF'
+[Profile]
+IMName=sogoupinyin
+EnabledIMList=fcitx-keyboard-us:True,sogoupinyin:True
+PreeditStringInClientWindow=True
+EOF
+fi
+display=${DISPLAY:-:0}
+number=${display#:}
+number=${number%%.*}
+case "$number" in ''|*[!0-9]*) exit 2 ;; esac
+socket="/tmp/.X11-unix/X$number"
+[ -S "$socket" ] || exit 3
+mkdir -p "$run/logs" "$data/profile/.config/sogoupinyin/log"
+# The daemon prepares two private, per-session files on tmpfs. Bind only
+# these files. The profile, dictionaries and Sogou preferences stay put.
+set --
+if [ "${M6_FC_VOLATILE:-}" = "1" ] && [ "$program" = /usr/local/bin/sg-session ]; then
+ volatile="$XDG_RUNTIME_DIR/m6-sogou/fc-prefs"
+ set -- --bind "$volatile/config" /home/m6/.config/fcitx/config \
+        --bind "$volatile/fcitx-chttrans.config" /home/m6/.config/fcitx/conf/fcitx-chttrans.config
+fi
+exec bwrap $parent_flag --unshare-net --unshare-pid --unshare-ipc --new-session \
+ --ro-bind "$dst" / --dev /dev --proc /proc --ro-bind /sys /sys \
+ --tmpfs /run --perms 1777 --tmpfs /tmp --chmod 1777 /tmp \
+ --ro-bind "$socket" /tmp/.X11-unix/X0 \
+ --bind "$run" /run/user/1000 --bind "$data/profile" /home/m6 "$@" \
+ --bind "$run/logs" /home/m6/.config/sogoupinyin/log \
+ --ro-bind /usr/share/fonts /usr/share/fonts/m6 \
+ --ro-bind "$dst/usr/lib/aarch64-linux-gnu/libpango-1.0.so.0" /opt/sogoupinyin/files/lib/libpango-1.0.so.0 \
+ --ro-bind "$dst/usr/lib/aarch64-linux-gnu/libpangoft2-1.0.so.0" /opt/sogoupinyin/files/lib/libpangoft2-1.0.so.0 \
+ --ro-bind "$dst/usr/lib/aarch64-linux-gnu/libharfbuzz.so.0" /opt/sogoupinyin/files/lib/qt5/lib/libharfbuzz.so.0 \
+ --clearenv --setenv XMODIFIERS @im=fcitx --setenv HOME /home/m6 --setenv USER m6 --setenv LOGNAME m6 \
+ --setenv DISPLAY :0 --setenv XDG_RUNTIME_DIR /run/user/1000 \
+ --setenv XDG_SESSION_TYPE x11 --setenv DBUS_SESSION_BUS_ADDRESS unix:path=/run/user/1000/bus \
+ --setenv LANG zh_CN.UTF-8 --setenv LANGUAGE zh_CN:zh --setenv TZ Asia/Shanghai \
+ --setenv QT_X11_NO_MITSHM 1 --setenv QT_QPA_PLATFORM xcb --setenv QT_QUICK_BACKEND software \
+ --setenv PATH /usr/local/bin:/usr/bin:/bin:/opt/sogoupinyin/files/bin \
+ --chdir /home/m6 -- "$program"
+'''
+
+def program(fd):
+    original = 'exec bwrap $parent_flag '
+    if LAUNCH.count(original) != 1 or type(fd) is not int or fd < 3:
+        raise ValueError('Invalid launcher or filter descriptor')
+    return LAUNCH.replace(original, f'exec /usr/bin/bwrap --seccomp {fd} $parent_flag ')
+
+
+def main(argv):
+    if os.getuid() != 1000 or os.geteuid() != 1000:
+        return 1
+    if argv not in ([], ['run'], ['settings']):
+        return 2
+    fd = limit()
+    try:
+        script = program(fd)
+        os.set_inheritable(fd, True)
+        os.execv('/bin/sh', ['/bin/sh', '-c', script, '/opt/sogou/box', *argv])
+    finally:
+        os.close(fd)
+
+
+if __name__ == '__main__':
+    raise SystemExit(main(sys.argv[1:]))

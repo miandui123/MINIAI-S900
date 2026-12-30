@@ -1,0 +1,26 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=搜狗输入法
+Name[zh_CN]=搜狗输入法
+GenericName=中文输入法
+Comment=切换搜狗拼音、系统拼音与英文键盘，设置词库和外观
+Exec=/opt/sogou/chooser.py
+Icon=/opt/sogou/runtime/usr/share/icons/hicolor/128x128/apps/fcitx-sogoupinyin.png
+Terminal=false
+StartupNotify=false
+Keywords=输入法;搜狗;拼音;Sogou;Pinyin;中文;
+Categories=Settings;DesktopSettings;Utility;
+Actions=Sogou;Config;Fallback;
+
+[Desktop Action Sogou]
+Name=使用搜狗拼音
+Exec=/usr/local/bin/r5s-input sogou
+
+[Desktop Action Config]
+Name=搜狗属性设置
+Exec=/usr/local/bin/r5s-input settings
+
+[Desktop Action Fallback]
+Name=使用系统拼音
+Exec=/usr/local/bin/r5s-input pinyin

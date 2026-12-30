@@ -1,0 +1,52 @@
+#!/bin/sh
+set -eu
+cd /opt/m6-desktop
+A=system/opt/m6-accel
+test -d "$A"
+case "${1:-status}" in
+ cpu) rm -f "$A/active" "$A/starting"; echo '下次登录使用 CPU 合成。' ;;
+ gpu) test -x "$A/session/bin/labwc"
+      if ! cmp -s "$A/bin/r5s-session" system/usr/local/libexec/r5s-session; then
+          # The first-party UVC coldplug session is also a supported build.
+          echo '87192176f7777922b8aa3f6e8926378285b52423546130641592283a6ddb3082  system/opt/m6-accel/bin/r5s-session' | sha256sum -c -
+          echo '63de21b4dc7223ea7b2cdd5b14b2110b19e915f02698b6e32473fcab522acffb  system/usr/local/libexec/r5s-session' | sha256sum -c -
+          chroot system /usr/bin/python3 -IB /opt/s800-usb-av/desktop.py verify
+      fi
+      touch "$A/active"; echo '下次登录尝试使用 Mali-G610。' ;;
+ x11-gpu) test -x "$A/x11/bin/Xwayland"; test -x "$A/bin/xwayland-gles"; touch "$A/x11-gpu";echo '下次使用 GPU 桌面时为 X11 应用试用 GLES。' ;;
+ x11-cpu) rm -f "$A/x11-gpu";echo '下次登录使用系统原有的 X11 服务。' ;;
+ workbuddy-cpu) touch "$A/workbuddy-cpu";echo '下次打开 WorkBuddy 时关闭硬件加速。' ;;
+ workbuddy-gpu) rm -f "$A/workbuddy-cpu";echo '下次打开 WorkBuddy 时跟随桌面加速设置。' ;;
+ verify|restore)
+      (cd before-g610 && sha256sum -c desktop.sha256)
+      if [ "$1" = verify ];then
+        (cd "$A" && sha256sum -c before/release-core.sha256)
+        chroot system /usr/bin/python3 -IB /opt/m6-accel/bin/publish-media.py verify
+        for retired in "$A/web/native" "$A/web/root" system/opt/m6-shell/s800/s800-browser system/opt/m6-shell/s800/s800-ui.ja system/usr/local/share/applications/m6-browser.desktop; do
+          test ! -e "$retired" && test ! -L "$retired" || exit 1
+        done
+        test ! -x "$A/bin/m6-browser"
+        test -x system/usr/local/libexec/r5s-session
+      fi
+      chroot system /usr/bin/python3 -IB /opt/m6-accel/bin/deploy.py "$1"
+      if [ "$1" = restore ];then rm -f "$A/x11-gpu";echo '恢复已完成，重新登录后生效。';fi ;;
+ status)
+      if [ -e "$A/active" ];then echo 'GPU enabled';elif [ -e "$A/starting" ];then echo 'GPU startup in progress or previous startup failed';else echo 'CPU selected';fi
+      if [ -e "$A/x11-gpu" ];then echo 'Xwayland GLES selected (optional)';fi
+      if [ -e "$A/active" ] && [ ! -e "$A/workbuddy-cpu" ] && [ ! -e system/home/m6/.config/m6-graphics/workbuddy-cpu ];then
+        echo 'WorkBuddy 下次启动时请求 GPU 加速'
+      else
+        echo 'WorkBuddy 下次启动时使用兼容模式'
+      fi
+      for t in $(pidof labwc 2>/dev/null || :);do
+       if tr '\0' '\n' </proc/"$t"/environ |grep -qx 'WLR_DRM_DEVICES=/dev/dri/card0';then
+         if ls -l /proc/"$t"/fd |grep -q ' /dev/mali0$';then echo "HDMI compositor running on Mali-G610 (pid $t)";else echo "HDMI compositor running without Mali (pid $t)";fi
+         if grep -Fq '/opt/m6-accel/session/lib/libm6-display.so (deleted)' /proc/"$t"/maps;then
+           echo '视频颜色修正已安装，下次启动桌面时生效'
+         elif grep -Fq '/opt/m6-accel/session/lib/libm6-display.so' /proc/"$t"/maps;then
+           echo '当前桌面已加载视频颜色修正'
+         fi
+       fi
+      done ;;
+ *) echo 'm6-graphics status|cpu|gpu|verify|restore|workbuddy-cpu|workbuddy-gpu|x11-cpu|x11-gpu';exit 2 ;;
+esac

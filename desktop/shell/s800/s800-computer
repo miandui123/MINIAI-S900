@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+interface=local.m6.Desktop
+call() {
+    gdbus call --session --dest "$interface" --object-path /local/m6/Desktop \
+        --timeout 2 --method "org.gtk.Actions.$@"
+}
+if call List 2>/dev/null | grep -q "'computer'" &&
+   call Activate computer '[]' '{}' >/dev/null; then
+    exit 0
+fi
+exec thunar --window computer:///

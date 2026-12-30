@@ -1,0 +1,65 @@
+#!/bin/sh
+set -eu
+
+export PATH=/usr/local/bin:/usr/bin:/usr/sbin:/bin:/sbin
+export SEATD_SOCK=/run/seatd.sock SEATD_VTBOUND=1
+
+cleanup() {
+    trap - EXIT
+    for pid in "${storage_pid:-}" "${polkit_pid:-}" "${seat_pid:-}"; do
+        [ -z "$pid" ] || kill "$pid" 2>/dev/null || true
+    done
+    if [ -S /run/udev/control ]; then udevadm control --exit 2>/dev/null || true; fi
+    if [ -r /run/dbus/pid ]; then kill "$(cat /run/dbus/pid)" 2>/dev/null || true; fi
+}
+trap cleanup EXIT
+trap 'exit 0' HUP INT TERM
+install -d -m 0755 /run/dbus /run/user
+install -d -m 0700 -o m6 -g m6 /run/user/1000
+dbus-uuidgen --ensure=/var/lib/dbus/machine-id
+dbus-daemon --system --fork
+
+udevd --daemon
+for subsystem in drm input sound; do
+    udevadm trigger --action=add --subsystem-match="$subsystem"
+done
+for device in /sys/class/block/sd*; do
+    [ -e "$device" ] || continue
+    case "$(readlink -f "$device")" in
+        */usb[0-9]*/*) udevadm trigger --action=add --sysname-match="${device##*/}" ;;
+    esac
+done
+# Re-enumerate cameras connected before desktop udev started. Other video
+# devices on the SoC keep their original access permissions.
+for camera in /sys/class/video4linux/video[0-9]*; do
+    [ -c "/dev/${camera##*/}" ] || continue
+    [ "$(readlink -f "$camera/device/driver" 2>/dev/null || :)" = /sys/bus/usb/drivers/uvcvideo ] || continue
+    udevadm trigger --action=add --subsystem-match=video4linux --sysname-match="${camera##*/}" || :
+done
+udevadm settle --timeout=8 || true
+
+if [ "$1" != headless ]; then
+    seatd -g video &
+    seat_pid=$!
+    for attempt in 1 2 3 4 5; do
+        [ -S "$SEATD_SOCK" ] && break
+        sleep 0.2
+    done
+    test -S "$SEATD_SOCK"
+fi
+
+/usr/lib/polkit-1/polkitd --no-debug &
+polkit_pid=$!
+for attempt in 1 2 3 4 5; do
+    if dbus-send --system --print-reply --reply-timeout=500 --dest=org.freedesktop.DBus \
+        /org/freedesktop/DBus org.freedesktop.DBus.NameHasOwner \
+        string:org.freedesktop.PolicyKit1 | grep -q 'boolean true'; then
+        break
+    fi
+    sleep 0.2
+done
+/usr/libexec/udisks2/udisksd &
+storage_pid=$!
+
+export R5S_DRM_DEVICE=$1
+/opt/m6-accel/bin/guard.py

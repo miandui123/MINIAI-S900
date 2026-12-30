@@ -1,0 +1,18 @@
+#!/bin/sh
+set -eu
+directory="${XDG_PICTURES_DIR:-$HOME/图片}/截图"
+mkdir -p "$directory"
+capture=$(mktemp "$directory/.r5s-capture.XXXXXX")
+trap 'rm -f "$capture"' EXIT
+# The RGB888 path needs byte strides divisible by three. At widths
+# such as 1366 pixels, use the compositor's stride without 4-byte padding.
+tool=/opt/m6-accel/bin/m6-printscreen
+if wlr-randr 2>/dev/null | awk '/current/ {n++; w=$1+0} /Transform: / && $2!="normal" {rot=1} END {exit !(n==1 && w%4 && !rot)}';then
+    "$tool" >"$capture" || grim -t png "$capture"
+else
+    grim -t png "$capture" || "$tool" >"$capture"
+fi
+test -s "$capture"
+picture="$directory/截图-$(date +%Y%m%d-%H%M%S)-${capture##*.}.png"
+mv "$capture" "$picture"
+notify-send -a 'MINIAI 桌面' -t 3000 -i camera-photo '截图已保存' "${directory#"$HOME"/} / ${picture##*/}" || :

@@ -1,0 +1,189 @@
+{
+  "arch": "aarch64",
+  "model": "MINIAI-S800",
+  "packages": {
+    "capacity": {
+      "a5f73f3e62f52d57d12c28c5828c723bbe58ef0dcd166ec6ebb919c629420136": {
+        "minimum": "1.0.0"
+      }
+    },
+    "focus-timer": {
+      "7841faea67e6f87947b63f4eb8bbacfc11a3d086e6fcfded8ee488718b68426f": {
+        "minimum": "1.0.0"
+      }
+    },
+    "localsend-s800": {
+      "d8666f6e86965e3827114cfa8a71e40eec0c3949cfa855b63778d6f105c8aed8": {
+        "minimum": "1.0.0"
+      }
+    },
+    "s800-ai-album": {
+      "bac3e54c931facd51724d7350c815d60a733331b2bdb2bf114cddc30e9430995": {
+        "minimum": "1.0.0"
+      }
+    },
+    "s800-archive": {
+      "7d41ff6a9bcc60c1cb25f84fab0c775a340ea1eaaff52129f7df3d37368a5302": {
+        "minimum": "1.0.0"
+      }
+    },
+    "s800-calc": {
+      "2bd3c354929b0814429179c92e316d559842e850ad31514a2ece1ac11a4306dd": {
+        "minimum": "1.0.0"
+      }
+    },
+    "s800-codex": {
+      "5508d28fa216baaa68e60ef9ee0f666e57fb51d98ec00ccb9f430bcc884dff35": {
+        "minimum": "1.0.0"
+      }
+    },
+    "s800-ding": {
+      "2c6fe49a2c677b8c4cb82c6ffb48d1911144992767eedee767fd1c086b037b1f": {
+        "minimum": "1.0.0"
+      }
+    },
+    "s800-feishu": {
+      "5ae531613899e2c8d91b66432651634679476b05e085a0166e95d3aa6f947d27": {
+        "minimum": "1.0.0"
+      }
+    },
+    "s800-firefox": {
+      "0533aa073bfd8fd26391903ebf76a833bc726cf8c820b998e2fec3db103577bc": {
+        "minimum": "1.0.0"
+      }
+    },
+    "s800-gimp": {
+      "1bd715168e45eec019210cb507f9d329fa0e8b05a770c97548c8feee6e88010c": {
+        "minimum": "1.0.0"
+      }
+    },
+    "s800-keepassxc": {
+      "9f3a3a715f9039ee91013aae16532f73f83ac7dc64f178ad7bd16b3f48852f16": {
+        "minimum": "1.0.0"
+      }
+    },
+    "s800-libreoffice": {
+      "99baabe577278746fde9cd55bdf2bd709ed93ae1ed01f34f3308839b2b25535e": {
+        "minimum": "1.0.0"
+      }
+    },
+    "s800-mousepad": {
+      "e7d570cd310549208debdbb643f7027ef7b6832da4dd70e61e5384ed2f865a03": {
+        "minimum": "1.0.0"
+      }
+    },
+    "s800-netdisk": {
+      "bd5e802095bda891e1e38e9a0059b2e68c8e401bdbb992bf857eacc9e58e9bae": {
+        "minimum": "1.0.0"
+      }
+    },
+    "s800-office365": {
+      "4883b02a0400e49f28adaf4f8ca54de5d1ddd7a2e9a1b1c5910e32b2e90b3dbd": {
+        "minimum": "1.0.0"
+      }
+    },
+    "s800-papers": {
+      "87a8546e4eb10806e4c91931e185801166d61a40104d89a548d3f987c0692d9d": {
+        "minimum": "1.0.0"
+      }
+    },
+    "s800-pdfarranger": {
+      "7bea518b2529affec7b387bcac9ee42d50ef72ff89b8284472baffc50412a284": {
+        "minimum": "1.0.0"
+      }
+    },
+    "s800-pinta": {
+      "8d4c1c113ff19ccaec3ce85ea74dee7e27fc7537dcc868f032b9ea949b811939": {
+        "minimum": "1.0.0"
+      }
+    },
+    "s800-printer": {
+      "ec6a76e04c335ab1726190f902e486166aaae4e52142d3b00b533cbe7d7af13a": {
+        "minimum": "1.0.0"
+      }
+    },
+    "s800-qq": {
+      "5eb4a4a196d69d286de63a5b0cbb54c9de829d22a26cf7cd1d4d3779ef786b0b": {
+        "minimum": "1.0.0"
+      }
+    },
+    "s800-remmina": {
+      "19a8ebe9fbc5fc451fb5306feaaabfb37c8956388fdc943a5bf91f13bb7cf1b4": {
+        "minimum": "1.0.0"
+      }
+    },
+    "s800-ristretto": {
+      "4599ae50a086ac33ba3d9be8c2a003d00f3361b31684474b7cb7807fe15cbebc": {
+        "minimum": "1.0.0"
+      }
+    },
+    "s800-rustdesk": {
+      "9ce299188c992cf4696f8ceb833db9ce43136dd85ae233fe15d972e47838903f": {
+        "minimum": "1.0.0"
+      }
+    },
+    "s800-scan": {
+      "d0ca3bd3feb1a5052857f2fe4b6f903d7663f48661de1730be009aac259a2365": {
+        "minimum": "1.0.0"
+      }
+    },
+    "s800-share": {
+      "7cc888351b7aad7f12d0bd543767ea44b6c663d6246a58f5312bade77af5d2fe": {
+        "minimum": "1.0.0"
+      }
+    },
+    "s800-snip": {
+      "cf55c834c34743b545211bbcf52cb23e8a0f915e2d33f073be6e6d2132e4c501": {
+        "minimum": "1.0.0"
+      }
+    },
+    "s800-tasks": {
+      "1f5a5535ffa582f39f01c48be5446f5b3a92ae2a4f0536fee9d5aa7f21bced6e": {
+        "minimum": "1.0.0"
+      }
+    },
+    "s800-terminal": {
+      "1d84ff41a25e0255675578a54a2fd080a1b12f40e547d5eef6d538fb4c7da5f8": {
+        "minimum": "1.0.0"
+      }
+    },
+    "s800-thunar": {
+      "3cc0a42b839c713246cac5ccd4d3b1af9e91c102edd7dcc1aa9c2344e00bac0d": {
+        "minimum": "1.0.0"
+      }
+    },
+    "s800-thunderbird": {
+      "48ab6ff8bbc46e2da5aa61f3c205215b88a7fc1ff6f2be108e0ce0902642abb5": {
+        "minimum": "1.0.0"
+      }
+    },
+    "s800-tsingpaws": {
+      "7adb693347511c4fe7690daac7ba7ebf02500e4101a554555c44ad5ee2e9e156": {
+        "minimum": "1.0.0"
+      }
+    },
+    "s800-wechat": {
+      "e58f21e3728560b1e396a1f3d27771718d40ab2a70c7dc630e73c50f459360c4": {
+        "minimum": "1.0.0"
+      }
+    },
+    "s800-wemeet": {
+      "5c0dcf4b4f37c0c949e23d020ca349102c288c1da053bbb22a0f90a626b1ee9c": {
+        "minimum": "1.0.0"
+      }
+    },
+    "s800-workbuddy": {
+      "7f9e383342a1c35b9917e78921f3899e607e308b3f24b8a0cfed072f0037d170": {
+        "minimum": "1.0.0"
+      }
+    },
+    "s800-wps": {
+      "493f30f6151c3ae3c9d98cd2f0acb242beb00b49941871bd0834791ceced425a": {
+        "minimum": "1.0.0"
+      }
+    }
+  },
+  "runtime": "1.0.0",
+  "schema": 1,
+  "system": "OpenWrt 25.12.5"
+}

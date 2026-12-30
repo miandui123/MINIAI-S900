@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+t=/opt/m6-shell/thumbnail
+export LD_LIBRARY_PATH="$t/lib"
+export XDG_CONFIG_DIRS="$t/etc/xdg:/etc/xdg"
+exec "$t/lib/tumbler-1/tumblerd" "$@"

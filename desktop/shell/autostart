@@ -1,0 +1,16 @@
+#!/bin/sh
+umask 077
+printf '%s\n' "$DBUS_SESSION_BUS_ADDRESS" > "$XDG_RUNTIME_DIR/session-bus"
+printf '%s\n' "$WAYLAND_DISPLAY" > "$XDG_RUNTIME_DIR/display"
+umask 022
+dbus-update-activation-environment WAYLAND_DISPLAY XDG_RUNTIME_DIR HOME XDG_CURRENT_DESKTOP GDK_BACKEND GTK_IM_MODULE IBUS_ADDRESS XDG_SESSION_TYPE MOZ_ENABLE_WAYLAND GSK_RENDERER LANGUAGE LANG
+mako &
+/usr/local/bin/r5s-display-settings --watch &
+/usr/local/bin/r5s-input start
+if [ -x /opt/m6-shell/bin/m6-session ] && [ -x /opt/m6-shell/bin/xfdesktop-m6 ] && [ -x /opt/m6-shell/shell.py ]; then
+    /opt/m6-shell/bin/m6-session panel </dev/null >/dev/null 2>&1 &
+    /opt/m6-shell/bin/m6-session desktop </dev/null >/dev/null 2>&1 &
+else
+    xfce4-panel &
+    (sleep 1; exec xfdesktop) &
+fi

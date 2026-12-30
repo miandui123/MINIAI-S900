@@ -1,0 +1,17 @@
+#!/bin/sh /etc/rc.common
+# Only runs on the SD card. Settle the previous graphics transaction before S11.
+START=10
+start() { return 0; }
+boot() {
+    local a=/opt/m6-desktop/system/opt/m6-accel
+    [ -f /tmp/.miniai-unit-ok ] || return 0
+    grep -q '^/dev/mmcblk0p10 /opt ext4 rw,' /proc/mounts || return 0
+    [ "$(cat /opt/.miniai-medium)" = SD ] || return 0
+    [ -f "$a/starting" ] && [ ! -L "$a/starting" ] && [ ! -s "$a/starting" ] || return 0
+    [ ! -L "$a/active" ] && [ ! -L "$a/previous-error" ] || return 1
+    # Never touch the live compositor's 7-second validation window.
+    if pidof labwc >/dev/null || pidof shell.py >/dev/null; then return 0; fi
+    mv -f "$a/starting" "$a/previous-error" || return 1
+    sync
+    echo '<6>MINIAI: closed stale graphics startup transaction' >/dev/kmsg
+}

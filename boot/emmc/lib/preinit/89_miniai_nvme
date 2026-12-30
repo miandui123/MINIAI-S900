@@ -1,0 +1,9 @@
+# eMMC OpenWrt preinit only. No changes to loader, kernel, initrd or failsafe.
+miniai_nvme_boot() {
+    [ -f /etc/miniai-nvme/enabled ] || return 0
+    [ ! -e /etc/miniai-nvme/disabled ] || return 0
+    [ ! -e /tmp/failsafe ] || return 0
+    /usr/libexec/miniai-nvme-boot || echo '<4>MINIAI: retaining eMMC' >/dev/kmsg
+    return 0
+}
+boot_hook_add preinit_main miniai_nvme_boot

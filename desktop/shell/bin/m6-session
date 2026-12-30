@@ -1,0 +1,72 @@
+#!/usr/bin/python3
+"""Supervise only the two shell components in the current desktop session."""
+import os,sys,time,signal,fcntl,subprocess as sp
+from pathlib import Path
+if os.getuid()==0:raise SystemExit(2)
+os.umask(0o077)
+run=Path(os.environ['XDG_RUNTIME_DIR'])
+assert run.stat().st_uid==os.getuid() and (run/os.environ['WAYLAND_DISPLAY']).is_socket()
+role=sys.argv[1]
+if role=='panel':
+    cmd='/opt/m6-shell/shell.py'
+    classic='/usr/bin/xfce4-panel'
+elif role=='desktop':
+    cmd='/opt/m6-shell/bin/xfdesktop-m6'
+    classic='/usr/bin/xfdesktop'
+else:raise SystemExit(2)
+lock=run/('m6-'+role+'.pid')
+log=run/('m6-'+role+'.log')
+f=lock.open('a+')
+def take():
+    try:fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB);return True
+    except BlockingIOError:return False
+if sys.argv[2:]==['stop']:
+    if take():raise SystemExit(0)
+    p=int(lock.read_text().strip())
+    proc=Path('/proc')/str(p)
+    if proc.stat().st_uid!=os.getuid() or b'/opt/m6-shell/bin/m6-session' not in (proc/'cmdline').read_bytes().split(b'\0'):
+        raise SystemExit(3)
+    if ('XDG_RUNTIME_DIR='+str(run)).encode() not in (proc/'environ').read_bytes().split(b'\0'):raise SystemExit(3)
+    os.kill(p,signal.SIGTERM)
+    for i in range(70):
+        if take():raise SystemExit(0)
+        time.sleep(.1)
+    raise SystemExit(4)
+if not take():raise SystemExit(0)
+f.seek(0);f.truncate();f.write(str(os.getpid())+'\n');f.flush()
+child=None
+exiting=False
+def stop(sig,frame):
+    global exiting
+    exiting=True
+    if child is not None:
+        try:child.terminate()
+        except ProcessLookupError:pass
+signal.signal(signal.SIGTERM,stop)
+signal.signal(signal.SIGINT,stop)
+signal.signal(signal.SIGHUP,signal.SIG_IGN)
+rapid=0
+while not exiting and (run/os.environ['WAYLAND_DISPLAY']).is_socket():
+    start=time.monotonic()
+    if log.exists() and log.stat().st_size>256*1024:log.replace(log.with_suffix('.previous'))
+    with log.open('a') as out:
+        try:
+            child_env=dict(os.environ)
+            if role=='desktop':
+                child_env['GTK_MODULES']='/opt/tsingpaws-m6/libm6-drag.so'
+            child=sp.Popen([cmd],stdin=sp.DEVNULL,stdout=out,stderr=out,env=child_env)
+            if exiting:child.terminate()
+            (run/('m6-'+role+'.child')).write_text(str(child.pid)+'\n')
+            ret=child.wait()
+            child=None
+        except OSError as e:
+            print('launch error',e.errno,file=out);ret=-1
+        if exiting:break
+        print(time.strftime('%Y-%m-%d %H:%M:%S'),role,'exited',ret,file=out)
+    if cmd==classic:break
+    rapid=rapid+1 if time.monotonic()-start<20 else 1
+    if rapid>=3:cmd=classic
+    time.sleep(.45)
+try:(run/('m6-'+role+'.child')).unlink()
+except FileNotFoundError:pass
+f.close()

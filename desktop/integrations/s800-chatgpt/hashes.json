@@ -1,0 +1,11 @@
+{
+  "libtss2-esys-3.0.2-0t64_4.1.3-1.2_arm64.deb": "80d442295d7ac09b5550a947e9f040fe242cf41489147c4d02487b516e1d2de8",
+  "libtss2-mu-4.0.1-0t64_4.1.3-1.2_arm64.deb": "698134f2dd54a966f22e6b6ca56e98bdd32d05b8d667c916c8d04c50918e6644",
+  "libtss2-sys1t64_4.1.3-1.2_arm64.deb": "3a16f52bd797c577b96d9b9ffa2e4a004ae8f426cd14c1709b66d3ee282b1d50",
+  "libtss2-tcti-cmd0t64_4.1.3-1.2_arm64.deb": "390c36ba954242dffa52f28438fe11311ab1ad5957b40fb498dcccd5659947d3",
+  "libtss2-tcti-device0t64_4.1.3-1.2_arm64.deb": "c48c75de0b1d7ebcd31b63160dcdc7ef87664615860bb141d170676e5d293331",
+  "libtss2-tcti-mssim0t64_4.1.3-1.2_arm64.deb": "66a08e9e34b8dd07aee7feaaa66113d71811fb3e5abb3cccbe6ec5fd0d520b62",
+  "libtss2-tcti-swtpm0t64_4.1.3-1.2_arm64.deb": "16d7ab88c51a000fc9ea84c6a578cb67389bfbc24bc18ef32f821eaaf8b97bfd",
+  "libusb-1.0-0_2%3a1.0.28-1_arm64.deb": "1eed4dc72f3e6fe22dc8c20aba32f0c0c596a51d3e1c1e4c401937005e78ef11",
+  "mesa-vulkan-drivers_25.0.7-2+deb13u1_arm64.deb": "b73e1b64f26d55c981339533f3eb64397fda4a8e86dd5593ed15e1c48711141d"
+}

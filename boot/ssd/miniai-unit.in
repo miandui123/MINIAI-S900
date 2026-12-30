@@ -1,0 +1,40 @@
+#!/bin/sh
+set -efu
+umask 077
+ulimit -c 0
+disk=mmcblk2
+kind=NVME
+part=/dev/nvme0n1p3
+[ "$(cat /sys/class/block/$disk/device/type)" = "MMC" ]
+[ "$(cat /sys/class/block/$disk/queue/logical_block_size)" = 512 ]
+[ "$(cat /sys/class/block/mmcblk2p8/start)" = 286720 ]
+[ "$(cat /sys/class/block/mmcblk2p9/start)" = 2908160 ]
+[ "$(cat /sys/class/block/mmcblk2p10/start)" = 6053888 ]
+[ -b "$part" ]
+root_arg=
+data_arg=
+for arg in $(cat /proc/cmdline); do
+    case "$arg" in
+        root=*) [ -z "$root_arg" ]; root_arg=$arg ;;
+        data=*) [ -z "$data_arg" ]; data_arg=$arg ;;
+    esac
+done
+[ "$root_arg" = root=/dev/mmcblk2p8 ]
+[ "$data_arg" = data=/dev/mmcblk2p9 ]
+[ "$(/usr/sbin/blkid -p -s UUID -o value "$part")" = '@SSD_OPT_UUID@' ]
+if ! mountpoint -q /opt; then
+    /bin/mount -t ext4 -o rw,noatime "$part" /opt
+fi
+grep -q "^$part /opt ext4 rw," /proc/mounts
+[ "$(cat /opt/.miniai-medium)" = "$kind" ]
+root=/opt/m6-desktop/system
+rununit() {
+    env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin LANG=C HOME=/root PYTHONHOME="$root/usr" "$root/lib/ld-musl-aarch64.so.1" --library-path "$root/lib:$root/usr/lib" "$root/usr/bin/python3" -B -P -s -S -u "$1"
+}
+rununit /usr/libexec/miniai-identity.py
+if [ "$kind" = SD ] && [ ! -f /etc/miniai-device/expanded ]; then
+    rununit /usr/libexec/miniai-grow.py || printf '<4>MINIAI: card expansion deferred\n' >/dev/kmsg
+fi
+grep -q '^overlay / overlay rw,.*upperdir=/mnt/.mn-rw/root' /proc/mounts
+[ "$(cat /etc/miniai-nvme-id)" = "$(/usr/sbin/blkid -p -s UUID -o value /dev/nvme0n1p2)" ]
+touch /tmp/.miniai-unit-ok

@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=视频播放器
+Name[zh_CN]=视频播放器
+Comment=打开本地视频，支持硬件解码和全屏播放
+Exec=/opt/m6-accel/bin/m6-player %F
+Icon=/opt/m6-shell/icons/player.svg
+Terminal=false
+StartupNotify=false
+StartupWMClass=m6-player
+Categories=AudioVideo;Video;Player;
+MimeType=video/mp4;video/x-matroska;video/webm;video/mpeg;video/x-msvideo;video/quicktime;video/mp2t;video/x-m4v;video/ogg;video/3gpp;video/x-ms-wmv;video/x-flv;
+Keywords=视频;电影;MP4;MKV;mpv;Video;

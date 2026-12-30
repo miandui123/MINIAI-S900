@@ -1,0 +1,45 @@
+#!/bin/sh /etc/rc.common
+START=99
+start() { return 0; }
+boot() {
+    [ -f /.miniai-state/attempt ] || return 0
+    (
+        for tries in $(seq 1 90); do
+            if [ -f /tmp/.miniai-unit-ok ] &&
+               grep -q '^/dev/nvme0n1p3 /opt ext4 rw,' /proc/mounts &&
+               grep -q '^overlay / overlay rw,.*upperdir=/mnt/.mn-rw/root' /proc/mounts &&
+               [ -w /etc ] && [ -x /opt/m6-desktop/system/usr/local/libexec/m6-init.py ] &&
+               ubus call system board >/dev/null 2>&1 && pidof netifd >/dev/null; then
+                if ! grep -qsx connected /sys/class/drm/card*-HDMI-*/status ||
+                    { pidof labwc >/dev/null && pidof shell.py >/dev/null && pidof xfdesktop-m6 >/dev/null; } ||
+                    { pidof labwc >/dev/null && [ -e /opt/s800-factory63/pending.json ]; }; then
+                    # A completed software session has no GPU probe to finish.
+                    a=/opt/m6-desktop/system/opt/m6-accel
+                    if [ -f "$a/starting" ] && [ ! -s "$a/starting" ] && [ ! -L "$a/starting" ] && [ ! -e "$a/active" ] && [ ! -L "$a/previous-error" ]; then
+                        for p in $(pidof labwc); do
+                            [ "$(readlink /proc/$p/exe)" = /usr/bin/labwc ] || continue
+                            [ /proc/$p/exe -ef /opt/m6-desktop/system/usr/bin/labwc ] || continue
+                            mv -f "$a/starting" "$a/previous-error" || exit 1
+                            break
+                        done
+                    fi
+                    sleep 3
+                    [ -f /.miniai-state/attempt ] || exit 0
+                    echo "ok $(cat /proc/sys/kernel/random/boot_id)" >/.miniai-state/healthy || exit 1
+                    # Remove the unconfirmed flag first. No stale retry may
+                    # force a later healthy boot into recovery.
+                    rm -f /.miniai-state/attempt || exit 1
+                    rm -f /.miniai-state/retrying /.miniai-state/timed-out /.miniai-state/last-failure /.miniai-state/last-unconfirmed
+                    sync
+                    echo '<6>MINIAI: NVMe startup confirmed' >/dev/kmsg
+                    exit 0
+                fi
+            fi
+            sleep 1
+        done
+        if [ "$(cat /.miniai-state/attempt 2>/dev/null)" = "$(cat /proc/sys/kernel/random/boot_id)" ]; then
+            cat /proc/sys/kernel/random/boot_id >/.miniai-state/timed-out
+            sync
+        fi
+    ) </dev/null >/dev/null 2>&1 &
+}

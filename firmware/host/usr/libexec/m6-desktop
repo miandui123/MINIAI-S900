@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+root=/opt/m6-desktop/system
+while ! mountpoint -q /opt || [ ! -x "$root/usr/local/libexec/m6-init.py" ]; do sleep 3; done
+while :; do
+    for status in /sys/class/drm/card*-HDMI-*/status; do
+        [ -r "$status" ] && [ "$(cat "$status")" = connected ] || continue
+        card=${status%/status}
+        card=${card##*/}
+        card=/dev/dri/${card%%-*}
+        [ -c "$card" ] && break 2
+    done
+    sleep 2
+done
+[ ! -x /opt/m6-desktop/performance.sh ] || /opt/m6-desktop/performance.sh on || :
+ulimit -c 0
+exec env -i PYTHONHOME="$root/usr" "$root/lib/ld-musl-aarch64.so.1" --library-path "$root/lib:$root/usr/lib" "$root/usr/bin/python3" -S /opt/m6-desktop/launch.py "$card"

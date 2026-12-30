@@ -1,0 +1,23 @@
+#!/bin/sh /etc/rc.common
+# Only runs on the SSD. Settle the previous graphics transaction before S11.
+START=10
+start() { return 0; }
+boot() {
+    local a=/opt/m6-desktop/system/opt/m6-accel
+    [ -f /tmp/.miniai-unit-ok ] && [ -f /.miniai-state/attempt ] || return 0
+    grep -q '^/dev/nvme0n1p3 /opt ext4 rw,' /proc/mounts || return 0
+    [ "$(cat /opt/.miniai-medium)" = NVME ] || return 0
+    [ -f "$a/starting" ] && [ ! -L "$a/starting" ] && [ ! -s "$a/starting" ] || return 0
+    [ ! -L "$a/active" ] && [ ! -L "$a/previous-error" ] || return 1
+    # Never touch the live compositor's 7-second validation window.
+    if pidof labwc >/dev/null || pidof shell.py >/dev/null; then return 0; fi
+    if [ -e "$a/active" ]; then
+        mv -f "$a/starting" "$a/previous-error" || return 1
+    elif [ -s /.miniai-state/retrying ] && [ -x "$a/session/bin/labwc" ] && [ -c /dev/mali0 ]; then
+        mv "$a/starting" "$a/active" || return 1
+    else
+        mv -f "$a/starting" "$a/previous-error" || return 1
+    fi
+    sync
+    echo '<6>MINIAI: closed stale graphics startup transaction' >/dev/kmsg
+}

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=此电脑
+GenericName=磁盘与设备
+Icon=/opt/m6-shell/icons/monitor.svg
+Exec=/opt/m6-shell/s800/s800-computer
+Terminal=false
+StartupNotify=false
+StartupWMClass=m6-computer
+Categories=System;FileTools;

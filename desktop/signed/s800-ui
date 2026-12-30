@@ -1,0 +1,123 @@
+#!/bin/sh
+# OpenWrt host, M6 V2 HDMI desktop only. No power actions during installation.
+set -eu
+test "$(id -u)" = 0
+case "$1" in plan|apply|verify|rollback|original|rehearse) ;; *) exit 2 ;; esac
+root=/opt/m6-desktop/system
+base=/opt/s800-desktop-v11
+cd "$root"
+test -f "$root$base/manifest.json"
+panel=
+for p in $(pidof labwc); do
+    if tr '\000' '\n' < "/proc/$p/environ" |grep -qx 'WLR_DRM_DEVICES=/dev/dri/card0'; then
+        panel=$p
+        break
+    fi
+done
+test -n "$panel"
+test -S /proc/$panel/root/run/user/1000/wayland-0
+ns() {
+    ./lib/ld-musl-aarch64.so.1 --library-path "$root/lib:$root/usr/lib" "$root/bin/busybox" \
+      nsenter -t "$panel" -m -i -p -r -w -- /usr/bin/env -i HOME=/root LANG=zh_CN.UTF-8 \
+      PATH=/usr/local/bin:/usr/bin:/bin:/sbin:/usr/sbin "$@"
+}
+admin() { ns /usr/bin/python3 -IB "$base/admin.py" "$1"; }
+session() { ns /bin/su -s /bin/sh m6 -c "/bin/sh $base/session.sh $1"; }
+host() {
+    env -i PYTHONHOME="$root/usr" "$root/lib/ld-musl-aarch64.so.1" --library-path "$root/lib:$root/usr/lib" \
+       "$root/usr/bin/python3" -B -P -s -S "$root$base/host.py" "$1"
+}
+plan() { admin plan; session plan; host plan; }
+verify() { admin verify; host verify; session verify; }
+original() { admin original; host original; session original; }
+case "$1" in
+  plan) plan ;;
+  rehearse) plan; admin rehearse; host rehearse ;;
+  verify) verify ;;
+  original) original ;;
+  apply)
+    plan
+    profile=apply
+    if [ "$(sha256sum opt/m6-shell/shell.py | cut -d' ' -f1)" = b8d26f2bdd064da4834f7cbef726367697fc731957a4027373ce81fa93e3306c ];then
+       profile=adopt
+    fi
+    active_sha=$(sha256sum opt/m6-shell/shell.py | cut -d' ' -f1)
+    if [ "$active_sha" = a1bb84a5110be0c52c413a830ef0d6f4d06486f609f8e147d8a6c6c0655fc4ea ] ||
+       [ "$active_sha" = 875c25591d11e35427d4945c6701871ef621f3f498c9bc1959aebdf3224887a0 ] ||
+       [ "$active_sha" = cb9b835f44aa53afd2306c143ea01eaf06771eb667fc0c12cd3b7c591a7818ff ] ||
+       [ "$active_sha" = 8d591a1e0962ee9b068664372097550cb71a20a2b2e7c4dd00e8e22d15a92034 ] ||
+       [ "$active_sha" = 4635be109b2e1df742a95e927263048a6796a4ab9245e2202a6999959d241321 ] ||
+       [ "$active_sha" = 96b44f17a3bed3f271add7a69feeaa781c57964df33b0fc06646b3eb3b9bfd74 ] ||
+       [ "$active_sha" = eae43326c1ebd5b554873e11663bef149ae001beee34278f70337851a19130f7 ] ||
+       [ "$active_sha" = 9a6fbe4a2a395a64ab2380ed926b98cd392e9b2decaadcf9addb8779420b80b6 ] ||
+       [ "$active_sha" = 48da66f55c6280e2696449c372b4006b84aa0bd13bd745a36e7edb46238e403f ] ||
+       [ "$active_sha" = 133afcb7f536e624bb4c7d2bc5337a869b8762eabfb878d97e89c7de826ef129 ] ||
+       [ "$active_sha" = a0299c9d84a8e69fd5d67a23db56ce1f674b69be183bc0e5a9d984655b47f0aa ] ||
+       [ "$active_sha" = 1cd3ae2aed6d6d4c31b84ca82cbbe4bc8b69dfd89cc7c84e328f79e18be6c830 ] ||
+       [ "$active_sha" = ce12f72cbe9a659a5509218b1dd4febf5f69db5318452493f26fd6ec2cc4a375 ] ||
+       [ "$active_sha" = e4a60e25bd672f3d7e563dc283ea145dd026f266df6d395a9c19401e8a24c53e ] ||
+       [ "$active_sha" = 764581495038bbe9dc706c4e5f712e8669e4bec4b385bc422fd7cda614b9dd6e ] ||
+       [ "$active_sha" = f5e1456383fdc7212c208b75fa239f4adcedf6cb64ba51af707c76c0869593f5 ] ||
+       [ "$active_sha" = 04b9bdbf0175593dd7019538cd891985c5eebd08ca9a48b99658a99cb833db38 ] ||
+       [ "$active_sha" = bfe3451e715c25a12b79e690db962447d42f1158bdc20443c3cfcddd217d6eba ] ||
+       [ "$active_sha" = 923f227fb59c49e35582976f3ae81cda7171d7cbc637e6a371369cfbf8186378 ] ||
+       [ "$active_sha" = 30d8956a1082f33e19e52ccb74e8214a2e05f6cd64f8baafadff26e98e5c73bb ] ||
+       [ "$active_sha" = c816b80dc1acbe07fea0c320b0dcfdb4a2024464e2814e3c51347dbd83693e25 ] ||
+       [ "$active_sha" = 93ac91e8b25e5ae60543349cc6f1ac0064aec5abfc21fbe9ec44e0e9a2aff05b ] ||
+       [ "$active_sha" = eeeb41481d411928cde9452edd17a57d4cd93fbed0eff3042728b0961c210dda ] ||
+       [ "$active_sha" = eeeb41481d411928cde9452edd17a57d4cd93fbed0eff3042728b0961c210dda ] ||
+       [ "$active_sha" = eeeb41481d411928cde9452edd17a57d4cd93fbed0eff3042728b0961c210dda ] ||
+       [ "$active_sha" = eeeb41481d411928cde9452edd17a57d4cd93fbed0eff3042728b0961c210dda ] ||
+       [ "$active_sha" = 5b75fa05a262a6e3070c47459c569bb01c66f86e5d4defc2e84ab99d05b677e0 ] ||
+       [ "$active_sha" = 44fe9bc77701ec7e3a834de84c4f4ae1d29f6b43644f138b48a321636e0616b0 ] ||
+       [ "$active_sha" = 43bd10d09cdb6087bf665f82e7b4e0673a463a63e7bbde3f1ae5ba090c13b489 ] ||
+       [ "$active_sha" = e3ffce8d5a8eec5463f518e1e1327fd6f9312c7bd587b878ed2f59aef7613dfd ] ||
+       [ "$active_sha" = 240e1107c711a3ccc26df6a4385e74caf669b82fbfb7dce50cbfaf7d9fe0136b ] ||
+       [ "$active_sha" = 20690b1cf3bf5986278315b2a3396fd8ddfb869f2852175f43077bd0b9b7a275 ] ||
+       [ "$active_sha" = 87f31627a036963b921165d7fdd8a99766bc44b4dabcd414621766e8484486bb ] ||
+       [ "$active_sha" = dee8402441b9268fcc7cfb6a881da079843e39716b3efaa3b9c74fac71ad684b ] ||
+       [ "$active_sha" = 11ea599fad4f3e3dc0396d370d59ea8da63cf6e134c3d81cf6d6de5db8a75625 ] ||
+       [ "$active_sha" = 656fde518626496c99983751325fdcd16b1d0cf90fbe02948195d5627e6cd338 ] ||
+       [ "$active_sha" = 6539194d2a09b702d618eb3c8b48a839d243f6a333248df77930be11502ca73f ] ||
+       [ "$active_sha" = 322e280eb4911788e4708474a8a120dcc032ebb975d4684b30bd0d45f8c76ebe ] ||
+       [ "$active_sha" = b97f70222b4ff56c2ae967639d48dfcdaf051a20de3b9071ecde6884a60fab21 ] ||
+       [ "$active_sha" = fa8eef224b984785924e4a071b6d427b2068487e3e30a2a8fcf1dfc01de73871 ] ||
+       [ "$active_sha" = 4bc39b1695071e24efdc367c1ff3811fc105b6bfb18b240a7ddb2ad6dd36bc5f ] ||
+       [ "$active_sha" = 055bad684d2966b4efc129515182a0fc82e5cd3463233436b2f026995ea35fb4 ] ||
+       [ "$active_sha" = d6a65e6684837734437014f4bb5e0b498efb2e09690a33f8d17c02f890935da2 ] ||
+       [ "$active_sha" = 7de0e2a6fe5f2eabce4ecf6a89f59b93a238ca7e82a59e6a47db6483b1306799 ] ||
+       [ "$active_sha" = 5341be70ea222ccb3fbc0a6b98db52b08c29acc96edb41185cdeeaef0c8d018d ] ||
+       [ "$active_sha" = e745b9e68066abd50e7911c0760eed337774a1e60845d901ac1a71a74acd8b09 ] ||
+       [ "$active_sha" = 0e7b6caf9414832904a89b40099972056411c6140483be2324e5b19a6d0c8a9b ] ||
+       [ "$active_sha" = a34e79ed925bc59c47862bca21b76604e6f4aa4a6bf64fc4cd7047bed9fb83c6 ] ||
+       [ "$active_sha" = 4fb0e7a0d3d80b98d48ee10e99dc2053b87eb8e0ad603b2643ea9ace24a97224 ] ||
+       [ "$active_sha" = 9f4ae28e6c15c4cdf80fd494820ba807435cf54335153dd17d6a68187d021b56 ] ||
+       [ "$active_sha" = 8c942453994dfd3667bfc2206bba631709910674f491f73baf96e0184a111388 ] ||
+       [ "$active_sha" = 76ef29eade91d506dd2551872cafaa177332c531476b54caf09612b5793cdeb8 ] ||
+       [ "$active_sha" = 7e0ca12d7b6e26bdba4afd53a5a2fadbedff918cc6567fc99a960e3ffb1d919b ] ||
+       [ "$active_sha" = d97de48fba10b55612931411dc0e5ca5909f5545dedb9c49e16fa057b95a17fc ] ||
+       [ "$active_sha" = bba1fad8b6bf229e0ac2be16e63beeb1df958881c01f1f0c135e5dfdf80b55f6 ] ||
+       [ "$active_sha" = 86aa934c28409440e3d213591fd695870cfc317754a7fb279b4aea03fc904d46 ] ||
+       [ "$active_sha" = 4fbc67aab7468ba9c93ee155cf91624787bff6b39c951be6c00d7b7f36b2d3fd ] ||
+       [ "$active_sha" = 78ea8efbaefbf6ccd038dd1ff2a17e0d9440284326e7935d41f54f6f4dade531 ];then
+       profile=refresh
+       if [ -x /etc/init.d/s800-power ] && [ -S "$root$base/power.sock" ];then
+          /etc/init.d/s800-power stop
+          for i in $(seq 1 40);do [ -S "$root$base/power.sock" ] || break; sleep .1;done
+          test ! -S "$root$base/power.sock"
+          test ! -S "$root$base/motion.sock"
+       fi
+    fi
+    admin apply
+    host apply
+    session "$profile"
+    verify
+    ;;
+  rollback)
+    plan
+    admin rollback
+    session rollback
+    host rollback
+    original
+    ;;
+esac

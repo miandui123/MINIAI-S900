@@ -1,0 +1,20 @@
+#!/bin/sh
+# For the factory desktop there is no development-only pre-G610 restore tree.
+# Check the deployed GPU stack. Do not claim or offer a graphics restore.
+set -eu
+test "$(id -u)" = 0
+cd /opt/m6-desktop
+if [ -e before-g610 ] || [ -L before-g610 ]; then exec ./m6-graphics verify; fi
+test -f system/opt/m6-accel/active
+test ! -e system/opt/m6-accel/starting
+test -x system/usr/local/libexec/r5s-session
+test -s system/opt/m6-accel/before/release-core.sha256
+echo '6bf47a7fdb343eb95036b0769b4bf048c478dbb6044c053f31ddd4faa3dab388  system/opt/m6-accel/bin/deploy.py' | sha256sum -c -
+echo '14fff1800bcaab1cb6c7c30af1222d0004fb2f47bfa32085b45b146d2f932098  system/opt/m6-accel/bin/publish-media.py' | sha256sum -c -
+(cd system/opt/m6-accel && sha256sum -c before/release-core.sha256)
+chroot system /usr/bin/python3 -IB /opt/m6-accel/bin/publish-media.py verify
+for retired in system/opt/m6-accel/web/native system/opt/m6-accel/web/root system/opt/m6-shell/s800/s800-browser system/opt/m6-shell/s800/s800-ui.ja system/usr/local/share/applications/m6-browser.desktop; do
+  test ! -e "$retired" && test ! -L "$retired" || exit 1
+done
+test ! -x system/opt/m6-accel/bin/m6-browser
+chroot system /usr/bin/python3 -IB /opt/m6-accel/bin/deploy.py verify

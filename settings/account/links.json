@@ -1,0 +1,127 @@
+{
+ "wechat": [
+  "桌面/微信.desktop",
+  "factory/wechat.desktop",
+  "e7eb7dbead2f73ba9e70a975652fc0899224f1268386b3fb38660aa86a20d5c2"
+ ],
+ "qq": [
+  "桌面/QQ.desktop",
+  "factory/qq.desktop",
+  "abedf1de0c235f7b71636ba17c7aea3c5926538d829800c24a075123c02e2d38"
+ ],
+ "workbuddy": [
+  "桌面/WorkBuddy.desktop",
+  "/usr/share/applications/workbuddy.desktop",
+  "536eeb7dfe763560aeb98b547071ea2cd0b496325589f08cbc14af7fb2ce179d"
+ ],
+ "chatgpt": [
+  "桌面/ChatGPT  ·  Codex.desktop",
+  "factory/chatgpt.desktop",
+  "0843a0012db3f46fb4466822aac79ae070bd8f48e660edff3348469a79600b7a"
+ ],
+ "ding": [
+  "桌面/钉钉.desktop",
+  "factory/com.alibabainc.dingtalk.desktop",
+  "e02f1867e332c61d7825117d599c45fa7b5727afe1a2b2727a96f38dc3d20542"
+ ],
+ "feishu": [
+  "桌面/飞书.desktop",
+  "factory/bytedance-feishu.desktop",
+  "f190bea63b6553aaacb804dab06d9bb0586f9140305bde7e0092a8a5366a686c"
+ ],
+ "wemeet": [
+  "桌面/腾讯会议.desktop",
+  "factory/wemeetapp.desktop",
+  "f866f12269fa12481636b912b45a1fa538059a596b388924d662ec85c506caef"
+ ],
+ "localsend": [
+  "桌面/LocalSend.desktop",
+  "factory/localsend_app.desktop",
+  "01a719f7e2ec3d68050c7525d8dae2f646e0a032341b4c08d13916042ae21bf9"
+ ],
+ "baidu": [
+  "桌面/百度网盘.desktop",
+  "factory/baidunetdisk.desktop",
+  "20d0aab8165c4927e6182e0d07cd4c5414e37738712021e207c8211d0c6fd6cd"
+ ],
+ "rustdesk": [
+  "桌面/RustDesk.desktop",
+  "factory/rustdesk.desktop",
+  "0b95b1441b1369fd811d47e0ff1baaee1e95f81642f963db08944b88f92592f9"
+ ],
+ "libreoffice": [
+  "桌面/LibreOffice.desktop",
+  "factory/libreoffice-startcenter.desktop",
+  "28dba7b8269903b747827aaf9c4b8263259bee7c2bbf43d1ff7c553b9069528c"
+ ],
+ "firefox": [
+  "桌面/Firefox.desktop",
+  "/usr/share/applications/firefox.desktop",
+  "dbd941e78085a0288ccc0f36a41e0bfb52b4a3983fdfa8edb2966466b1944fb7"
+ ],
+ "gimp": [
+  "桌面/GIMP.desktop",
+  "factory/gimp.desktop",
+  "0b1f3da4422ce47b79f6720fade39c3a177ff49869cc8df21e35475956d2c0ff"
+ ],
+ "thunderbird": [
+  "桌面/Thunderbird.desktop",
+  "factory/thunderbird.desktop",
+  "2f527f3f003609ddeaddcf26a5091b79787b47ed0a4c1ff570bb5b3bf10d808f"
+ ],
+ "pinta": [
+  "桌面/Pinta.desktop",
+  "factory/com.github.PintaProject.Pinta.desktop",
+  "7324667510e31126c11ee673016797594312992a635a0f892e842dfd5cc13116"
+ ],
+ "remmina": [
+  "桌面/Remmina.desktop",
+  "factory/org.remmina.Remmina.desktop",
+  "40b2dd5a2ba4fba282a05f85c44eff983a6ef4a2958f9272fcab0cc80e90e8f5"
+ ],
+ "keepassxc": [
+  "桌面/KeePassXC.desktop",
+  "factory/org.keepassxc.KeePassXC.desktop",
+  "e072741c6dd8ae6f24a130931afe5e32ebfde8605e70e1c200b09f95f5f775a1"
+ ],
+ "papers": [
+  "桌面/文档查看器.desktop",
+  "factory/org.gnome.Papers.desktop",
+  "b049ec8924bbd3d0ad7d9e223c8250302cf21d351662f274c1595384638b107c"
+ ],
+ "pdfarranger": [
+  "桌面/PDF 编排.desktop",
+  "factory/com.github.jeromerobert.pdfarranger.desktop",
+  "beb3c475cfe729b4a97804b7626c991591166aee31bcaf912cb52c89656ed282"
+ ],
+ "file-roller": [
+  "桌面/归档管理器.desktop",
+  "factory/org.gnome.FileRoller.desktop",
+  "8fa04aac852b22079c9ecaf76630b0ba84af070e93e5bc21f1caeaeb23d6eb07"
+ ],
+ "simple-scan": [
+  "桌面/文档扫描仪.desktop",
+  "factory/org.gnome.SimpleScan.desktop",
+  "3d5df003097d69c7b69de4e7c175eaa494634756eb71681c259ad2e1235ea408"
+ ],
+ "drawing": [
+  "桌面/画图.desktop",
+  "/usr/share/applications/com.github.maoschanz.drawing.desktop",
+  "c24a3a0c5e4319a57e6c7ccc336df5619c761e0fef27a90dea29ddfd9261e31a"
+ ],
+ "gcolor3": [
+  "桌面/取色器.desktop",
+  "/usr/share/applications/nl.hjdskes.gcolor3.desktop",
+  "b0c5fe80864319a1a192dc6a84ad97cb3f54198acecf6861d633360913a3298c"
+ ],
+ "gnome-font-viewer": [
+  "桌面/字体查看器.desktop",
+  "/usr/share/applications/org.gnome.font-viewer.desktop",
+  "281eb7eaa68ce8bee4dbaabd387e944fdc0d5a9242646c4e56b0d49500fdfff6"
+ ],
+ "gnome-calculator": [
+  "桌面/科学计算器.desktop",
+  "/usr/share/applications/org.gnome.Calculator.desktop",
+  "cf57127e4e3e366089985ab7555fe81df003a1452fc9e49fc670373c3223566e"
+ ]
+}

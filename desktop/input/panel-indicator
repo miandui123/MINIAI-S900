@@ -1,0 +1,20 @@
+#!/bin/sh
+set -eu
+case "$1" in
+    input)
+        engine=$(/usr/local/bin/r5s-input status)
+        case "$engine" in
+            搜) name="搜狗拼音" ;;
+            中) name="系统拼音" ;;
+            英) name="英文键盘" ;;
+            *) name="输入法" ;;
+        esac
+        printf '<txt>%s</txt><tool>%s · 单击或按 Ctrl+空格切换中英文</tool><click>/usr/local/bin/r5s-input toggle</click>\n' "$engine" "$name"
+        ;;
+    uplink)
+        link=$(cat /sys/class/net/eth0/carrier 2>/dev/null || true)
+        label=网线未连接
+        [ "$link" != 1 ] || label=网线已连接
+        printf '<txt>%s</txt><tool>打开路由网络设置</tool><click>firefox http://127.0.0.1/cgi-bin/luci/admin/network/network</click>\n' "$label"
+        ;;
+esac

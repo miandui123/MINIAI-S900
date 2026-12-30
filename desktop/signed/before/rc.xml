@@ -1,0 +1,230 @@
+<?xml version='1.0' encoding='utf-8'?>
+<labwc_config>
+  <core>
+    <gap>0</gap>
+    <adaptiveSync>no</adaptiveSync>
+  </core>
+  <theme>
+    <name>M6-Light</name>
+    <icon>Adwaita</icon>
+    <titlebar>
+      <layout>icon:iconify,max,close</layout>
+      <showTitle>yes</showTitle>
+    </titlebar>
+    <cornerRadius>9</cornerRadius>
+    <dropShadows>yes</dropShadows>
+    <dropShadowsOnTiled>no</dropShadowsOnTiled>
+    <font place="ActiveWindow" name="Noto Sans CJK SC" size="10" weight="normal" />
+    <font place="InactiveWindow" name="Noto Sans CJK SC" size="10" />
+    <font place="MenuItem" name="Noto Sans CJK SC" size="11" />
+    <font place="OnScreenDisplay" name="Noto Sans CJK SC" size="10" />
+  </theme>
+  <keyboard>
+    <default />
+    <keybind key="W-t">
+      <action name="Execute" command="foot" />
+    </keybind>
+    <keybind key="W-space">
+      <action name="Execute" command="/opt/m6-shell/bin/m6-ui start" />
+    </keybind>
+    <keybind key="Super_L" onRelease="yes">
+      <action name="Execute" command="/opt/m6-shell/bin/m6-ui start" />
+    </keybind>
+    <keybind key="W-e">
+      <action name="Execute" command="thunar --window" />
+    </keybind>
+    <keybind key="W-d">
+      <action name="ToggleShowDesktop" />
+    </keybind>
+    <keybind key="W-Left">
+      <action name="SnapToEdge" direction="left" />
+    </keybind>
+    <keybind key="W-Right">
+      <action name="SnapToEdge" direction="right" />
+    </keybind>
+    <keybind key="W-Up">
+      <action name="ToggleMaximize" />
+    </keybind>
+    <keybind key="C-S-Escape">
+      <action name="Execute" command="xfce4-taskmanager" />
+    </keybind>
+    <keybind key="W-Tab">
+      <action name="Execute" command="/opt/m6-shell/bin/m6-ui windows" />
+    </keybind>
+    <keybind key="W-i">
+      <action name="Execute" command="/opt/m6-shell/bin/m6-ui settings" />
+    </keybind>
+    <keybind key="W-S-e">
+      <action name="Execute" command="thunar --window recent:///" />
+    </keybind>
+    <keybind key="Print">
+      <action name="Execute" command="r5s-capture-screen" />
+    </keybind>
+    <keybind key="C-space">
+      <action name="Execute" command="r5s-input toggle" />
+    </keybind>
+    <keybind key="XF86AudioLowerVolume">
+      <action name="Execute" command="wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-" />
+    </keybind>
+    <keybind key="XF86AudioRaiseVolume">
+      <action name="Execute" command="wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+" />
+    </keybind>
+    <keybind key="XF86AudioMute">
+      <action name="Execute" command="wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle" />
+    </keybind>
+    <keybind key="Super_R" onRelease="yes">
+      <action name="Execute" command="/opt/m6-shell/bin/m6-ui start" />
+    </keybind>
+    <keybind key="W-s">
+      <action name="Execute" command="/opt/m6-shell/bin/m6-ui search" />
+    </keybind>
+    <keybind key="W-a">
+      <action name="Execute" command="/opt/m6-shell/bin/m6-ui quick" />
+    </keybind>
+    <keybind key="W-n">
+      <action name="Execute" command="/opt/m6-shell/bin/m6-ui date" />
+    </keybind>
+    <keybind key="W-x">
+      <action name="Execute" command="/opt/m6-shell/bin/m6-ui menu" />
+    </keybind>
+    <keybind key="W-1">
+      <action name="Execute" command="/opt/m6-shell/bin/m6-ui slot1" />
+    </keybind>
+    <keybind key="W-S-1">
+      <action name="Execute" command="/opt/m6-shell/bin/m6-ui new1" />
+    </keybind>
+    <keybind key="W-2">
+      <action name="Execute" command="/opt/m6-shell/bin/m6-ui slot2" />
+    </keybind>
+    <keybind key="W-S-2">
+      <action name="Execute" command="/opt/m6-shell/bin/m6-ui new2" />
+    </keybind>
+    <keybind key="W-3">
+      <action name="Execute" command="/opt/m6-shell/bin/m6-ui slot3" />
+    </keybind>
+    <keybind key="W-S-3">
+      <action name="Execute" command="/opt/m6-shell/bin/m6-ui new3" />
+    </keybind>
+    <keybind key="W-4">
+      <action name="Execute" command="/opt/m6-shell/bin/m6-ui slot4" />
+    </keybind>
+    <keybind key="W-S-4">
+      <action name="Execute" command="/opt/m6-shell/bin/m6-ui new4" />
+    </keybind>
+    <keybind key="W-5">
+      <action name="Execute" command="/opt/m6-shell/bin/m6-ui slot5" />
+    </keybind>
+    <keybind key="W-S-5">
+      <action name="Execute" command="/opt/m6-shell/bin/m6-ui new5" />
+    </keybind>
+    <keybind key="W-6">
+      <action name="Execute" command="/opt/m6-shell/bin/m6-ui slot6" />
+    </keybind>
+    <keybind key="W-S-6">
+      <action name="Execute" command="/opt/m6-shell/bin/m6-ui new6" />
+    </keybind>
+    <keybind key="W-7">
+      <action name="Execute" command="/opt/m6-shell/bin/m6-ui slot7" />
+    </keybind>
+    <keybind key="W-S-7">
+      <action name="Execute" command="/opt/m6-shell/bin/m6-ui new7" />
+    </keybind>
+    <keybind key="W-8">
+      <action name="Execute" command="/opt/m6-shell/bin/m6-ui slot8" />
+    </keybind>
+    <keybind key="W-S-8">
+      <action name="Execute" command="/opt/m6-shell/bin/m6-ui new8" />
+    </keybind>
+    <keybind key="W-9">
+      <action name="Execute" command="/opt/m6-shell/bin/m6-ui slot9" />
+    </keybind>
+    <keybind key="W-S-9">
+      <action name="Execute" command="/opt/m6-shell/bin/m6-ui new9" />
+    </keybind>
+    <keybind key="W-r">
+      <action name="Execute" command="/opt/m6-shell/bin/m6-ui run" />
+    </keybind>
+    <keybind key="W-Down">
+      <action name="Iconify" />
+    </keybind>
+    <keybind key="W-m">
+      <action name="ToggleShowDesktop" />
+    </keybind>
+    <keybind key="W-Print">
+      <action name="Execute" command="r5s-capture-screen" />
+    </keybind>
+    <keybind key="W-C-t">
+      <action name="Execute" command="foot" />
+    </keybind>
+    <keybind key="W-C-Left">
+      <action name="SnapToEdge" direction="left" />
+    </keybind>
+    <keybind key="W-C-Right">
+      <action name="SnapToEdge" direction="right" />
+    </keybind>
+    <keybind key="W-z">
+      <action name="ShowMenu" menu="m6-snap" />
+    </keybind>
+    <keybind key="W-S-Down">
+      <action name="UnSnap" />
+    </keybind>
+    <keybind key="W-C-Up">
+      <action name="Maximize" />
+    </keybind>
+    <keybind key="W-C-Down">
+      <action name="UnSnap" />
+    </keybind>
+    <keybind key="W-S-Left">
+      <action name="SnapToEdge" direction="up-left" />
+    </keybind>
+    <keybind key="W-S-Right">
+      <action name="SnapToEdge" direction="up-right" />
+    </keybind>
+  </keyboard>
+  <snapping>
+    <range>
+      <inner>22</inner>
+      <outer>28</outer>
+    </range>
+    <cornerRange>42</cornerRange>
+    <overlay>
+      <enabled>yes</enabled>
+      <delay>
+        <outer>95</outer>
+      </delay>
+    </overlay>
+    <topMaximize>yes</topMaximize>
+  </snapping>
+  <mouse>
+    <default />
+    <context name="Title">
+      <mousebind button="Left" action="DoubleClick">
+        <action name="ToggleMaximize" />
+      </mousebind>
+    </context>
+    <context name="Maximize">
+      <mousebind button="Right" action="Click">
+        <action name="ShowMenu" menu="m6-snap" />
+      </mousebind>
+    </context>
+  </mouse>
+  <resize>
+    <popupShow>Never</popupShow>
+    <drawContents>yes</drawContents>
+    <cornerRange>16</cornerRange>
+  </resize>
+  <windowSwitcher>
+    <preview>no</preview>
+    <osd show="yes" style="thumbnail" output="focused" thumbnailLabelFormat="%T" />
+  </windowSwitcher>
+  <menu>
+    <showIcons>yes</showIcons>
+  </menu>
+  <regions dropIndicator="no">
+    <region name="m6-left" x="0%" y="0%" width="33%" height="100%" />
+    <region name="m6-center" x="33%" y="0%" width="34%" height="100%" />
+    <region name="m6-right" x="67%" y="0%" width="33%" height="100%" />
+    <region name="m6-wideleft" x="0%" y="0%" width="67%" height="100%" />
+    <region name="m6-wideright" x="33%" y="0%" width="67%" height="100%" />
+  </regions>
+</labwc_config>

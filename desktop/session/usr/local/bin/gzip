@@ -1,0 +1,12 @@
+#!/bin/sh
+# GNOME File Roller needs GNU gzip's list mode. Keep the native gzip for other callers.
+case "${1-}" in
+    -l|-ql|-lq|--list)
+        if [ "/proc/$PPID/exe" -ef /usr/bin/file-roller ]; then
+            lib=/opt/s800-workstation/runtime/usr/lib/aarch64-linux-gnu
+            if [ -x "$lib/ld-linux-aarch64.so.1" ] && [ -x /opt/s800-workstation/runtime/usr/bin/gzip ]; then
+                exec "$lib/ld-linux-aarch64.so.1" --inhibit-cache --library-path "$lib" /opt/s800-workstation/runtime/usr/bin/gzip "$@"
+            fi
+        fi ;;
+esac
+exec /bin/gzip "$@"

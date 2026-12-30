@@ -1,0 +1,14 @@
+#!/bin/sh /etc/rc.common
+# One frame on the local text VT before the service queue, only at boot.
+START=00
+start() { return 0; }
+boot() {
+    (
+    read -r since _ </proc/uptime
+    /usr/bin/timeout 2 /usr/libexec/s800-first
+    result=$?
+    read -r end _ </proc/uptime
+    printf '<6>s800-first: from=%s to=%s result=%s\n' "$since" "$end" "$result" >/dev/kmsg
+    ) </dev/null >/dev/null 2>&1 &
+    return 0
+}

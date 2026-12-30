@@ -1,0 +1,4 @@
+#!/bin/sh
+name="$(cat /etc/miniai-device/hostname)" || exit 1
+printf '%s\n' "$name" |grep -Eq '^MINIAI-S900-[0-9A-F]{12}$' || exit 1
+uci -q set system.@system[0].hostname="$name" && uci -q commit system && echo "$name" > /proc/sys/kernel/hostname

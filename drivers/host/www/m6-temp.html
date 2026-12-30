@@ -1,0 +1,118 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>TsingWin·MINIAI-S900 温度与系统负载</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef3f8;color:#142c43;font:15px "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1120px;margin:auto;padding:4vh 4%}header,.row,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}h1{font-size:26px;margin:6px 0}small,footer{font-size:13px;color:#597087}small{letter-spacing:1px}#badge{padding:9px 15px;border-radius:24px;background:white;font-weight:600}.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:20px;margin:24px 0}section{padding:26px;background:white;border-radius:22px;box-shadow:0 6px 20px #23476509;min-width:0}section:first-child{background:linear-gradient(130deg,#102a45,#103858);color:white}section:first-child small{color:#b2cbdf}strong{font-size:clamp(55px,7vw,82px);font-weight:550;letter-spacing:-3px}em{font:26px sans-serif}button{border:none;background:#ffffff15;color:#c9dfef;padding:7px 12px;cursor:pointer;border-radius:9px}button.active{background:#e6f8fa;color:#12354b}canvas{display:block;width:100%;height:228px;margin-top:16px}h2{font-size:18px;margin:0 0 20px}.track{background:#edf2f7;border-radius:5px;height:7px;margin:9px 0 19px}.bar{height:100%;border-radius:5px;transition:width .4s}.rule{border-left:4px solid;padding-left:14px;flex:1;min-width:180px}.rule b{display:block;margin-bottom:5px}footer{margin-top:20px}#state{font-weight:600} @media(max-width:800px){.grid{grid-template-columns:1fr}section{padding:18px}main{padding:18px 4%}.rule{min-width:100%}}
+
+.resources{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px}
+.resources h2{margin:0;font-size:16px}
+.resources small{letter-spacing:0}
+.resources output{display:block;font-size:34px;font-weight:600;color:var(--ink);margin:8px 0 0}
+.resources canvas{height:104px;margin:4px 0}
+.resources section{background:#fff;color:#142c43}
+.resources section small{color:#597087}
+@media(max-width:680px){.resources{grid-template-columns:1fr;gap:14px}}
+</style>
+<main><header><div><small>TsingWin·MINIAI-S900　 /　 RK3588S</small><h1>温度与系统负载</h1></div><div id=badge>正在连接…</div></header>
+<div class=grid><section><div class=row><small>当前最高温度</small><div><button class=active>5 分钟</button> <button>30 分钟</button></div></div>
+<div><strong id=peak>--</strong> <em>°C</em></div><div class=row><span id=hot>等待数据</span><small id=record></small></div><canvas id=chart></canvas><div class=row><small id=spanLabel>5 分钟前</small><small>最高温度走势　·　现在</small></div></section>
+<section><h2>传感器读数</h2><div id=list></div></section></div>
+<div class=resources><section style="--ink:#126bc2"><div class=row><h2>CPU 使用率</h2><small id="cpuInfo"></small></div>
+<output id="cpu">--</output><canvas id="cpuTrend" aria-label="CPU 使用率趋势"></canvas>
+<div class=row><small class=period>5 分钟前</small><small id="cpuPeak"></small><small>现在</small></div></section><section style="--ink:#7153bd"><div class=row><h2>内存使用率</h2><small id="memoryInfo"></small></div>
+<output id="memory">--</output><canvas id="memoryTrend" aria-label="内存使用率趋势"></canvas>
+<div class=row><small class=period>5 分钟前</small><small id="memoryPeak"></small><small>现在</small></div></section></div>
+<section><div class=row><h2>过热保护</h2><h2 id=state>检查中</h2></div><div class=row>
+<div class=rule style="border-color:#e7b041"><b>70°C</b><small>记录高温告警</small></div><div class=rule style="border-color:#ef893d"><b>80°C 持续 30 秒</b><small>自动关机</small></div><div class=rule style="border-color:#e45555"><b>85°C</b><small>立即请求关机</small></div></div></section>
+<footer><span>每 2 秒刷新 · 曲线从打开页面起记录</span><span id=stamp></span></footer></main>
+<script>
+const $=id=>document.getElementById(id), names={'soc':'芯片整体','bigcore0':'CPU 大核组 1','bigcore1':'CPU 大核组 2','littlecore':'CPU 小核组','center':'芯片中心','gpu':'GPU 图形处理器','npu':'NPU 神经网络处理器'},points=[]
+let span=300000
+const tone=v=>v>=85?'#e44949':v>=80?'#dc631e':v>=70?'#be8100':'#008672'
+const historyByKey={cpu:[],memory:[]}
+let previous=null
+function sample(cpu,memory){
+ const now=Date.now()
+ let usage=null,ram=null
+ if(cpu&&previous){
+  const elapsed=cpu[0]-previous[0],idle=cpu[1]-previous[1]
+  if(elapsed>0&&idle>=0&&idle<=elapsed&&now-previous[2]<6000)usage=100*(1-idle/elapsed)
+ }
+ previous=cpu?[...cpu,now]:null
+ $('cpuInfo').textContent=!cpu?'暂时无法读取':usage===null?'正在采样…':'全部核心平均'
+ if(memory&&memory[0]>0&&memory[1]<=memory[0]){
+  const [total,available]=memory,used=total-available
+  ram=100*used/total
+  $('memoryInfo').textContent='已用 '+(used/1048576).toFixed(2)+' / '+(total/1048576).toFixed(2)+' GiB'
+ }else $('memoryInfo').textContent='暂时无法读取'
+ for(const [key,value] of Object.entries({cpu:usage,memory:ram})){
+  $(key).textContent=value===null?'--':value.toFixed(1)+'%'
+  const series=historyByKey[key]
+  series.push([now,value])
+  while(series.length&&(series[0][0]<now-1800000||series.length>910))series.shift()
+ }
+}
+function trend(key,now){
+ const c=$(key+'Trend'),w=c.clientWidth,h=c.clientHeight,d=devicePixelRatio,ctx=c.getContext('2d')
+ c.width=w*d;c.height=h*d;ctx.scale(d,d)
+ const X=t=>39+(w-45)*(1-(now-t)/span),Y=v=>10+(h-20)*(1-v/100)
+ ctx.font='11px Segoe UI, sans-serif';ctx.fillStyle='#597087';ctx.strokeStyle='#e2ebf2'
+ for(const v of [0,50,100]){
+  ctx.fillText(v+'%',0,Y(v)+4);ctx.beginPath();ctx.moveTo(39,Y(v));ctx.lineTo(w,Y(v));ctx.stroke()
+ }
+ ctx.fillStyle=ctx.strokeStyle=getComputedStyle(c).getPropertyValue('--ink').trim()
+ ctx.lineWidth=2;ctx.lineJoin='round';ctx.beginPath()
+ let last=0,peak=null,end
+ for(const [t,v] of historyByKey[key]){
+  if(t<now-span||v===null){last=0;continue}
+  if(t-last>5000)ctx.moveTo(X(t),Y(v));else ctx.lineTo(X(t),Y(v))
+  last=t;end=v;peak=Math.max(peak,v)
+ }
+ ctx.stroke()
+ if(last&&now-last<5000){ctx.beginPath();ctx.arc(X(last),Y(end),3.5,0,2*Math.PI);ctx.fill()}
+ $(key+'Peak').textContent=peak===null?'':'峰值 '+peak.toFixed(1)+'%'
+}
+function draw(){
+ for(const el of document.querySelectorAll('.period'))el.textContent=span/60000+' 分钟前'
+ for(const key of Object.keys(historyByKey))trend(key,Date.now())
+let c=$('chart'),d=devicePixelRatio,w=c.clientWidth,h=c.clientHeight,x=c.getContext('2d'),now=Date.now()
+c.width=w*d;c.height=h*d;x.scale(d,d)
+let Y=v=>10+(100-v)*(h-22)/100,X=t=>30+(w-36)*(1-(now-t)/span)
+x.font='12px Segoe UI'
+for(let v of [0,25,50,70,85,100]){
+x.strokeStyle=v==85?'#ff8788aa':v==70?'#f5b748aa':'#ffffff22';x.fillStyle=v==85?'#ff9393':v==70?'#ffd380':'#b5d0e6';x.fillText(v,0,Y(v)+4);x.setLineDash([4,4]);x.beginPath();x.moveTo(30,Y(v));x.lineTo(w,Y(v));x.stroke()}
+x.setLineDash([]);x.strokeStyle=x.fillStyle='#55efda';x.lineWidth=2.5;x.beginPath();let prev=0,last
+for(let [t,v] of points){if(t<now-span)continue;if(t-prev>5000)x.moveTo(X(t),Y(v));else x.lineTo(X(t),Y(v));prev=t;last=v}x.stroke()
+if(prev&&now-prev<5000){x.beginPath();x.arc(X(prev),Y(last),4,0,7);x.fill()}
+}
+document.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{document.querySelector('.active').className='';b.className='active';span=i?1800000:300000;$('spanLabel').textContent=(i?30:5)+' 分钟前';draw()})
+onresize=draw
+async function poll(){
+let data={},ok=false,counters={}
+try{
+let r=await fetch('/cgi-bin/m6-temperature',{cache:'no-store',signal:AbortSignal.timeout(3500)})
+if(!r.ok)throw Error()
+for(let line of (await r.text()).trim().split('\n')){
+let [k,v,a]=line.split(' ')
+if((k==='cpu'||k==='memory')&&/^\d+$/.test(v)&&/^\d+$/.test(a))counters[k]=[Number(v),Number(a)]
+if(k=='guard')ok=v=='1'
+if(Object.hasOwn(names,k)&&/^-?\d+$/.test(v))data[k]=Number(v)/1000
+}
+}catch{}
+sample(counters.cpu,counters.memory)
+let keys=Object.keys(data),max=Math.max(...Object.values(data)),connected=keys.length>0
+$('peak').textContent=connected?max.toFixed(1):'--'
+$('hot').textContent=connected?names[keys.find(k=>data[k]==max)]:'读取失败，正在重试'
+$('badge').textContent=!connected?'●  数据中断':max>=85?'●  已达关机温度':max>=80?'●  持续高温将关机':max>=70?'●  高温告警':keys.length<7?'●  传感器缺失':'●  温度正常'
+$('badge').style.color=connected&&keys.length==7?tone(max):'#cc4848'
+$('state').textContent=!connected?'状态未知':ok?'●  监测运行中':'保护心跳异常'
+$('state').style.color=connected&&ok?tone(0):'#cc4848'
+if(connected){points.push([Date.now(),max]);$('stamp').textContent='最近更新 '+new Date().toLocaleTimeString('zh-CN',{hour12:false})}
+while(points.length&&points[0][0]<Date.now()-1800000)points.shift()
+let vals=points.filter(p=>p[0]>=Date.now()-span).map(p=>p[1])
+$('record').textContent=vals.length?'时段峰值 '+Math.max(...vals).toFixed(1)+' °C':''
+$('list').innerHTML=Object.entries(names).map(([k,n])=>{let v=data[k];return '<div class=row>'+n+'<b>'+(v==null?'--':v.toFixed(1))+' °C</b></div><div class=track><div class=bar style="width:'+Math.min(100,Math.max(0,v||0))+'%;background:'+tone(v)+'"></div></div>'}).join('')
+draw()
+}
+let busy=false
+async function refresh(){if(busy)return;busy=true;try{await poll()}finally{busy=false}}
+refresh();setInterval(refresh,2000)
+</script></html>

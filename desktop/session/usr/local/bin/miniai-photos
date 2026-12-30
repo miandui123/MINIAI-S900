@@ -1,0 +1,156 @@
+#!/usr/bin/python3 -IB
+"""Local photo viewer. Use a Cairo transform instead of allocating zoomed bitmaps."""
+import sys,gi,math
+from pathlib import Path
+gi.require_version('Gtk','3.0')
+from gi.repository import Gtk,Gdk,GdkPixbuf,GLib
+
+class Photos(Gtk.Window):
+    def __init__(self,args):
+        super().__init__(title='照片')
+        self.set_default_size(1000,680)
+        self.set_icon_name('image-x-generic')
+        self.connect('destroy',Gtk.main_quit)
+        self.connect('key-press-event',self.key)
+        self.pix=self.drag=None
+        self.paths=[]
+        self.scale=1.
+        self.fit=True
+        self.dx=self.dy=0.
+        box=Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        self.add(box)
+        tools=Gtk.Box(spacing=6,margin=8)
+        box.pack_start(tools,False,False,0)
+        self.percent=Gtk.Label(label='—',width_chars=7)
+        for label,callback in [('打开',self.choose),('上一张',lambda:self.step(-1)),('下一张',lambda:self.step(1)),('适应窗口',self.reset),('原始大小',lambda:self.reset(False)),('−',lambda:self.zoom(.8)),('+',lambda:self.zoom(1.25))]:
+            if label=='适应窗口':
+                tools.pack_start(Gtk.Box(),True,True,0)
+            if label=='+':tools.pack_start(self.percent,False,False,0)
+            btn=Gtk.Button(label=label)
+            btn.connect('clicked',lambda _,cb=callback:cb())
+            tools.pack_start(btn,False,False,0)
+        v=self.view=Gtk.DrawingArea()
+        box.pack_start(v,True,True,0)
+        v.add_events(Gdk.EventMask.SCROLL_MASK|Gdk.EventMask.SMOOTH_SCROLL_MASK|Gdk.EventMask.BUTTON_PRESS_MASK|Gdk.EventMask.BUTTON_RELEASE_MASK|Gdk.EventMask.BUTTON1_MOTION_MASK)
+        for signal,fn in [('draw',self.draw),('scroll-event',self.scroll),('button-press-event',self.press),('button-release-event',self.release),('motion-notify-event',self.pan),('size-allocate',lambda *_:self.adjust())]:
+            v.connect(signal,fn)
+        self.show_all()
+        if args:self.load([Path(x).absolute() for x in args])
+        else:GLib.idle_add(self.choose)
+
+    def choose(self):
+        f=Gtk.FileChooserDialog(title='打开图片',transient_for=self,action=Gtk.FileChooserAction.OPEN)
+        f.add_buttons('取消',Gtk.ResponseType.CANCEL,'打开',Gtk.ResponseType.OK)
+        f.set_select_multiple(True)
+        filt=Gtk.FileFilter()
+        filt.add_pixbuf_formats()
+        f.add_filter(filt)
+        if f.run()==Gtk.ResponseType.OK:self.load([Path(x) for x in f.get_filenames()])
+        f.destroy()
+        if not self.pix:self.destroy()
+        return False
+
+    def load(self,paths):
+        first=paths[0]
+        if len(paths)==1:
+            try:
+                exts={'.'+e.lower() for fmt in GdkPixbuf.Pixbuf.get_formats() for e in fmt.get_extensions()}
+                paths=sorted((x for x in first.parent.iterdir() if x.suffix.lower() in exts and x.is_file()),key=lambda x:x.name.casefold())
+            except OSError:paths=[first]
+        self.paths=paths if first in paths else [first]
+        self.index=self.paths.index(first)
+        self.step(0)
+
+    def step(self,delta):
+        if not self.paths:return
+        self.index=(self.index+delta)%len(self.paths)
+        path=self.paths[self.index]
+        try:
+            if not path.is_file():raise ValueError()
+            fmt,w,h=GdkPixbuf.Pixbuf.get_file_info(str(path))
+            if not fmt or not w or not h:raise ValueError()
+            if w*h>48000000:
+                buf=GdkPixbuf.Pixbuf.new_from_file_at_scale(str(path),6500,6500,True)
+            else:buf=GdkPixbuf.Pixbuf.new_from_file(str(path))
+            self.pix=buf.apply_embedded_orientation()
+            self.set_title(path.name+'  ·  照片')
+            self.reset()
+        except (GLib.Error,OSError,ValueError,TypeError):
+            dlg=Gtk.MessageDialog(transient_for=self,modal=True,buttons=Gtk.ButtonsType.OK,message_type=Gtk.MessageType.ERROR,text='无法打开此图片')
+            dlg.format_secondary_text(path.name)
+            dlg.run()
+            dlg.destroy()
+            if not self.pix:self.destroy()
+
+    def size(self):
+        return self.view.get_allocated_width(),self.view.get_allocated_height()
+
+    def adjust(self):
+        if not self.pix:return
+        w,h=self.size()
+        if self.fit:self.scale=min(w/self.pix.get_width(),h/self.pix.get_height(),1.)
+        def bound(d,m):return max(-m,min(m,d)) if m>0 else 0.
+        self.dx=bound(self.dx,(self.pix.get_width()*self.scale-w)/2)
+        self.dy=bound(self.dy,(self.pix.get_height()*self.scale-h)/2)
+        self.percent.set_text(f'{100*self.scale:.0f}%')
+        self.view.queue_draw()
+
+    def reset(self,fit=True):
+        self.fit=fit
+        self.dx=self.dy=0.
+        self.scale=1.
+        self.adjust()
+
+    def zoom(self,factor,x=None,y=None):
+        if not self.pix:return
+        w,h=self.size()
+        self.fit=False
+        old=self.scale
+        self.scale=min(32.,max(min(.02,w/self.pix.get_width(),h/self.pix.get_height()),old*factor))
+        ratio=self.scale/old
+        self.dx=self.dx*ratio+(0 if x is None else x-w/2)*(1-ratio)
+        self.dy=self.dy*ratio+(0 if y is None else y-h/2)*(1-ratio)
+        self.adjust()
+
+    def scroll(self,_,event):
+        d=event.direction
+        if d==Gdk.ScrollDirection.SMOOTH:steps=-event.get_scroll_deltas()[2]
+        else:steps={Gdk.ScrollDirection.UP:1,Gdk.ScrollDirection.DOWN:-1}.get(d,0)
+        if steps:self.zoom(1.2**max(-5,min(5,steps)),event.x,event.y)
+        return True
+
+    def press(self,_,e):
+        if e.button!=1:return False
+        if e.type==Gdk.EventType.DOUBLE_BUTTON_PRESS:
+            self.reset(not self.fit)
+        else:self.drag=(e.x-self.dx,e.y-self.dy)
+        return True
+
+    def release(self,*_):self.drag=None
+    def pan(self,_,e):
+        if self.drag:
+            self.dx,self.dy=e.x-self.drag[0],e.y-self.drag[1]
+            self.adjust()
+
+    def key(self,_,e):
+        fn={'Left':lambda:self.step(-1),'Right':lambda:self.step(1),'Escape':self.destroy,
+            '0':self.reset,'1':lambda:self.reset(False),'plus':lambda:self.zoom(1.2),
+            'minus':lambda:self.zoom(1/1.2)}.get(Gdk.keyval_name(e.keyval))
+        if fn:fn();return True
+        return False
+
+    def draw(self,_,cr):
+        cr.set_source_rgb(.09,.10,.12)
+        cr.paint()
+        if not self.pix:return
+        w,h=self.size()
+        cr.translate(w/2+self.dx,h/2+self.dy)
+        cr.scale(self.scale,self.scale)
+        Gdk.cairo_set_source_pixbuf(cr,self.pix,-self.pix.get_width()/2,-self.pix.get_height()/2)
+        cr.paint()
+
+if __name__=='__main__':
+    GLib.set_prgname('org.xfce.ristretto')
+    GLib.set_application_name('照片')
+    window=Photos(sys.argv[1:])
+    if window.get_visible():Gtk.main()

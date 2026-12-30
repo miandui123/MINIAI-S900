@@ -1,0 +1,31 @@
+#!/bin/sh
+# The reply acknowledges delivery. Never issue a second toggle on a timeout.
+set -eu
+case "${1:-}" in
+  snip)
+    if [ -x /opt/s800-office/office ];then exec /opt/s800-office/office snip;fi
+    exec r5s-capture-screen ;;
+  start|search|date|quick|menu|settings|windows|run|standby|slot[1-9]|new[1-9]|files|recent|language) ;;
+  *) exit 2 ;;
+esac
+# The most frequent path uses exec and needs no reply pipe. The normal
+# fallback below remains available while the shell is starting.
+if [ "$1" = language ] && [ -s "$XDG_RUNTIME_DIR/m6-shell.ready" ] &&
+   [ -S "$XDG_RUNTIME_DIR/ibus-r5s" ] && read -r pid <"$XDG_RUNTIME_DIR/m6-shell.ready" &&
+   kill -0 "$pid" 2>/dev/null; then
+    exec /usr/bin/dbus-send --session --type=method_call --dest=local.m6.Desktop \
+        /local/m6/Shortcuts local.m6.Shortcuts.Press string:language
+fi
+if err=$(dbus-send --session --type=method_call --print-reply=literal --reply-timeout=900 \
+        --dest=local.m6.Desktop /local/m6/Shortcuts local.m6.Shortcuts.Press string:"$1" 2>&1); then exit 0; fi
+case "$err" in
+  *ServiceUnknown*|*UnknownObject*|*UnknownMethod*|*UnknownInterface*|*NameHasNoOwner*|*"dbus-send: not found"*) ;;
+  *) exit 1 ;;
+esac
+case "$1" in
+  standby) exec /usr/bin/gdbus call --session --timeout 1 --dest local.m6.Desktop --object-path /local/m6/Desktop --method org.gtk.Actions.Activate standby '[]' '{}' ;;
+  language) exec r5s-input toggle ;;
+  files) exec thunar --window ;;
+  recent) exec thunar --window recent:/// ;;
+  *) exec /opt/m6-shell/bin/m6-ui "$1" ;;
+esac

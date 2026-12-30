@@ -1,0 +1,24 @@
+/* M6 desktop icons. Scoped to Xfdesktop, leaves application content intact. */
+#xfdesktop-icon-view.view, XfdesktopIconView.view {
+ background-color:transparent; color:#ffffff;
+ text-shadow:0 1px 3px #081933, 0 1px 2px #0e2542;
+ -XfdesktopIconView-cell-spacing: 5;
+ -XfdesktopIconView-cell-padding: 7;
+ -XfdesktopIconView-cell-text-width-proportion: 1.85;
+ -XfdesktopIconView-ellipsize-icon-labels: true;
+}
+#xfdesktop-icon-view.view:active, #xfdesktop-icon-view.view:selected {background-color:rgba(90,167,248,.38);color:#ffffff;}
+
+/* Give the file manager a lighter toolbar and navigation column. */
+.thunar, .thunar-window, #ThunarWindow { color:#1d2733; }
+.thunar toolbar, .thunar menubar, .thunar-window toolbar, .thunar-window menubar {
+ background:#f5f8fc; box-shadow:none; border-color:#dfe5ec;
+}
+.thunar toolbar, .thunar-window toolbar { padding:5px 7px; }
+.thunar toolbar button, .thunar-window toolbar button { border-radius:6px; padding:5px; }
+.thunar toolbar entry, .thunar-window toolbar entry { border-radius:7px; border:1px solid #cfd8e5; background:white; box-shadow:none; padding:0 9px; }
+.thunar toolbar entry:focus, .thunar-window toolbar entry:focus { border-bottom:2px solid #0673cb; }
+.thunar .sidebar, .thunar .sidebar treeview, .thunar-window .sidebar treeview, .thunar .sidebar .view { background:#f2f6fb; color:#26354a; }
+.thunar .sidebar treeview, .thunar-window .sidebar treeview { -GtkTreeView-vertical-separator: 9; }
+.thunar .sidebar treeview:selected, .thunar-window .sidebar treeview:selected { background:#d7e9fc; color:#123151; }
+.thunar statusbar, .thunar-window statusbar { background:#f7f9fd; border-top:1px solid #e6ebf1; }

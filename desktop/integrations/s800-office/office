@@ -1,0 +1,62 @@
+#!/bin/sh
+set -eu
+test "$(id -u)" = 1000
+dir=$(cd "$(dirname "$0")" && pwd -P)
+action=$1
+shift
+export LANG=zh_CN.UTF-8 LANGUAGE=zh_CN:zh-Hans-CN:zh
+if [ -z "$(printenv WAYLAND_DISPLAY || :)" ] && [ -r "$XDG_RUNTIME_DIR/display" ]; then
+    WAYLAND_DISPLAY=$(cat "$XDG_RUNTIME_DIR/display"); export WAYLAND_DISPLAY
+fi
+case "$action" in
+    wechat|qq)
+        # No file and one verified, running chat window. On any other
+        # state keep the original sandbox, tray and cold-start logic.
+        if [ "$#" = 0 ] && [ -x "$dir/fast-restore" ] &&
+            "$dir/fast-restore" "$action"; then exit 0; fi
+        exec "$dir/launch.py" "$action" "$@" ;;
+    wps|et|wpp|wpspdf|wpsoffice)
+        if [ -x "$dir/wps-monitor" ]; then exec "$dir/wps-monitor" "$action" "$@"; fi
+        exec "$dir/launch.py" "$action" "$@" ;;
+    writer|calc|impress|startcenter)
+        # Keep the existing Office tabs, filters, recovery and user profile.
+        # Only the S800 Wayland session with its native IBus module opts in.
+        # A caller may explicitly select GTK 3 for a legacy workflow.
+        ui=gtk3
+        if [ "${XDG_SESSION_TYPE:-}" = wayland ] && [ "${GDK_BACKEND:-wayland}" = wayland ] &&
+            [ "${SAL_USE_VCLPLUGIN:-}" != gtk3 ] && [ -r /usr/lib/libreoffice/program/libvclplug_gtk4lo.so ] &&
+            [ -r /usr/lib/gtk-4.0/4.0.0/immodules/libim-ibus.so ]; then ui=gtk4;fi
+        if [ "$ui" = gtk4 ]; then
+            # Keep GTK4 on Wayland. Use the local GTK IBus module so a
+            # fast following keystroke cannot overtake a text-input-v3
+            # commit. Apply to this editor only, never change the desktop
+            # engine, other applications or an explicit module override.
+            panel=
+            if [ "${GTK_IM_MODULE:-ibus}" = ibus ] && [ -S "$XDG_RUNTIME_DIR/ibus-r5s" ] &&
+                [ -r "$XDG_RUNTIME_DIR/m6-sogou/panel.pid" ];then
+                read -r panel <"$XDG_RUNTIME_DIR/m6-sogou/panel.pid" || panel=
+            fi
+            case "$panel" in
+                ''|*[!0-9]*) ;;
+                *) if [ "/proc/$panel/exe" -ef /usr/lib/ibus/ibus-ui-gtk3 ] &&
+                      tr '\0' '\n' <"/proc/$panel/cmdline" | grep -Fxq -- --enable-wayland-im;then
+                       export IBUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/ibus-r5s"
+                       export GTK_IM_MODULE=ibus IBUS_ENABLE_SYNC_MODE=1
+                   fi ;;
+            esac
+            # Session D-Bus activation does not always inherit this setting.
+            export GSK_RENDERER="${GSK_RENDERER:-cairo}"
+        fi
+        export SAL_USE_VCLPLUGIN="$ui" SAL_DISABLE_OPENCL=1
+        if [ "$action" != startcenter ]; then set -- "--$action" "$@";fi
+        exec /usr/bin/libreoffice --nologo --nofirststartwizard "$@" ;;
+    web) exec /usr/bin/firefox "file://$dir/365.html" ;;
+    archive) exec /usr/bin/file-roller "$@" ;;
+    reader) exec /usr/bin/papers "$@" ;;
+    pages) exec /usr/bin/python3 -IB "$dir/pages.py" "$@" ;;
+    scan) export SANE_CONFIG_DIR="$dir/scanners";exec /usr/bin/simple-scan ;;
+    print) exec "$dir/printer" ;;
+    share) exec /usr/bin/python3 -IB "$dir/share.py" "$@" ;;
+    snip) exec /usr/bin/python3 -IB "$dir/snip.py" ;;
+    *) exit 1;;
+esac

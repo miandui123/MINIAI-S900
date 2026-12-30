@@ -1,0 +1,1280 @@
+{
+  "emmc": {
+    "host/etc/init.d/miniai-maint": {
+      "mode": 493,
+      "sha256": "1b46a792117cfb865d8a2c3f6312539890faac30fdbf89b05786b05c8546659e",
+      "source": "boot/emmc/etc/init.d/miniai-maint"
+    },
+    "host/etc/init.d/miniai-unit": {
+      "mode": 493,
+      "sha256": "210b1dee0e495952fa80f6fb4cbc54118bbce3006e439f6e5f77f7afa3b2240f",
+      "source": "boot/emmc/etc/init.d/miniai-unit"
+    },
+    "host/lib/preinit/89_miniai_nvme": {
+      "mode": 493,
+      "sha256": "e333b4d464502486ba7b46952ca265f1715b502928611fe45b75a0e783b06c98",
+      "source": "boot/emmc/lib/preinit/89_miniai_nvme"
+    },
+    "host/usr/libexec/miniai-nvme-boot": {
+      "mode": 448,
+      "sha256": "4a4c6e304d49e4f28bc44ccdbe987a9e32fc2be056c932dd1771d78d6082761f",
+      "source": "boot/emmc/usr/libexec/miniai-nvme-boot"
+    }
+  },
+  "shared": {
+    "host/etc/hotplug.d/usb/11-miniai-storage": {
+      "mode": 420,
+      "sha256": "dcd3c9b82e3d788e77236533c6079598369588cca0be599340b329c11fb2689c",
+      "source": "drivers/host/etc/hotplug.d/usb/11-miniai-storage"
+    },
+    "host/etc/init.d/m6-desktop": {
+      "mode": 493,
+      "sha256": "8e1f0d9ac396a0a5cc61cf92d642826d4ca4b5ea1eb862b844a3584d117ee242",
+      "source": "firmware/host/etc/init.d/m6-desktop"
+    },
+    "host/etc/init.d/m6-temp": {
+      "mode": 493,
+      "sha256": "9c870ff48b4223c049c8f2541b1524c4a8b603cd19568db6cd59c7945f853c90",
+      "source": "drivers/host/etc/init.d/m6-temp"
+    },
+    "host/etc/init.d/miniai-net-led": {
+      "mode": 493,
+      "sha256": "d136e317d37cce0a32b1ab1ae37b01d62e4449916523d58c680f27e6803e163d",
+      "source": "drivers/host/etc/init.d/miniai-net-led"
+    },
+    "host/etc/init.d/miniai-usb-boot": {
+      "mode": 493,
+      "sha256": "881a8be817cebdf8f4a4f54be5de3dced697cdbe3ba9b4f7e7df35b541fa9c9e",
+      "source": "drivers/host/etc/init.d/miniai-usb-boot"
+    },
+    "host/etc/init.d/miniai-user-key": {
+      "mode": 493,
+      "sha256": "9d4dda1b7f387e2117bc67929b415b682e20a5579d50295a45cce340da38d491",
+      "source": "drivers/host/etc/init.d/miniai-user-key"
+    },
+    "host/etc/init.d/s800-early": {
+      "mode": 493,
+      "sha256": "6d309964ab49efd893025852777ed1dc972d986a34908ec0ad64c049a025df18",
+      "source": "firmware/host/etc/init.d/s800-early"
+    },
+    "host/etc/init.d/s800-first": {
+      "mode": 493,
+      "sha256": "c0c93514de0eaddf07eb9ad1ab5b449d3dd2f905b9123dd98b7aa071c8b5e578",
+      "source": "firmware/host/etc/init.d/s800-first"
+    },
+    "host/etc/init.d/s800-life": {
+      "mode": 448,
+      "sha256": "bc21ab9899236c4744f9fec99900116f843a072d03625186ac5314a678670815",
+      "source": "settings/host/etc/init.d/s800-life"
+    },
+    "host/etc/init.d/s800-net": {
+      "mode": 448,
+      "sha256": "df88e977d961483e4f860a9841e73e09c448f3460c0da24b3e89b16a7253f09d",
+      "source": "settings/host/etc/init.d/s800-net"
+    },
+    "host/etc/init.d/s800-power": {
+      "mode": 493,
+      "sha256": "503e49fc44d735562e4457fae1738c956bdd39ca7c0c5ec4ac3ba73ec4e2d651",
+      "source": "desktop/signed/s800-power.init"
+    },
+    "host/etc/init.d/s800-store-recover": {
+      "mode": 493,
+      "sha256": "395af3b978fee739ebf5b5f743fd84c5f42ecb5554f2ac4552b846b8bf8f17c9",
+      "source": "firmware/host/etc/init.d/s800-store-recover"
+    },
+    "host/etc/init.d/tsingpaws-m6": {
+      "mode": 493,
+      "sha256": "c8b8015641fc782f7c204591133dcb1c562f19cafae2ab213e2e1ce662ddced7",
+      "source": "firmware/host/etc/init.d/tsingpaws-m6"
+    },
+    "host/etc/triggerhappy/triggers.d/example.conf": {
+      "mode": 420,
+      "sha256": "6750cf5e008811f0536fec63bf51980f2e028fde2ed45ad507103b73014f57b9",
+      "source": "drivers/host/etc/triggerhappy/triggers.d/example.conf"
+    },
+    "host/opt/m6-desktop/launch.py": {
+      "mode": 493,
+      "sha256": "8dc81865b58e753ce62a5493baedd3974d15f7df722f8229bb918937f4a6ba8d",
+      "source": "firmware/host/opt/m6-desktop/launch.py"
+    },
+    "host/opt/m6-desktop/m6-graphics": {
+      "mode": 493,
+      "sha256": "3383458928c7013583e5329b769d3e72fbce5f576c4c34c2d3008e95b3e501bb",
+      "source": "firmware/host/opt/m6-desktop/m6-graphics"
+    },
+    "host/opt/m6-desktop/performance.sh": {
+      "mode": 493,
+      "sha256": "7e2887ccdb693395b8614a362fb7ea73a1b0d7cb488bc16d5b892e4b3628e99e",
+      "source": "firmware/host/opt/m6-desktop/performance.sh"
+    },
+    "host/usr/libexec/m6-desktop": {
+      "mode": 493,
+      "sha256": "08bb199d678b8d68df5b33e5146f4f2b45f4cfed3297a3617ed55c07176583b8",
+      "source": "firmware/host/usr/libexec/m6-desktop"
+    },
+    "host/usr/libexec/miniai-net-led": {
+      "mode": 493,
+      "sha256": "af350733049d6bac9083db83f848411405713aabec3c36a3679c7644cf545a24",
+      "source": "drivers/host/usr/libexec/miniai-net-led"
+    },
+    "host/usr/libexec/miniai-radio": {
+      "mode": 493,
+      "sha256": "d31f05c5014e5493825814256ea1b13947c1d4ac46f343b0e0fa374cfa155e60",
+      "source": "firmware/host/usr/libexec/miniai-radio"
+    },
+    "host/usr/libexec/s800-life": {
+      "mode": 448,
+      "sha256": "20a6c030d2e400049a0965417ba6ba3ef285a73b31621c59498a933b75be5b26",
+      "source": "settings/host/usr/libexec/s800-life"
+    },
+    "host/usr/libexec/s800-life.py": {
+      "mode": 493,
+      "sha256": "2110d07c1ca951d3d15728b0dafb892ff5e8b0fd0607162265176d72d3e39252",
+      "source": "settings/host/usr/libexec/s800-life.py"
+    },
+    "host/usr/libexec/s800-net": {
+      "mode": 448,
+      "sha256": "bd051ad1a35a712f098418f42cbb65c7b35dafb7386bd8f5181a713f4d71727c",
+      "source": "settings/host/usr/libexec/s800-net"
+    },
+    "host/usr/libexec/s800-network.py": {
+      "mode": 384,
+      "sha256": "238784fd84ec33cc3a5f98b84d5191e1d3551c05b79eac61d8ced69e9519b507",
+      "source": "settings/host/usr/libexec/s800-network.py"
+    },
+    "host/usr/libexec/s800-power": {
+      "mode": 493,
+      "sha256": "55724428a1f2ae72cad9cc531f6dd35260e73cc41222dda47dd1c296a6a3d56a",
+      "source": "desktop/signed/s800-power.start"
+    },
+    "host/usr/libexec/tsingpaws-m6": {
+      "mode": 493,
+      "sha256": "7311c782240e2d1535f84f7a3c1d0b4e9131bd6a3db300830a88cd3e57847461",
+      "source": "firmware/host/usr/libexec/tsingpaws-m6"
+    },
+    "host/www/luci-static/resources/view/status/include/10_system.js": {
+      "mode": 420,
+      "sha256": "8c03c1c514a0b332dc1b0156ed521d954f3e257f4785328353bf379361ae9c81",
+      "source": "firmware/host/www/luci-static/resources/view/status/include/10_system.js"
+    },
+    "host/www/m6-temp.html": {
+      "mode": 420,
+      "sha256": "6b4102194780f4edf6af295b408923b274893521cd97c4115ba1b2836ad4a405",
+      "source": "drivers/host/www/m6-temp.html"
+    },
+    "system/opt/m6-accel/bin/deploy.py": {
+      "mode": 493,
+      "sha256": "6bf47a7fdb343eb95036b0769b4bf048c478dbb6044c053f31ddd4faa3dab388",
+      "source": "drivers/graphics/bin/deploy.py"
+    },
+    "system/opt/m6-accel/bin/guard.py": {
+      "mode": 493,
+      "sha256": "1ad704e9389d15810c26246fc7726a116db6d632e5072c73f7f7bd2d0c24666f",
+      "source": "drivers/graphics/bin/guard.py"
+    },
+    "system/opt/m6-accel/bin/m6-browser": {
+      "mode": 384,
+      "sha256": "a20ed15a2486b6eda23f8f264289f5a070315140ea21caf5044b534bcf94c86c",
+      "source": "drivers/graphics/bin/m6-browser"
+    },
+    "system/opt/m6-accel/bin/m6-graphics": {
+      "mode": 493,
+      "sha256": "2bcf5aefcff7119ae3c670bbfe49377d2fa56058d594dca8a47886f3491341d7",
+      "source": "drivers/graphics/bin/m6-graphics"
+    },
+    "system/opt/m6-accel/bin/m6-player": {
+      "mode": 493,
+      "sha256": "d2cc843765b053978979b3a3d44b5869a4275bb2ed2437684685851c3b61e0fb",
+      "source": "drivers/graphics/bin/m6-player"
+    },
+    "system/opt/m6-accel/bin/m6theme.py": {
+      "mode": 420,
+      "sha256": "55bda932f5aa4fdbd2352acaa6d55eac3c7c0f88d6c58a10cafba8c10d1d9e6e",
+      "source": "drivers/graphics/bin/m6theme.py"
+    },
+    "system/opt/m6-accel/bin/publish-media.py": {
+      "mode": 493,
+      "sha256": "14fff1800bcaab1cb6c7c30af1222d0004fb2f47bfa32085b45b146d2f932098",
+      "source": "drivers/graphics/bin/publish-media.py"
+    },
+    "system/opt/m6-accel/bin/publish-web.py": {
+      "mode": 493,
+      "sha256": "5bea8004de264eb174dc0344d68e3879d54efc7bbdfba5f6ca51f5daf221cfc1",
+      "source": "drivers/graphics/bin/publish-web.py"
+    },
+    "system/opt/m6-accel/bin/r5s-desktop-user": {
+      "mode": 493,
+      "sha256": "ed7ad01dc7eb63b85c3f9292a9718168c393b38bd5bde9cf94476dbd7273a894",
+      "source": "drivers/graphics/bin/r5s-desktop-user"
+    },
+    "system/opt/m6-accel/bin/r5s-session": {
+      "mode": 493,
+      "sha256": "87192176f7777922b8aa3f6e8926378285b52423546130641592283a6ddb3082",
+      "source": "drivers/graphics/bin/r5s-session"
+    },
+    "system/opt/m6-accel/bin/xwayland-gles": {
+      "mode": 493,
+      "sha256": "21be1b81b58255a4a6549f1b66f7d69d82a1823ba9c4f66c5b8925a95107f04e",
+      "source": "drivers/graphics/bin/xwayland-gles"
+    },
+    "system/opt/m6-shell/M6-Light/openbox-3/themerc": {
+      "mode": 420,
+      "sha256": "7725df4b51587b05426432dc3451657ec53dc673c86cbc5d053c88d10403ac8a",
+      "source": "desktop/signed/payload/themerc"
+    },
+    "system/opt/m6-shell/autostart": {
+      "mode": 493,
+      "sha256": "3e1248e0d8c50426dddcf839514bb9de02aae4151128c815d3c638a72da2b1d6",
+      "source": "desktop/shell/autostart"
+    },
+    "system/opt/m6-shell/bin/m6-session": {
+      "mode": 493,
+      "sha256": "c5e49c607a8402d24fcd07ef8ed9a8b726e773706de0399ba652615358751444",
+      "source": "desktop/shell/bin/m6-session"
+    },
+    "system/opt/m6-shell/bin/m6-switch": {
+      "mode": 493,
+      "sha256": "106a771562639c3c2f8d9998f621eb5b9c810ca45a5bc41105f5a2ec4253ab0b",
+      "source": "desktop/signed/payload/m6-switch"
+    },
+    "system/opt/m6-shell/bin/m6-thumbnails": {
+      "mode": 493,
+      "sha256": "2c32e81535dcc8117817437ca9160ea60b32032a5556b687ecdfc13f98de483c",
+      "source": "desktop/shell/bin/m6-thumbnails"
+    },
+    "system/opt/m6-shell/bin/m6-ui": {
+      "mode": 493,
+      "sha256": "0bd30b7940cdc1c296f75bac18ee73304ef6595c19e6ab2586bb7a791f1915ca",
+      "source": "desktop/shell/bin/m6-ui"
+    },
+    "system/opt/m6-shell/bin/setup-desktop.py": {
+      "mode": 493,
+      "sha256": "066f197ef8d84e03fbe8a10af29d9b1c68377e262324926fd2d8cb002c3e3250",
+      "source": "desktop/shell/bin/setup-desktop.py"
+    },
+    "system/opt/m6-shell/desktop.css": {
+      "mode": 420,
+      "sha256": "015c54d437015f3bb3cfe408a2c3bfc4b7d659d75be96550e0db5aa4877cc4ee",
+      "source": "desktop/signed/payload/desktop.css"
+    },
+    "system/opt/m6-shell/m6-computer.desktop": {
+      "mode": 420,
+      "sha256": "0c1b96f425f7ea56225efaf79c76c54baef1be2dc2305a4e2924dd7f1079debe",
+      "source": "desktop/shell/m6-computer.desktop"
+    },
+    "system/opt/m6-shell/m6-settings.desktop": {
+      "mode": 420,
+      "sha256": "f5ad0b3a11e28552e0296369fd9b9fe7375a4ac180cfc43eb949c230a6fd10b0",
+      "source": "desktop/shell/m6-settings.desktop"
+    },
+    "system/opt/m6-shell/menu.css": {
+      "mode": 420,
+      "sha256": "914c6f0d04d46e3e9f68ba40a779aade6cd01ab8f55a8d5fc129251e062fec18",
+      "source": "desktop/signed/payload/menu.css"
+    },
+    "system/opt/m6-shell/menu.xml": {
+      "mode": 420,
+      "sha256": "255f2caaf0314ac5c4c060dba2ae403e03deeb026763e1326143a4455b2a9aa7",
+      "source": "desktop/shell/menu.xml"
+    },
+    "system/opt/m6-shell/performance.sh": {
+      "mode": 493,
+      "sha256": "7e2887ccdb693395b8614a362fb7ea73a1b0d7cb488bc16d5b892e4b3628e99e",
+      "source": "firmware/host/opt/m6-desktop/performance.sh"
+    },
+    "system/opt/m6-shell/rc.xml": {
+      "mode": 420,
+      "sha256": "f569a080d91467f577bd3e9e64078075b39a442a35097be550ea1236919a5dbf",
+      "source": "desktop/signed/payload/rc.xml"
+    },
+    "system/opt/m6-shell/s800/files.css": {
+      "mode": 420,
+      "sha256": "3beb92f1b1e2f85bdf643803242cba6460bed6d3d70b9a1c5dbb669c1e87896c",
+      "source": "assets/files.css"
+    },
+    "system/opt/m6-shell/s800/m6-computer.desktop": {
+      "mode": 420,
+      "sha256": "c285ea866c5af6d0ea5e16f0775b85494c98a699875907c2fbd0a232dc136416",
+      "source": "desktop/shell/s800/m6-computer.desktop"
+    },
+    "system/opt/m6-shell/s800/profile.py": {
+      "mode": 493,
+      "sha256": "23b15a1a1e192cd90e06474e8ffa44642527d9130735e6dfe4c9e67bc23ba060",
+      "source": "desktop/shell/s800/profile.py"
+    },
+    "system/opt/m6-shell/s800/s800-computer": {
+      "mode": 493,
+      "sha256": "9997de9b272ce56531c1e3020131bac34430de97d8313905394976b2ee8b13a3",
+      "source": "desktop/shell/s800/s800-computer"
+    },
+    "system/opt/m6-shell/shell.css": {
+      "mode": 420,
+      "sha256": "4a2ced9a1f48b8edfcb2b0e6b28fa43e18f4dba2517e83b242be2cbda633181d",
+      "source": "assets/shell.css"
+    },
+    "system/opt/m6-shell/shell.py": {
+      "mode": 493,
+      "sha256": "7f39d07e720be1dc4ceb40b996e0f42f0e1b39b84d95c126badd49c4592c64e3",
+      "source": "desktop/signed/payload/shell.py"
+    },
+    "system/opt/miniai-fix82/archive.py": {
+      "mode": 493,
+      "sha256": "056504676c5b8268703115b874f89fc7502d3b1e4eaa044e9cfdcbebfe465d42",
+      "source": "desktop/integrations/miniai-fix82/archive.py"
+    },
+    "system/opt/miniai-store/ai_deploy.py": {
+      "mode": 420,
+      "sha256": "ca4ec0145e2cfb0bb8e4ec8bf0026b0e66ffd9e0404ace0afb654b928b364cde",
+      "source": "store/ai_deploy.py"
+    },
+    "system/opt/miniai-store/ai_local.py": {
+      "mode": 420,
+      "sha256": "f8df0ad7c5cf3a204b6805a4c723b02c1ec35f5ab8c9e3a7484259cf613d2c2c",
+      "source": "store/ai_local.py"
+    },
+    "system/opt/miniai-store/app.pub": {
+      "mode": 420,
+      "sha256": "e12177e05d2773bea09ea0c48caf1ec9bf21203f49cfe7d5d28b04e92e09728e",
+      "source": "store/app.pub"
+    },
+    "system/opt/miniai-store/app_data.py": {
+      "mode": 420,
+      "sha256": "a02d8e00f5c0702dcdc7a3251526d776890a7ea0a6d5b2f03dbc0f89f30a1a5a",
+      "source": "store/app_data.py"
+    },
+    "system/opt/miniai-store/chrome81.py": {
+      "mode": 420,
+      "sha256": "0f07f80df7206322b2cb363c39b2a0bb0e16fc9f6bda8738383d54f0845ea5fc",
+      "source": "store/chrome81.py"
+    },
+    "system/opt/miniai-store/client.py": {
+      "mode": 420,
+      "sha256": "b266bf9e16a1e465786e94c77bbbf0acfa3acde8aba8ab56ef0b998d65fc1523",
+      "source": "desktop/signed/payload/client.py"
+    },
+    "system/opt/miniai-store/common.py": {
+      "mode": 420,
+      "sha256": "beb951589cf2ff486b9e43d480df5110897e6e0c422e1cccb12b6f7ff3e98c47",
+      "source": "store/common.py"
+    },
+    "system/opt/miniai-store/compat17.py": {
+      "mode": 420,
+      "sha256": "7829f112a151a4a5a918904f521af9d75f1203c9a6245802e0502c4cee9964c8",
+      "source": "store/compat17.py"
+    },
+    "system/opt/miniai-store/compat87.py": {
+      "mode": 420,
+      "sha256": "a64d3bfb9e715a6568bcc73f484a5e20c7382502fdc8833aacca740875dadfec",
+      "source": "store/compat87.py"
+    },
+    "system/opt/miniai-store/compat_feed.py": {
+      "mode": 420,
+      "sha256": "3d6e6c7a53b89507ba14f9c843aac3ac07bc5bec5141ea67232ee9baf279e782",
+      "source": "store/compat_feed.py"
+    },
+    "system/opt/miniai-store/engine.py": {
+      "mode": 420,
+      "sha256": "1fdcb1544a5fbd00498ea21b30447751651e11e0f5f7c3a8d791c4e3aa9850d8",
+      "source": "store/engine.py"
+    },
+    "system/opt/miniai-store/feed_cache.py": {
+      "mode": 420,
+      "sha256": "eb138d3fc7711865ffb1e92848bf172b5f9c7f93b2b41f98ce6e40a08b9ff49b",
+      "source": "store/feed_cache.py"
+    },
+    "system/opt/miniai-store/install_tx.py": {
+      "mode": 420,
+      "sha256": "5ca4fffd944400fbaad55557a527575ea9901b05f90f339c0a636ce799a1c1e6",
+      "source": "store/install_tx.py"
+    },
+    "system/opt/miniai-store/lsbundle.py": {
+      "mode": 420,
+      "sha256": "d9bd4f96ec4b0cb00459b364bdd73eba680d6c1f231c4b8da944672a7feda21e",
+      "source": "store/lsbundle.py"
+    },
+    "system/opt/miniai-store/native_format.py": {
+      "mode": 420,
+      "sha256": "cef5f7884e846f69974c9d8c958f86b76abf23e7361c5ee0548d786120b19af1",
+      "source": "store/native_format.py"
+    },
+    "system/opt/miniai-store/native_install.py": {
+      "mode": 420,
+      "sha256": "a72cc965c38288313ac49a7d9a0c927f9e4cb6a6fcb80091a432a7b06c4d3a1c",
+      "source": "store/native_install.py"
+    },
+    "system/opt/miniai-store/native_map.py": {
+      "mode": 420,
+      "sha256": "e6d1cd22eb19d6271665506771bb1823258ad2bd837aa75f92e8310949b343c5",
+      "source": "store/native_map.py"
+    },
+    "system/opt/miniai-store/office_templates.py": {
+      "mode": 420,
+      "sha256": "2e8cc4d2f7658318411be1b5bf33764600c1d35d25c285f2ebcbd5f9dd0469da",
+      "source": "store/office_templates.py"
+    },
+    "system/opt/miniai-store/pool.py": {
+      "mode": 420,
+      "sha256": "c4f5366ef1eab5de8caa76a9f1c19f34bbddca4c5515744b163bc7dc61f078d4",
+      "source": "store/pool.py"
+    },
+    "system/opt/miniai-store/rd96/settings96.py": {
+      "mode": 420,
+      "sha256": "26fa24114440706929fe639ede9e11824cb9bcd8ad04f2333eb455c963c5f6ee",
+      "source": "desktop/signed/settings96.py"
+    },
+    "system/opt/miniai-store/runtime-policy.json": {
+      "mode": 420,
+      "sha256": "c39faeca196dc6494099758a468f0f057bbf69858a5c8d59c75453230794939f",
+      "source": "store/runtime-policy.json"
+    },
+    "system/opt/miniai-store/runtime17.py": {
+      "mode": 420,
+      "sha256": "040e8782ed7e8ef89dd7aec6c3c7964277b84c41f9662a784651fb7545f9f40e",
+      "source": "store/runtime17.py"
+    },
+    "system/opt/miniai-store/rustdesk_18.py": {
+      "mode": 493,
+      "sha256": "d87507bd750cf31fbfa5e29297189919674bda52e07ed8f218835debda540999",
+      "source": "store/rustdesk_18.py"
+    },
+    "system/opt/miniai-store/store_route.py": {
+      "mode": 420,
+      "sha256": "b944c2ede4a1b55044cb61796f76a712ccdf3f5fb504c410768aab273bb1c5ed",
+      "source": "desktop/signed/payload/store_route.py"
+    },
+    "system/opt/miniai-store/transfers.py": {
+      "mode": 420,
+      "sha256": "62d9df5074755db73a5b1bee2814f7dd76831dab13eaeb0cd76e0a23d4570790",
+      "source": "store/transfers.py"
+    },
+    "system/opt/miniai-store/tsingpaws_desktop.py": {
+      "mode": 420,
+      "sha256": "a988ade9e0d0cdbfd9551ca39c0719e934e27cd4ee62deb787fd86d07a2cf577",
+      "source": "store/tsingpaws_desktop.py"
+    },
+    "system/opt/miniai-store/vendor_codex.py": {
+      "mode": 420,
+      "sha256": "04207e2dcff757d5c4c7298fbd37a2f29643abdbc0bdc039144cca20aaba7606",
+      "source": "store/vendor_codex.py"
+    },
+    "system/opt/miniai-store/vendor_store.py": {
+      "mode": 420,
+      "sha256": "652e5b05c008721f3625368c316e4ed4b9f71206eec05d46463dcd0ecfcc0601",
+      "source": "store/vendor_store.py"
+    },
+    "system/opt/miniai-store/vendor_workbuddy.py": {
+      "mode": 420,
+      "sha256": "085e5d54f5caa9a71a835ed7a065361ec6157cea0d4ea211b9d421d54700fb9c",
+      "source": "store/vendor_workbuddy.py"
+    },
+    "system/opt/miniai-store/vendor_workspace.py": {
+      "mode": 420,
+      "sha256": "fbe8c4b580f5ad74577c6ad360b602921d86035eb25cd5ead2478f13c9548d7b",
+      "source": "desktop/signed/payload/vendor_workspace.py"
+    },
+    "system/opt/miniai-store/web.py": {
+      "mode": 493,
+      "sha256": "2b3773a417235ea4e4285109ca7cfeb2d42e9b41b388442212df26113b4edad1",
+      "source": "store/web.py"
+    },
+    "system/opt/miniai-store/wps-zh90.conf": {
+      "mode": 420,
+      "sha256": "72cdf65c1be3954ef91f4e0399777f6365866f5a7c9d06007c4434ee4b6cd2a6",
+      "source": "store/wps-zh90.conf"
+    },
+    "system/opt/miniai-store/wps_store_launch.py": {
+      "mode": 420,
+      "sha256": "4a5abca1edd787d6ae47b35bbc945394d07fbdb93fff5fe54993c4e230d65dab",
+      "source": "desktop/signed/payload/wps_store_launch.py"
+    },
+    "system/opt/miniai-store/wps_store_recovery.py": {
+      "mode": 420,
+      "sha256": "8094ff802076eb21eec97318494b2cd755086224279c1cfd48872b9d0f2b7faa",
+      "source": "store/wps_store_recovery.py"
+    },
+    "system/opt/miniai-store/wps_store_requests.py": {
+      "mode": 420,
+      "sha256": "6ed58a6bbcf32a5072101e4f0c8e0604d46eef82936220c9d05c1d785f8fec52",
+      "source": "store/wps_store_requests.py"
+    },
+    "system/opt/s800-apps54/baobab.svg": {
+      "mode": 420,
+      "sha256": "0af8d9f03130722757c811728c76a4bb5907ccd8e9e1027f61f370900fe74db3",
+      "source": "settings/apps/baobab.svg"
+    },
+    "system/opt/s800-apps54/catalog.py": {
+      "mode": 448,
+      "sha256": "16c7a37937fc3cce4f1bcaea489a471ea7e9b60c6dfcf68eb56ae27c389143af",
+      "source": "settings/apps/catalog.py"
+    },
+    "system/opt/s800-apps54/geany.svg": {
+      "mode": 420,
+      "sha256": "0ab38a4c312cc0fe259aa3ce8b362dde4f1517a6385f0608e2f67866f775d140",
+      "source": "settings/apps/geany.svg"
+    },
+    "system/opt/s800-apps54/gnome-2048.svg": {
+      "mode": 420,
+      "sha256": "0132b09897d33c0556caa5dea2bd392c67b94968680841c3d34b36bae04fdf71",
+      "source": "settings/apps/gnome-2048.svg"
+    },
+    "system/opt/s800-apps54/gnome-mines.svg": {
+      "mode": 420,
+      "sha256": "97a1735a315ab427c14efcba5dc2e455d0a766b9957b1039224de592e7099803",
+      "source": "settings/apps/gnome-mines.svg"
+    },
+    "system/opt/s800-apps54/gnome-sudoku.svg": {
+      "mode": 420,
+      "sha256": "30ca597b3bf50c16bc82e68b1ae914eb804fb443090f1cd3aada8eab698d041a",
+      "source": "settings/apps/gnome-sudoku.svg"
+    },
+    "system/opt/s800-apps54/gnome-taquin.svg": {
+      "mode": 420,
+      "sha256": "09835c2dd4b2a5703daa82dc024a7505044242d5792413226a345c18dec734d4",
+      "source": "settings/apps/gnome-taquin.svg"
+    },
+    "system/opt/s800-apps54/manager.py": {
+      "mode": 448,
+      "sha256": "470eb49d8191bca28ce07c0b72519d7c71917a96a97f7d54f5860d79b3cb04bb",
+      "source": "settings/apps/manager.py"
+    },
+    "system/opt/s800-apps54/meld.svg": {
+      "mode": 420,
+      "sha256": "06779b4d40cad1e9ea0cadacd0418b900d4265135e0f829cc19d1f1115729840",
+      "source": "settings/apps/meld.svg"
+    },
+    "system/opt/s800-chatgpt/chatgpt.desktop.in": {
+      "mode": 420,
+      "sha256": "68d17ecea4c15b993d7f3365e83c12d042fc1ea782c7c116d76c89c13905bf94",
+      "source": "desktop/integrations/s800-chatgpt/chatgpt.desktop.in"
+    },
+    "system/opt/s800-chatgpt/dependencies.json": {
+      "mode": 420,
+      "sha256": "d735fe8fea7ec389c2b4f8a2c1231f40558ce33c3585bbbd7d0c532a1a4f7ddc",
+      "source": "desktop/integrations/s800-chatgpt/dependencies.json"
+    },
+    "system/opt/s800-chatgpt/hashes.json": {
+      "mode": 420,
+      "sha256": "d514e1ff39b92f9d1eb815890330b1231532b49260399b4791ccdb5c4dbac8d7",
+      "source": "desktop/integrations/s800-chatgpt/hashes.json"
+    },
+    "system/opt/s800-chatgpt/launch.py": {
+      "mode": 493,
+      "sha256": "38c86e144a74fa2623adf30152eec315db5541e15e1d6ae6dd0a802560871329",
+      "source": "desktop/integrations/s800-chatgpt/launch.py"
+    },
+    "system/opt/s800-chatgpt/prepare.py": {
+      "mode": 420,
+      "sha256": "f2b5623765bd4b83a7859f5754e1421987fcad2075a5819f0eaa3fb313ff99aa",
+      "source": "desktop/integrations/s800-chatgpt/prepare.py"
+    },
+    "system/opt/s800-chatgpt/publish.py": {
+      "mode": 420,
+      "sha256": "636d9bd0161df94eb1b417ded7e18b5cf25a75e500d279ec3fd83c288c8a86b7",
+      "source": "desktop/integrations/s800-chatgpt/publish.py"
+    },
+    "system/opt/s800-chatgpt/release.json": {
+      "mode": 420,
+      "sha256": "312681dcb9270a0d108ec1803709bea76f15770d2b42c987565be0c67e49195d",
+      "source": "desktop/integrations/s800-chatgpt/release.json"
+    },
+    "system/opt/s800-chatgpt/verify.py": {
+      "mode": 420,
+      "sha256": "a419eb45716624c2b053d9c7bd8dcc45c9538e26e9eeb1b632fc15b9724e8aa0",
+      "source": "desktop/integrations/s800-chatgpt/verify.py"
+    },
+    "system/opt/s800-desktop-v11/admin.py": {
+      "mode": 493,
+      "sha256": "1fed20e4ded9c2f9b5d2f9f708947763d81fed0d74a1f1e470035965886744fc",
+      "source": "desktop/signed/admin.py"
+    },
+    "system/opt/s800-desktop-v11/before/chooser.py": {
+      "mode": 493,
+      "sha256": "d5d7b41a7457c044cb924a247d91c99b496e989554fe7bcf441411672711938a",
+      "source": "desktop/signed/before/chooser.py"
+    },
+    "system/opt/s800-desktop-v11/before/client.py": {
+      "mode": 420,
+      "sha256": "e46bc80fa7e03b3c7905a3a531329067ad7ff60d11e85d44c9cc805a6e832c87",
+      "source": "desktop/signed/before/client.py"
+    },
+    "system/opt/s800-desktop-v11/before/desktop.css": {
+      "mode": 420,
+      "sha256": "346bc3f987aea0bd3f175b0eb9eee51f7f6600c607abc44c1fd472f345ef10ab",
+      "source": "desktop/signed/before/desktop.css"
+    },
+    "system/opt/s800-desktop-v11/before/engine.py": {
+      "mode": 493,
+      "sha256": "04f2d76becdec06b6b5eb9dda1d485c190bfaa4de183ea98c522c1b946fbcca3",
+      "source": "desktop/signed/before/engine.py"
+    },
+    "system/opt/s800-desktop-v11/before/m6-switch": {
+      "mode": 493,
+      "sha256": "3d9713ee74b4fa5fac3cf0a517c108ab7934cb506e9769afee6093c672293726",
+      "source": "desktop/signed/before/m6-switch"
+    },
+    "system/opt/s800-desktop-v11/before/menu.css": {
+      "mode": 420,
+      "sha256": "bf7b8474ab4416ef29d6129a1720626c5abf4a0bb690235b50f43e7889407fef",
+      "source": "desktop/signed/before/menu.css"
+    },
+    "system/opt/s800-desktop-v11/before/r5s-display-settings": {
+      "mode": 493,
+      "sha256": "241b15a46ac36ebed45e69bdd2c17eec5b76722e6acacbb75f2b52a0f9fad7e8",
+      "source": "desktop/signed/before/r5s-display-settings"
+    },
+    "system/opt/s800-desktop-v11/before/rc.xml": {
+      "mode": 420,
+      "sha256": "0c1b475b36d0c06570b1bfa889b50f96a98dd16251e30d1c8e947aa615130b5f",
+      "source": "desktop/signed/before/rc.xml"
+    },
+    "system/opt/s800-desktop-v11/before/release-core.sha256": {
+      "mode": 420,
+      "sha256": "e031a8bc7c5fbd2e70debe26ace51f3812ec0f11613353cd2cf02b69a82c4042",
+      "source": "desktop/signed/before/release-core.sha256"
+    },
+    "system/opt/s800-desktop-v11/before/shell.py": {
+      "mode": 493,
+      "sha256": "bdb7a87179ff61593005d561856e73a2451fadd135bb412d4620f0b9aa5035e8",
+      "source": "desktop/signed/before/shell.py"
+    },
+    "system/opt/s800-desktop-v11/before/start": {
+      "mode": 493,
+      "sha256": "17a491c12b6172427b7bf3e048bd022cc38d7896da75d0e768d05b1b2288b6d3",
+      "source": "desktop/signed/before/start"
+    },
+    "system/opt/s800-desktop-v11/before/store_route.py": {
+      "mode": 420,
+      "sha256": "db9a752566cad6f9d9b1a1d2e9d412e7caf605bf606a19fff58ae1598466a19b",
+      "source": "desktop/signed/before/store_route.py"
+    },
+    "system/opt/s800-desktop-v11/before/themerc": {
+      "mode": 420,
+      "sha256": "7d5c83ec63de53d053f562ea0f3439c5ab498e1936bef3d6377cc2a2b384ce76",
+      "source": "desktop/signed/before/themerc"
+    },
+    "system/opt/s800-desktop-v11/before/vendor_workspace.py": {
+      "mode": 493,
+      "sha256": "dd73dbf002dfa3684db4474ce3fb7881f9d428dfa5990aec5b2ffd2999112dcb",
+      "source": "desktop/signed/before/vendor_workspace.py"
+    },
+    "system/opt/s800-desktop-v11/before/wps_store_launch.py": {
+      "mode": 493,
+      "sha256": "6ecbc7e7b4a3ccfb7b22d29aa5d418c60cbc5178bf424b0830f2b5193ce62b86",
+      "source": "desktop/signed/before/wps_store_launch.py"
+    },
+    "system/opt/s800-desktop-v11/decode.py": {
+      "mode": 493,
+      "sha256": "e9b405c14dfb26782db214320aec8364fcebab7409b3217142792f7d27f05933",
+      "source": "desktop/signed/decode.py"
+    },
+    "system/opt/s800-desktop-v11/device_support.py": {
+      "mode": 420,
+      "sha256": "4dbb6cc13d2ed4831d4a9c4e19361764ca9f8cb0e57134c4c7b9239096544b4f",
+      "source": "desktop/signed/device_support.py"
+    },
+    "system/opt/s800-desktop-v11/device_view.py": {
+      "mode": 493,
+      "sha256": "3c54d10c858eab6e4020e20920fd4e5e64aaea3528ddf6342d3d8affee6679a5",
+      "source": "desktop/signed/device_view.py"
+    },
+    "system/opt/s800-desktop-v11/files.py": {
+      "mode": 493,
+      "sha256": "04a3eadb50c074d7b2d0853495acba8f2c27f1ff62f3a0a475d60a4595098b05",
+      "source": "desktop/signed/files.py"
+    },
+    "system/opt/s800-desktop-v11/graphics-verify": {
+      "mode": 493,
+      "sha256": "adccbc2398905643c6a3d5702dfc29c4e5ec30ad1e7a914d67438e77485c9d3d",
+      "source": "desktop/signed/graphics-verify"
+    },
+    "system/opt/s800-desktop-v11/guide.html": {
+      "mode": 420,
+      "sha256": "5650d955469f78c5e69cf21a9447f88115d111bea7f98cb3f8fbdb5c72eae0c3",
+      "source": "desktop/signed/guide.html"
+    },
+    "system/opt/s800-desktop-v11/host.py": {
+      "mode": 493,
+      "sha256": "604c59da0fedae1cc392c28fdfa38d985a8d400083d247e24a3baf97b53f31e0",
+      "source": "desktop/signed/host.py"
+    },
+    "system/opt/s800-desktop-v11/look/services/org.freedesktop.FileManager1.service": {
+      "mode": 420,
+      "sha256": "6c169ebf3dea40c1828d91fc6e10d969ef9f99f157eb1b10db5024a8b16b83a8",
+      "source": "desktop/signed/look/services/org.freedesktop.FileManager1.service"
+    },
+    "system/opt/s800-desktop-v11/look/services/org.xfce.FileManager.service": {
+      "mode": 420,
+      "sha256": "9fe0d0cd00ce0f5c6babaf7109ecd06797a8c4e29b03257a005d42dced339bd8",
+      "source": "desktop/signed/look/services/org.xfce.FileManager.service"
+    },
+    "system/opt/s800-desktop-v11/look/services/org.xfce.Thunar.service": {
+      "mode": 420,
+      "sha256": "8438b67693585d7be96744f75ae5cdc8da62ad1206db37cb1a87011b51b09de3",
+      "source": "desktop/signed/look/services/org.xfce.Thunar.service"
+    },
+    "system/opt/s800-desktop-v11/lookctl.py": {
+      "mode": 493,
+      "sha256": "3fa3530f5e633901671cc46d846cdb9f99702dbdcacc465de0a378dc040ddbc1",
+      "source": "desktop/signed/lookctl.py"
+    },
+    "system/opt/s800-desktop-v11/manifest.json": {
+      "mode": 420,
+      "sha256": "95cf63365c2a5185cefc3e6d95530109be10e3da64ae5f18c614b079644a0059",
+      "source": "desktop/signed/manifest.json"
+    },
+    "system/opt/s800-desktop-v11/payload/chooser.py": {
+      "mode": 493,
+      "sha256": "7c42bba3b0a6d61ceec5d5a4d8ce62cd1519402a4e0c1777a3acbb423f369029",
+      "source": "desktop/signed/payload/chooser.py"
+    },
+    "system/opt/s800-desktop-v11/payload/client.py": {
+      "mode": 420,
+      "sha256": "b266bf9e16a1e465786e94c77bbbf0acfa3acde8aba8ab56ef0b998d65fc1523",
+      "source": "desktop/signed/payload/client.py"
+    },
+    "system/opt/s800-desktop-v11/payload/desktop.css": {
+      "mode": 420,
+      "sha256": "015c54d437015f3bb3cfe408a2c3bfc4b7d659d75be96550e0db5aa4877cc4ee",
+      "source": "desktop/signed/payload/desktop.css"
+    },
+    "system/opt/s800-desktop-v11/payload/engine.py": {
+      "mode": 493,
+      "sha256": "428dbda788bcee894856399862868be9452473e50926a843b96ec2dbfccd0615",
+      "source": "desktop/signed/payload/engine.py"
+    },
+    "system/opt/s800-desktop-v11/payload/m6-switch": {
+      "mode": 493,
+      "sha256": "106a771562639c3c2f8d9998f621eb5b9c810ca45a5bc41105f5a2ec4253ab0b",
+      "source": "desktop/signed/payload/m6-switch"
+    },
+    "system/opt/s800-desktop-v11/payload/menu.css": {
+      "mode": 420,
+      "sha256": "914c6f0d04d46e3e9f68ba40a779aade6cd01ab8f55a8d5fc129251e062fec18",
+      "source": "desktop/signed/payload/menu.css"
+    },
+    "system/opt/s800-desktop-v11/payload/r5s-display-settings": {
+      "mode": 493,
+      "sha256": "b79b31b4f15fd6a96b7328cda26b1e66063d8ffdaa542c142ebb83a339316abc",
+      "source": "desktop/signed/payload/r5s-display-settings"
+    },
+    "system/opt/s800-desktop-v11/payload/rc.xml": {
+      "mode": 420,
+      "sha256": "f569a080d91467f577bd3e9e64078075b39a442a35097be550ea1236919a5dbf",
+      "source": "desktop/signed/payload/rc.xml"
+    },
+    "system/opt/s800-desktop-v11/payload/release-core.sha256": {
+      "mode": 420,
+      "sha256": "d491663856bcebf193ef7ed9dafb2f64b59c74dae881ccf2d5582bbaa0b09efd",
+      "source": "desktop/signed/payload/release-core.sha256"
+    },
+    "system/opt/s800-desktop-v11/payload/shell.py": {
+      "mode": 493,
+      "sha256": "7f39d07e720be1dc4ceb40b996e0f42f0e1b39b84d95c126badd49c4592c64e3",
+      "source": "desktop/signed/payload/shell.py"
+    },
+    "system/opt/s800-desktop-v11/payload/start": {
+      "mode": 493,
+      "sha256": "372705e0f2b48d253f177583e86bdcf8b3b5761d76f41f35db92def65708e1e7",
+      "source": "desktop/signed/payload/start"
+    },
+    "system/opt/s800-desktop-v11/payload/store_route.py": {
+      "mode": 420,
+      "sha256": "b944c2ede4a1b55044cb61796f76a712ccdf3f5fb504c410768aab273bb1c5ed",
+      "source": "desktop/signed/payload/store_route.py"
+    },
+    "system/opt/s800-desktop-v11/payload/themerc": {
+      "mode": 420,
+      "sha256": "7725df4b51587b05426432dc3451657ec53dc673c86cbc5d053c88d10403ac8a",
+      "source": "desktop/signed/payload/themerc"
+    },
+    "system/opt/s800-desktop-v11/payload/vendor_workspace.py": {
+      "mode": 493,
+      "sha256": "fbe8c4b580f5ad74577c6ad360b602921d86035eb25cd5ead2478f13c9548d7b",
+      "source": "desktop/signed/payload/vendor_workspace.py"
+    },
+    "system/opt/s800-desktop-v11/payload/wps_store_launch.py": {
+      "mode": 493,
+      "sha256": "4a5abca1edd787d6ae47b35bbc945394d07fbdb93fff5fe54993c4e230d65dab",
+      "source": "desktop/signed/payload/wps_store_launch.py"
+    },
+    "system/opt/s800-desktop-v11/pointers.py": {
+      "mode": 493,
+      "sha256": "b6ab211bbe766c48bba2742238a4f800f4492f8a5bae0740a7fc668722e3933d",
+      "source": "desktop/signed/pointers.py"
+    },
+    "system/opt/s800-desktop-v11/powerd.py": {
+      "mode": 493,
+      "sha256": "246a38660028901cea60b0cece1fd26234120bb90951ecee83db6b5a1c9842a5",
+      "source": "desktop/signed/powerd.py"
+    },
+    "system/opt/s800-desktop-v11/preview.py": {
+      "mode": 493,
+      "sha256": "ab72a1162e8f9fb7a645e79fe2a8f3d2b06f8468e9122891d87aeabe645332a8",
+      "source": "desktop/signed/preview.py"
+    },
+    "system/opt/s800-desktop-v11/s800-guide.desktop": {
+      "mode": 420,
+      "sha256": "9672122ee80e5dd787916ae116a1f209ec0fcc707cf2daef04ef32c1273b63d3",
+      "source": "desktop/signed/s800-guide.desktop"
+    },
+    "system/opt/s800-desktop-v11/s800-power.init": {
+      "mode": 493,
+      "sha256": "503e49fc44d735562e4457fae1738c956bdd39ca7c0c5ec4ac3ba73ec4e2d651",
+      "source": "desktop/signed/s800-power.init"
+    },
+    "system/opt/s800-desktop-v11/s800-power.start": {
+      "mode": 493,
+      "sha256": "55724428a1f2ae72cad9cc531f6dd35260e73cc41222dda47dd1c296a6a3d56a",
+      "source": "desktop/signed/s800-power.start"
+    },
+    "system/opt/s800-desktop-v11/s800-ui": {
+      "mode": 493,
+      "sha256": "13668aa285b51d5cc1698682d4254a0d76b980922c09a8c808d1942b71d16828",
+      "source": "desktop/signed/s800-ui"
+    },
+    "system/opt/s800-desktop-v11/session.sh": {
+      "mode": 493,
+      "sha256": "a9e82e4210efea5cdcc1027bdde6f91b9dc37c2c445c10e75cef7843629b537b",
+      "source": "desktop/signed/session.sh"
+    },
+    "system/opt/s800-desktop-v11/settings96.py": {
+      "mode": 420,
+      "sha256": "26fa24114440706929fe639ede9e11824cb9bcd8ad04f2333eb455c963c5f6ee",
+      "source": "desktop/signed/settings96.py"
+    },
+    "system/opt/s800-desktop-v11/shortcut": {
+      "mode": 493,
+      "sha256": "33f74488a3e435f238a27d523c065b1751f87174b82d10971ceb00255bee0177",
+      "source": "desktop/signed/shortcut"
+    },
+    "system/opt/s800-desktop-v11/store-origin": {
+      "mode": 420,
+      "sha256": "f629471e1b40277f3b9cc910264eabb868427374583aad62c523a050638a4aaf",
+      "source": "update/store-origin"
+    },
+    "system/opt/s800-desktop-v11/update_apply.py": {
+      "mode": 493,
+      "sha256": "2f5f24dd5afb579375d1ffab569143cc945cfd05a7a6d5ff67aceb9f56ec04c7",
+      "source": "update/update_apply.py"
+    },
+    "system/opt/s800-desktop-v11/user.py": {
+      "mode": 493,
+      "sha256": "6cd1ece8e1c655cd01f3f06234ae778f766762f2e4fa4279f7fea52aab1cf14d",
+      "source": "desktop/signed/user.py"
+    },
+    "system/opt/s800-life/gate": {
+      "mode": 493,
+      "sha256": "bfbb4ab42e333ce2b9497cec05030b2f96dfdf7be102be87439743111346f740",
+      "source": "settings/account/gate"
+    },
+    "system/opt/s800-life/links.json": {
+      "mode": 420,
+      "sha256": "8f5f35276f196be29ebd4fda3ec6a17bc3d7787f0ba9ea3f26c957069de5d937",
+      "source": "settings/account/links.json"
+    },
+    "system/opt/s800-life/links.py": {
+      "mode": 420,
+      "sha256": "9877b42d2569090e8903149d5670aa1a023d910078e19b21209f62b7a614cba8",
+      "source": "settings/account/links.py"
+    },
+    "system/opt/s800-life/unlock.py": {
+      "mode": 493,
+      "sha256": "955b51fafc50c4659a0630ee3b953b7945efe9a8b69e4a98a33ac09d88904ab0",
+      "source": "settings/account/unlock.py"
+    },
+    "system/opt/s800-life/watch.py": {
+      "mode": 493,
+      "sha256": "39867b20b1db6ecb56f9d058952f6e34c79f766690d6c364a01873d91390cf94",
+      "source": "settings/account/watch.py"
+    },
+    "system/opt/s800-office/365.html": {
+      "mode": 420,
+      "sha256": "55d568cd21a5bd504ff96ebd8e74d210ebf6dfe163530700d3d1ad6702d3f309",
+      "source": "desktop/integrations/s800-office/365.html"
+    },
+    "system/opt/s800-office/365.svg": {
+      "mode": 420,
+      "sha256": "e0e49a1b8f3a7e3a4a9b2a861b899e014993e9797b95ce48a0c3d732fb631ff4",
+      "source": "desktop/integrations/s800-office/365.svg"
+    },
+    "system/opt/s800-office/first-run.xcu": {
+      "mode": 420,
+      "sha256": "c37ca2d4b8649544d4774fd2f9902414521e3464dade265f02aeee02d2b17d9b",
+      "source": "desktop/integrations/s800-office/first-run.xcu"
+    },
+    "system/opt/s800-office/launch.py": {
+      "mode": 493,
+      "sha256": "5eaa7bf529c0e0cffbb3417783b726535f0f11740550760638b4f7253d26a50d",
+      "source": "desktop/integrations/s800-office/launch.py"
+    },
+    "system/opt/s800-office/office": {
+      "mode": 493,
+      "sha256": "83386f1ecf0fa5a30defe3009d5f3952fcba39bd78a7bd50e2ec802b64143d71",
+      "source": "desktop/integrations/s800-office/office"
+    },
+    "system/opt/s800-office/office-session.pl": {
+      "mode": 493,
+      "sha256": "d6dda1559b9bc54a05422a9757c40e7abaf73d1c3b8cdbb617a3b99497329a55",
+      "source": "desktop/integrations/s800-office/office-session.pl"
+    },
+    "system/opt/s800-office/open-link.py": {
+      "mode": 493,
+      "sha256": "e6a1230ea0b22afc806d54d15ff5f14eefc82985083d331bb13b8f72fc5c4f57",
+      "source": "desktop/integrations/s800-office/open-link.py"
+    },
+    "system/opt/s800-office/pages.py": {
+      "mode": 493,
+      "sha256": "4840045b7294af2c5b281199e45d8c51348771e7400b2f2dc9e8e742b774ec90",
+      "source": "desktop/integrations/s800-office/pages.py"
+    },
+    "system/opt/s800-office/printer": {
+      "mode": 493,
+      "sha256": "ccb428f11f67281e69d374c3ee1e60167e9b0afb6abfe60718acc69b3cb54b14",
+      "source": "desktop/integrations/s800-office/printer"
+    },
+    "system/opt/s800-office/publish.py": {
+      "mode": 493,
+      "sha256": "9ae896989620ad55035ab1c45450c98e7b1168a22cba5464bf237fd76c08b46a",
+      "source": "desktop/integrations/s800-office/publish.py"
+    },
+    "system/opt/s800-office/release.json": {
+      "mode": 420,
+      "sha256": "36a99f7e7db68c404f57dd74530bd9652317cc6ce993131e9392dbcab9d3c688",
+      "source": "desktop/integrations/s800-office/release.json"
+    },
+    "system/opt/s800-office/share.py": {
+      "mode": 493,
+      "sha256": "9a6b0f01818f4032f35bed919dc38fab4c57e86787f1c69d61163dfafbfcee5c",
+      "source": "desktop/integrations/s800-office/share.py"
+    },
+    "system/opt/s800-office/single.py": {
+      "mode": 493,
+      "sha256": "46ff991a35d6e6a2abd2bb415530d3781ab8251587b6578bc2819e69ce2a4239",
+      "source": "desktop/integrations/s800-office/single.py"
+    },
+    "system/opt/s800-office/snip.py": {
+      "mode": 493,
+      "sha256": "baa9f2e436387d399eec3426cdae8e505dccac2e857032b5a2279aec25a3b45f",
+      "source": "desktop/integrations/s800-office/snip.py"
+    },
+    "system/opt/s800-office/wps-recover.py": {
+      "mode": 493,
+      "sha256": "30d4a15611975c200e73c6f55857bd530e997080385df4a5f6ece00e45e9484a",
+      "source": "desktop/integrations/s800-office/wps-recover.py"
+    },
+    "system/opt/s800-office/wps-requests.py": {
+      "mode": 420,
+      "sha256": "7bd0054a060310adf9efbd425f6c9e54f91966e86bb85e9d5beaca93caa82e4f",
+      "source": "desktop/integrations/s800-office/wps-requests.py"
+    },
+    "system/opt/s800-usb-av/browser-usb.py": {
+      "mode": 420,
+      "sha256": "a795d2dc2fd88f9a8c2736ec6f317d8d4cad304c374a9af954f8a60ef2aee798",
+      "source": "desktop/integrations/s800-usb-av/browser-usb.py"
+    },
+    "system/opt/s800-usb-av/coldplug.sh": {
+      "mode": 420,
+      "sha256": "131545b002c777ef5de37f770aeef2352f457db5f01c12e5a02cf749de20f7f8",
+      "source": "desktop/integrations/s800-usb-av/coldplug.sh"
+    },
+    "system/opt/s800-usb-av/desktop.py": {
+      "mode": 420,
+      "sha256": "74a6bdd350cdbb505644c5239aa67043ceb3c22e00ac841323b8484b2be086af",
+      "source": "desktop/integrations/s800-usb-av/desktop.py"
+    },
+    "system/opt/s800-workstation/app": {
+      "mode": 493,
+      "sha256": "2c2394edfa708f6f5d5bf2d9d50735782f7c24ef4b7d18bb80c1e3e10702b68a",
+      "source": "desktop/integrations/s800-workstation/app"
+    },
+    "system/opt/s800-workstation/publish.py": {
+      "mode": 493,
+      "sha256": "3b784929ed1898756d356da20a0625524c85f4eeaf9139b217790f02bd6585a4",
+      "source": "desktop/integrations/s800-workstation/publish.py"
+    },
+    "system/opt/s800-workstation/seed-gimp.py": {
+      "mode": 493,
+      "sha256": "b84856dea5962048e9d8df67a68eb98e422d77089be35dca0421b9c68af000b8",
+      "source": "desktop/integrations/s800-workstation/seed-gimp.py"
+    },
+    "system/opt/s800-workstation/sendto": {
+      "mode": 493,
+      "sha256": "f54de29a413f825847f191e4a463607d5636efca65f72f6e62c007872cd9d685",
+      "source": "desktop/integrations/s800-workstation/sendto"
+    },
+    "system/opt/sogou/box": {
+      "mode": 493,
+      "sha256": "71fa6a601500453a8b1b04ceb9f7c17c8e79ae1a5d2622eea0952817feb08d0e",
+      "source": "desktop/input/box"
+    },
+    "system/opt/sogou/chooser.py": {
+      "mode": 493,
+      "sha256": "7c42bba3b0a6d61ceec5d5a4d8ce62cd1519402a4e0c1777a3acbb423f369029",
+      "source": "desktop/signed/payload/chooser.py"
+    },
+    "system/opt/sogou/daemon.py": {
+      "mode": 493,
+      "sha256": "fb3d08626570acd1c65d1511372b838455e98e3cfe436a7bd61b2f1051fd52f5",
+      "source": "desktop/input/daemon.py"
+    },
+    "system/opt/sogou/engine.py": {
+      "mode": 493,
+      "sha256": "428dbda788bcee894856399862868be9452473e50926a843b96ec2dbfccd0615",
+      "source": "desktop/signed/payload/engine.py"
+    },
+    "system/opt/sogou/engine101.py": {
+      "mode": 493,
+      "sha256": "082ee666922e73a5d05afc29925cb6cbf7d03bf9476464809e6fc836d5ac0508",
+      "source": "desktop/input/engine101.py"
+    },
+    "system/opt/sogou/engine99.py": {
+      "mode": 493,
+      "sha256": "56b82e2588c04cec52b7d2927a0d298e6664bee94fc0a23bf999547fcedf766b",
+      "source": "desktop/input/engine99.py"
+    },
+    "system/opt/sogou/ibus-panel": {
+      "mode": 493,
+      "sha256": "f7efd6a4073fa0b7359af4326d3f677b0d3e6d052f7f7719dfa3834841cbf357",
+      "source": "desktop/input/ibus-panel"
+    },
+    "system/opt/sogou/input": {
+      "mode": 493,
+      "sha256": "5ec0070d12aeced7e75f5b0eb8ad1c532b34440f812e30ee99aeb13e566b8faa",
+      "source": "desktop/input/input"
+    },
+    "system/opt/sogou/m6-sogou.desktop": {
+      "mode": 420,
+      "sha256": "008c2e526590b2aadfa706a77fadb098a3ab581035c8cf64ba8d65d9cfa4b1ea",
+      "source": "desktop/input/m6-sogou.desktop"
+    },
+    "system/opt/sogou/panel-indicator": {
+      "mode": 493,
+      "sha256": "063a2ab230afb9aaf4009cb9df91aff577f99a3c0baf3f63bcd22fbc361a4868",
+      "source": "desktop/input/panel-indicator"
+    },
+    "system/opt/tsingpaws-m6/album_binding_worker.py": {
+      "mode": 420,
+      "sha256": "19fee3abe9e1f0496fb8c8f8ee97033410bd56bbb40d3773ba2150bd7a0cbcbc",
+      "source": "services/tsingpaws/album_binding_worker.py"
+    },
+    "system/opt/tsingpaws-m6/album_window.py": {
+      "mode": 420,
+      "sha256": "52a57b6ce77bb1f967311ddd9a0bca6882837c051ea8743b9e617f1cf8754536",
+      "source": "services/tsingpaws/album_window.py"
+    },
+    "system/opt/tsingpaws-m6/environment.py": {
+      "mode": 420,
+      "sha256": "55e8ba2907dae7c57b9167698e6805adb0b268516d364aeb57ab08d6646ffd8c",
+      "source": "services/tsingpaws/environment.py"
+    },
+    "system/opt/tsingpaws-m6/media.py": {
+      "mode": 420,
+      "sha256": "e581dc77350c1951b0818ac0fa99c029f171f3ff1fd86b9f79817619f18c9972",
+      "source": "services/tsingpaws/media.py"
+    },
+    "system/opt/tsingpaws-m6/peer.py": {
+      "mode": 420,
+      "sha256": "17e7842381c0625c36f6086bca4b583dfda5840f48759090fc161d333c7add9a",
+      "source": "services/tsingpaws/peer.py"
+    },
+    "system/opt/tsingpaws-m6/services.py": {
+      "mode": 420,
+      "sha256": "7e2c3ea406c261d302a0963269d47c57578bba8999e13ccc1b8c8438cff88eac",
+      "source": "services/tsingpaws/services.py"
+    },
+    "system/opt/workbuddy/launcher": {
+      "mode": 493,
+      "sha256": "b1c9bcf08e030b9c0cfdeb64d820c943496b61c2ca71a2d548fd4f15f824e9eb",
+      "source": "desktop/integrations/workbuddy/launcher"
+    },
+    "system/opt/workbuddy/start": {
+      "mode": 493,
+      "sha256": "372705e0f2b48d253f177583e86bdcf8b3b5761d76f41f35db92def65708e1e7",
+      "source": "desktop/signed/payload/start"
+    },
+    "system/opt/workbuddy/workbuddy.desktop": {
+      "mode": 420,
+      "sha256": "2fc5c4d36f192c0e4d040830bcee7bed6bcddf9241dabc427f42ce891133377d",
+      "source": "desktop/integrations/workbuddy/workbuddy.desktop"
+    },
+    "system/usr/local/bin/gzip": {
+      "mode": 493,
+      "sha256": "83981b59c21dcda12df7824a1ef5ae2abf9299f52bba3791edcafb45803c77fb",
+      "source": "desktop/session/usr/local/bin/gzip"
+    },
+    "system/usr/local/bin/miniai-photos": {
+      "mode": 493,
+      "sha256": "9ae0cd7642d886cc3c1abd7a000cae83fa7f48064fdca1dff4375fd8faa7bd85",
+      "source": "desktop/session/usr/local/bin/miniai-photos"
+    },
+    "system/usr/local/bin/r5s-capture-screen": {
+      "mode": 493,
+      "sha256": "932466ee4b65db86037aaef1ec735dc7e2cbfc7e17b4e4c089378abca9fd9f89",
+      "source": "desktop/session/usr/local/bin/r5s-capture-screen"
+    },
+    "system/usr/local/bin/r5s-display-settings": {
+      "mode": 493,
+      "sha256": "b79b31b4f15fd6a96b7328cda26b1e66063d8ffdaa542c142ebb83a339316abc",
+      "source": "desktop/signed/payload/r5s-display-settings"
+    },
+    "system/usr/local/bin/r5s-input": {
+      "mode": 493,
+      "sha256": "5ec0070d12aeced7e75f5b0eb8ad1c532b34440f812e30ee99aeb13e566b8faa",
+      "source": "desktop/input/input"
+    },
+    "system/usr/local/bin/r5s-panel-indicator": {
+      "mode": 493,
+      "sha256": "063a2ab230afb9aaf4009cb9df91aff577f99a3c0baf3f63bcd22fbc361a4868",
+      "source": "desktop/input/panel-indicator"
+    },
+    "system/usr/local/bin/r5s-start-menu": {
+      "mode": 493,
+      "sha256": "563d195e9b40dace0a838fd3206cfb0f6023defa9e649230d1da8b78c99f84f5",
+      "source": "desktop/session/usr/local/bin/r5s-start-menu"
+    },
+    "system/usr/local/bin/workbuddy": {
+      "mode": 493,
+      "sha256": "b1c9bcf08e030b9c0cfdeb64d820c943496b61c2ca71a2d548fd4f15f824e9eb",
+      "source": "desktop/integrations/workbuddy/launcher"
+    },
+    "system/usr/local/libexec/m6-init.py": {
+      "mode": 493,
+      "sha256": "37a3a1fe76f0c3084c54b21e6c2fae09ac2183e7bface9c366cdcb699df9ff57",
+      "source": "desktop/session/usr/local/libexec/m6-init.py"
+    },
+    "system/usr/local/libexec/m6-video": {
+      "mode": 493,
+      "sha256": "6239236734e28cc4d5c7c3f59f87951d9f44fd58ab730fccb31b0eeb07338230",
+      "source": "desktop/session/usr/local/libexec/m6-video"
+    },
+    "system/usr/local/libexec/m6-video-end.lua": {
+      "mode": 420,
+      "sha256": "f81b4ab7326d16a2b14f5880a8addb9b78edca7d9b66bbc19229cecd665f8331",
+      "source": "desktop/session/usr/local/libexec/m6-video-end.lua"
+    },
+    "system/usr/local/libexec/miniai-usb.py": {
+      "mode": 493,
+      "sha256": "0f476ed37d60bae7e3ca6e1b9cb37b0ee4ab96043a61acb916ceeb80ef39d829",
+      "source": "desktop/session/usr/local/libexec/miniai-usb.py"
+    },
+    "system/usr/local/libexec/r5s-desktop-audio": {
+      "mode": 493,
+      "sha256": "d02c3daed68d7bc384d3b3c72c047d21e93a39e50206c9186357e67b56e8914e",
+      "source": "desktop/session/usr/local/libexec/r5s-desktop-audio"
+    },
+    "system/usr/local/libexec/r5s-desktop-user": {
+      "mode": 493,
+      "sha256": "ed7ad01dc7eb63b85c3f9292a9718168c393b38bd5bde9cf94476dbd7273a894",
+      "source": "drivers/graphics/bin/r5s-desktop-user"
+    },
+    "system/usr/local/libexec/r5s-session": {
+      "mode": 493,
+      "sha256": "63de21b4dc7223ea7b2cdd5b14b2110b19e915f02698b6e32473fcab522acffb",
+      "source": "desktop/session/usr/local/libexec/r5s-session"
+    },
+    "system/usr/local/libexec/s800-idle37.py": {
+      "mode": 493,
+      "sha256": "e5eec2164c877279fc1a5e5dd6eada67fd1904fb4b6e9025d73456bee153d6b4",
+      "source": "desktop/session/usr/local/libexec/s800-idle37.py"
+    },
+    "system/usr/local/libexec/s800-start-cups.py": {
+      "mode": 493,
+      "sha256": "f34a8a00f05eee5189d2ba3f758f1c9d37ab1b60072b6127651e33d9214d230d",
+      "source": "desktop/session/usr/local/libexec/s800-start-cups.py"
+    },
+    "system/usr/local/share/applications/cn.tsingwin.Store.desktop": {
+      "mode": 420,
+      "sha256": "805b14da9138da4d2e15ec6d671f23c15c95339fb910aca4535a8af7d009ecba",
+      "source": "desktop/session/usr/local/share/applications/cn.tsingwin.Store.desktop"
+    },
+    "system/usr/local/share/applications/m6-player.desktop": {
+      "mode": 420,
+      "sha256": "ba8b16af0aed1c9406d369ff271688c0d7687b0aae320d2691717ff4dc57b37d",
+      "source": "desktop/session/usr/local/share/applications/m6-player.desktop"
+    },
+    "system/usr/local/share/applications/s800-audio.desktop": {
+      "mode": 420,
+      "sha256": "03845086e8b9f98fd70e4d0bf28062d0a73aef9778d7744396460917ec1d29d6",
+      "source": "desktop/session/usr/local/share/applications/s800-audio.desktop"
+    },
+    "system/usr/local/share/dbus-1/services/cn.tsingwin.S800.OpenLink.service": {
+      "mode": 420,
+      "sha256": "81477ff737431b34392488638fd2c4e6e786dc11d584b7556cfeda35a2bd02da",
+      "source": "desktop/session/usr/local/share/dbus-1/services/cn.tsingwin.S800.OpenLink.service"
+    }
+  },
+  "ssd": {
+    "host/etc/init.d/miniai-graphics-state": {
+      "mode": 493,
+      "sha256": "f21ec93b8180d094aaf83a35cddfc806a483e2927bee9b6c67239e56d0a40904",
+      "source": "boot/host/etc/init.d/miniai-graphics-state"
+    },
+    "host/etc/init.d/miniai-nvme-ok": {
+      "mode": 493,
+      "sha256": "5fde22389a35ffdd7306eb4e012d532f5dae0900fa80083091f26863c79e15c5",
+      "source": "boot/host/etc/init.d/miniai-nvme-ok"
+    },
+    "host/etc/init.d/miniai-power-early": {
+      "mode": 493,
+      "sha256": "83eaad4a12a15e0523985483042883e04105b148a4d4c46e78dab0dcf0765aa1",
+      "source": "boot/host/etc/init.d/miniai-power-early"
+    },
+    "system/opt/s800-life/shortcuts.json": {
+      "mode": 420,
+      "sha256": "2ec297e50fe902f0963f3573e79b268200210865331dec194abaf07c33f2af7b",
+      "source": "settings/account/shortcuts.json"
+    },
+    "system/opt/s800-life/shortcuts.py": {
+      "mode": 420,
+      "sha256": "cff47cdedc6473d2a2c3dc3dd5c4ab0a9c49af194120a32412ea5c4592fa960b",
+      "source": "settings/account/shortcuts.py"
+    }
+  },
+  "tf": {
+    "host/etc/init.d/miniai-graphics-state": {
+      "mode": 493,
+      "sha256": "e2c616c8d82d88b22116e872d1ca65394ff1aa3da03409a29ff6b3cae9ef5bdc",
+      "source": "image/tf/host/etc/init.d/miniai-graphics-state"
+    },
+    "host/etc/init.d/miniai-power-early": {
+      "mode": 493,
+      "sha256": "8f7b9e6404edcb9f9bff1dc899539089e1f964fc6779e542383265df1ed01de8",
+      "source": "image/tf/host/etc/init.d/miniai-power-early"
+    },
+    "host/etc/init.d/miniai-unit": {
+      "mode": 493,
+      "sha256": "210b1dee0e495952fa80f6fb4cbc54118bbce3006e439f6e5f77f7afa3b2240f",
+      "source": "image/tf/host/etc/init.d/miniai-unit"
+    },
+    "host/etc/uci-defaults/zz-miniai-name": {
+      "mode": 493,
+      "sha256": "e7f902345f242ac77f7382fdd9c2b2cbc90cf7769bfd140b84dffe6cd88d3ffa",
+      "source": "image/tf/host/etc/uci-defaults/zz-miniai-name"
+    },
+    "host/usr/libexec/miniai-grow.py": {
+      "mode": 493,
+      "sha256": "8b0a0f8878d1803feadb7f84bcc0e671549c35718a1f47bdc97d4e1c8a1b0fc6",
+      "source": "image/tf/host/usr/libexec/miniai-grow.py"
+    },
+    "host/usr/libexec/miniai-identity.py": {
+      "mode": 493,
+      "sha256": "b4b2e00e4f1789cde38322db98e0b18b03c610773f7911f9c03e31d7fe19e037",
+      "source": "image/tf/host/usr/libexec/miniai-identity.py"
+    },
+    "host/usr/libexec/miniai-unit": {
+      "mode": 493,
+      "sha256": "d6b88075519e4e98dc881a687d15b542d2c0a6ca21dffac66abacd67ac6665f9",
+      "source": "image/tf/host/usr/libexec/miniai-unit"
+    },
+    "system/opt/s800-life/shortcuts.json": {
+      "mode": 420,
+      "sha256": "1c3768cf3f82f397953e1bc125187f3af23212195df89693eb1ddf8a7d908c95",
+      "source": "image/tf/system/opt/s800-life/shortcuts.json"
+    },
+    "system/opt/s800-life/shortcuts.py": {
+      "mode": 420,
+      "sha256": "c2e39902832cd490bc5935ecc798e48e94fb93fbf3e7cc209e3b10b86ef7bee0",
+      "source": "image/tf/system/opt/s800-life/shortcuts.py"
+    }
+  }
+}

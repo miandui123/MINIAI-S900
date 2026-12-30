@@ -1,0 +1,20 @@
+#!/bin/sh /etc/rc.common
+# OpenWrt may discover a preconnected drive before the hotplug handler runs.
+START=97
+start() {
+    local link dev
+    link=/sys/bus/usb/devices/6-1
+    [ -r "$link/idVendor" ] || return 0
+    dev="$(readlink -f "$link")" || return 0
+    (
+        for delay in 0 2 5 10 15 30; do
+            [ "$delay" -eq 0 ] || sleep "$delay"
+            [ -e "$link" ] && [ ! -e /var/run/miniai-usb-compat ] || break
+            case "$(cat "$link/idVendor"):$(cat "$link/idProduct")" in
+                21c4:b068|0bda:9220) ;;
+                *) break ;;
+            esac
+            DEVPATH="${dev#/sys}" ACTION=add DEVTYPE=usb_device /bin/sh /etc/hotplug.d/usb/11-miniai-storage
+        done
+    ) </dev/null >/dev/null 2>&1 &
+}

@@ -1,0 +1,19 @@
+#!/bin/sh /etc/rc.common
+# Register the standard desktop service as soon as /opt and graphics are ready.
+# Keep S98 as the stock path on machines booting late or in recovery.
+START=11
+start() { return 0; }
+boot() {
+    local service=/etc/init.d/m6-desktop
+    [ ! -e /opt/s800-factory63/pending.json ] || return 0
+    "$service" enabled || return 0
+    [ -x /opt/m6-desktop/system/usr/local/libexec/m6-init.py ] || return 0
+    [ -e /dev/mali0 ] && [ -e /dev/dri/renderD128 ] || return 0
+    [ -f /opt/m6-desktop/system/opt/m6-accel/active ] || return 0
+    [ ! -e /etc/s800-net/pending ] || return 0
+    "$service" running >/dev/null 2>&1 && return 0
+    "$service" start || return 0
+    read -r since _ </proc/uptime
+    printf '<6>s800-early: registered at %s\n' "$since" >/dev/kmsg
+    return 0
+}

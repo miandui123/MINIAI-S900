@@ -1,0 +1,16 @@
+#!/bin/sh /etc/rc.common
+# One-shot local rollback before m6-desktop. All journal work runs as m6.
+START=97
+start() {
+ local root=/opt/m6-desktop/system
+ local data="$root/home/m6/.local/share/miniai-store"
+ local phase
+ for phase in pending done work retired; do
+  [ -d "$data/.install-$phase" ] || continue
+  if ! /usr/sbin/chroot "$root" /bin/su -s /bin/sh m6 -c 'cd / && exec /usr/bin/python3 -IB /opt/miniai-store/engine.py recover'; then
+   logger -t s800-store 'Recovery pending. Will retry on next store or application launch.'
+  fi
+  break
+ done
+ return 0
+}

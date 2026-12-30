@@ -1,0 +1,107 @@
+#!/usr/bin/python3
+"""Isolated Chinese M6 browser. Never access the Alpine Firefox profile."""
+import os,sys,re
+from pathlib import Path
+from urllib.parse import urlsplit,unquote
+A=Path('/opt/m6-accel')
+B=A/'web'
+DESK=Path('/home/m6')
+RT=Path('/run/user/1000')
+folders=('下载','桌面','文档','图片','视频','音乐','公共','模板')
+def directory(p):
+    p.mkdir(mode=0o700,parents=True,exist_ok=True)
+    if not p.is_dir() or p.is_symlink() or p.stat().st_uid!=1000:raise RuntimeError('目录不可用')
+def address(text):
+    if not text.startswith('unix:path='):raise RuntimeError('会话连接不可用')
+    s=Path(unquote(text.split('=',1)[1].split(',')[0]))
+    if not s.is_absolute() or not s.is_socket() or s.stat().st_uid!=1000:raise RuntimeError('会话连接不可用')
+    return s
+def arguments(argv,home,test):
+    # Desktop %U expands to one argument per URL, including spaces in a file path.
+    items=[]
+    for v in argv:
+        if len(v)>16384 or '\0' in v:continue
+        if v in ('-new-window','--new-window','--private-window','-private-window'):
+            if not items:items.append(v)
+            continue
+        u=urlsplit(v)
+        if u.scheme in ('http','https') and u.netloc:items.append(v)
+        elif u.scheme=='about' and v in ('about:home','about:blank','about:support','about:preferences','about:newtab'):items.append(v)
+        elif u.scheme=='file' and u.netloc in ('','localhost') or (not u.scheme and v.startswith('/')):
+            p=Path(unquote(u.path) if u.scheme else v)
+            if not p.is_absolute() or '..' in p.parts:continue
+            if any(p.is_relative_to(home/i) for i in folders):items.append((DESK/p.relative_to(home)).as_uri())
+            elif any(p.is_relative_to(i) for i in ('/media','/run/media/m6')):items.append(p.as_uri())
+    if items in (['--new-window'],['-new-window']):items.append('about:newtab')
+    return items
+def image(home,run,test,hw,debug=False,engine=None,video=True):
+    os.umask(0o077)
+    wayland=os.environ.get('WAYLAND_DISPLAY','')
+    if not re.fullmatch(r'wayland-[0-9]+',wayland) or not (run/wayland).is_socket():raise RuntimeError('未连接桌面')
+    bus=address(os.environ.get('DBUS_SESSION_BUS_ADDRESS',''))
+    profile=home/'.local/share/m6-browser/home'
+    state=run/'m6-browser'
+    for d in (profile,profile/'.config',profile/'.cache',profile/'profile',state,state/'run',state/'tmp'):directory(d)
+    userdirs=profile/'.config/user-dirs.dirs'
+    if not userdirs.exists():
+        names=('DOWNLOAD','DESKTOP','DOCUMENTS','PICTURES','VIDEOS','MUSIC','PUBLICSHARE','TEMPLATES')
+        with userdirs.open('x',encoding='utf8') as f:
+            for key,name in zip(names,folders):print('XDG_'+key+'_DIR="$HOME/'+name+'"',file=f)
+    root=B/'root'
+    exe='/usr/lib/firefox/firefox'
+    native=B/'native' if engine is None else engine
+    custom=(native/'firefox/firefox').is_file() and (native/'firefox/libxul.so').is_file() and (native/'ready').is_file()
+    vpu=hw and video and custom and (native/'ffmpeg/lib/libavcodec.so.62').is_file() and (native/'ffmpeg/lib/libavutil.so.60').is_file() and all(os.access(s,os.R_OK|os.W_OK) for s in ('/dev/mpp_service','/dev/dma_heap/system'))
+    args=['/usr/bin/bwrap','--unshare-ipc','--unshare-pid','--new-session',
+          '--ro-bind',root,'/','--tmpfs','/opt','--dev','/dev','--proc','/proc','--ro-bind','/sys','/sys',
+          '--tmpfs','/dev/shm','--tmpfs','/run','--bind',state/'run',RT,'--bind',state/'tmp','/tmp',
+          '--ro-bind','/etc/resolv.conf','/etc/resolv.conf','--ro-bind','/etc/hosts','/etc/hosts',
+          '--ro-bind','/usr/share/fonts','/usr/share/fonts/m6','--ro-bind',bus,RT/'bus',
+          '--ro-bind',run/wayland,RT/wayland,'--bind',profile,DESK,'--chdir',DESK]
+    env=dict(HOME=str(DESK),PATH='/usr/local/bin:/usr/bin:/bin',SHELL='/bin/sh',USER='m6',LOGNAME='m6',
+        LANG='zh_CN.UTF-8',LANGUAGE='zh_CN:zh',TZ='Asia/Shanghai',XDG_RUNTIME_DIR=str(RT),
+        XDG_CURRENT_DESKTOP='XFCE',XDG_SESSION_TYPE='wayland',DBUS_SESSION_BUS_ADDRESS='unix:path='+str(RT/'bus'),
+        MOZ_ENABLE_WAYLAND='1',MOZ_APP_REMOTINGNAME='m6-browser',NO_AT_BRIDGE='1',GDK_BACKEND='wayland',
+        WAYLAND_DISPLAY=wayland,GTK_IM_MODULE='simple')
+    if (run/'ibus-r5s').is_socket():
+        args+=['--ro-bind',run/'ibus-r5s',RT/'ibus-r5s']
+        env.update(GTK_IM_MODULE='ibus',IBUS_ADDRESS='unix:path='+str(RT/'ibus-r5s'),XMODIFIERS='@im=ibus')
+    if (run/'pulse/native').is_socket():
+        args+=['--ro-bind',run/'pulse/native',RT/'pulse/native']
+        env['PULSE_SERVER']='unix:'+str(RT/'pulse/native')
+    for name in folders:
+        path=home/name
+        if path.is_dir() and not path.is_symlink():
+            directory(profile/name)
+            args+=['--bind',path,DESK/name]
+    if not test:
+        for path in ('/media','/run/media/m6'):
+            if Path(path).is_dir():args+=['--bind',path,path]
+    if custom:
+        args+=['--ro-bind',native/'firefox','/usr/lib/firefox']
+        if not vpu:
+            args+=['--ro-bind',native/'software.js','/usr/lib/firefox/defaults/pref/m6.js']
+    if hw:
+        args+=['--ro-bind',A/'driver/g24','/opt/mali','--ro-bind',B/'egl','/opt/egl']
+        for node in ('/dev/mali0','/dev/dri/renderD128','/dev/dma_heap/system-uncached'):args+=['--dev-bind',node,node]
+        env.update(LD_LIBRARY_PATH='/opt/egl:/opt/mali',MOZ_WEBRENDER='1',MOZ_DRM_DEVICE='/dev/dri/renderD128')
+        if vpu:
+            args+=['--ro-bind',native/'ffmpeg','/opt/ffmpeg']
+            env.update(LD_LIBRARY_PATH='/opt/ffmpeg:/opt/egl:/opt/mali', M6_FFMPEG_RKMPP='1')
+            for node in ('/dev/mpp_service','/dev/dma_heap/system'):args+=['--dev-bind',node,node]
+            env.update(LIBVA_DRIVER_NAME='rockchip',LIBVA_DRIVERS_PATH='/usr/lib/aarch64-linux-gnu/dri')
+            for codec in ('vp8','av1'):
+                if (native/('enable-'+codec)).is_file():env['M6_FFMPEG_'+codec.upper()]='1'
+    return args,env,exe
+def main():
+    if os.getuid()!=1000 or os.geteuid()!=1000:raise RuntimeError('请从桌面启动浏览器')
+    home=Path.home();run=Path(os.environ['XDG_RUNTIME_DIR'])
+    test=home==DESK/'.cache/m6-ui-preview' and run==home/'run'
+    if not test and (home!=DESK or run!=RT):raise RuntimeError('需要 M6 的图形桌面会话')
+    hw=(A/'active').is_file() and not (A/'web-cpu').exists() and not (home/'.config/m6-graphics/web-cpu').exists() and all(os.access(p,os.R_OK|os.W_OK) for p in ('/dev/mali0','/dev/dri/renderD128','/dev/dma_heap/system-uncached'))
+    video=not (A/'web-video-cpu').exists() and not (home/'.config/m6-graphics/web-video-cpu').exists()
+    args,env,exe=image(home,run,test,hw,video=video)
+    extra=arguments(sys.argv[1:],home,test)
+    args+=['--',exe,'-profile','/home/m6/profile',*extra]
+    os.execve(args[0],list(map(str,args)),env)
+if __name__=='__main__':main()

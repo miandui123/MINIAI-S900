@@ -1,0 +1,5 @@
+* -text
+# Signed payloads and vendor compatibility files require byte-identical checkouts.
+*.md text eol=lf
+.gitattributes text eol=lf
+.gitignore text eol=lf

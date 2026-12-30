@@ -1,0 +1,31 @@
+/* S800 desktop commands. Inset selection, stable row metrics and space
+   between command groups. The icons keep their original system colors. */
+menu.m6menu, menu.m6old {
+  background:#f9fbfe;
+  color:#172333; border:1px solid #d1dbe8; border-radius:12px;
+  padding:6px;
+  box-shadow:0 3px 8px rgba(10,31,60,.19);
+  font:11pt "Noto Sans CJK SC";
+}
+menu.m6menu > menuitem, menu.m6old > menuitem {
+  padding:0 12px; min-height:39px;
+  border:0; border-radius:7px; color:#1d2a3e; background:none;
+  text-shadow:none; transition:background-color 75ms ease-out;
+}
+menu.m6menu > menuitem:hover, menu.m6old > menuitem:hover,
+menu.m6menu > menuitem:focus, menu.m6old > menuitem:focus {
+  background:#e3eefc; color:#102d55; transition:none;
+}
+menu.m6menu > menuitem:active, menu.m6old > menuitem:active {
+  background:#d9e9fd; color:#0a3059; transition:none;
+}
+menu.m6menu > menuitem:disabled, menu.m6old > menuitem:disabled { color:#8290a3; }
+menu.m6menu > menuitem arrow {color:#5c6b80;min-height:13px;min-width:13px;}
+menu.m6menu > menuitem.m6-more arrow {-gtk-icon-source:none;opacity:0;}
+menu.m6menu > menuitem .m6key {color:#64748b;font-size:10pt;margin-left:18px;}
+menu.m6menu separator, menu.m6old separator {
+  min-height:1px;margin:5px 9px;padding:0;border:0;background:#dfe6ef;
+}
+menu.m6-submenu {min-width:192px;}
+menu.m6-submenu > menuitem {min-height:36px;}
+menu.m6-file > menuitem, menu.m6old > menuitem {min-height:33px;padding:0 11px;font-size:10.5pt;}

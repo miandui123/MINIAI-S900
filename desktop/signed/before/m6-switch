@@ -1,0 +1,96 @@
+#!/usr/bin/python3
+"""Live shell handover, preserving the compositor, user apps and the input method."""
+import os,sys,time,subprocess as sp
+from pathlib import Path
+os.umask(0o077)
+HOME=Path.home()
+RUN=Path(os.environ['XDG_RUNTIME_DIR'])
+UI=Path('/opt/m6-shell')
+BIN=UI/'bin'
+assert os.getuid()==1000 and (RUN/os.environ['WAYLAND_DISPLAY']).is_socket()
+assert HOME==Path('/home/m6') and RUN==Path('/run/user/1000')
+env=Path('/proc',os.environ['LABWC_PID'],'environ').read_bytes().split(b'\0')
+assert b'WLR_DRM_DEVICES=/dev/dri/card0' in env
+bus=('DBUS_SESSION_BUS_ADDRESS='+os.environ['DBUS_SESSION_BUS_ADDRESS']).encode()
+assert bus in env
+def same(name):
+    procs=[]
+    for file in Path('/proc').glob('[0-9]*/comm'):
+        p=file.parent
+        try:
+            if p.stat().st_uid!=os.getuid() or file.read_text().strip()!=name:continue
+            if bus in (p/'environ').read_bytes().split(b'\0'):procs.append(int(p.name))
+        except OSError:pass
+    return procs
+def run(*args):
+    sp.run(args,timeout=14,check=True)
+def daemon(*args):
+    sp.Popen(args,stdin=sp.DEVNULL,stdout=sp.DEVNULL,stderr=sp.DEVNULL,start_new_session=True)
+def waitfor(test,label,limit=8):
+    start=time.monotonic()
+    while time.monotonic()-start<limit:
+        try:
+            if test():print(label,flush=True);return
+        except (ValueError,OSError,sp.TimeoutExpired):pass
+        time.sleep(.1)
+    raise RuntimeError('timeout: '+label)
+def panel_ready():
+    p=int((RUN/'m6-shell.ready').read_text())
+    if p!=int((RUN/'m6-panel.child').read_text()):return False
+    cmd=(Path('/proc')/str(p)/'cmdline').read_bytes().split(b'\0')
+    if str(UI/'shell.py').encode() not in cmd:return False
+    resp=sp.run(['gdbus','call','--session','--dest','local.m6.Desktop','--object-path','/local/m6/Desktop','--method','org.gtk.Actions.List'],capture_output=True,timeout=2)
+    return resp.returncode==0 and all(b in resp.stdout for b in (b"'start'",b"'settings'",b"'personal'",b"'slot1'",b"'quick'"))
+def desktop_ready():
+    p=int((RUN/'m6-desktop.child').read_text())
+    return same('xfdesktop-m6')==[p] and Path('/proc',str(p),'exe').resolve()==BIN/'xfdesktop-m6'
+def restore():
+    if not (HOME/'.local/share/m6-shell-backup-v1/saved.json').exists():return
+    for name in ('desktop','panel'):
+        run(BIN/'m6-session',name,'stop')
+    run(BIN/'setup-desktop.py','restore')
+    run('labwc','--reconfigure')
+    if not same('xfce4-panel'):daemon('/usr/bin/xfce4-panel')
+    if not same('xfdesktop'):daemon('/usr/bin/xfdesktop')
+    waitfor(lambda:same('xfce4-panel') and same('xfdesktop'),'Original components running')
+def check():
+    assert panel_ready() and desktop_ready()
+    assert not same('xfce4-panel') and not same('xfdesktop')
+    assert len(same('m6-session'))==2
+    import runpy,hashlib
+    actual=(HOME/'.config/labwc/rc.xml').read_bytes()
+    if actual!=(UI/'rc.xml').read_bytes():
+        signed=runpy.run_path('/opt/s800-desktop-v11/user.py')
+        assert signed['current']==(UI/'rc.xml').read_bytes() and signed['generated63'](actual)
+    assert (HOME/'.config/labwc/menu.xml').read_bytes()==(UI/'menu.xml').read_bytes()
+    assert (HOME/'.config/labwc/autostart').read_bytes()==(UI/'autostart').read_bytes() or hashlib.sha256((HOME/'.config/labwc/autostart').read_bytes()).hexdigest()=='6cb85d23a7a9b21fd5df9f0814ab68a3c5ac2e3e6b4f30c53202dddd2888eb71'
+    print('M6 desktop OK',same('xfdesktop-m6'),(RUN/'m6-shell.ready').read_text().strip(),flush=True)
+def activate():
+    assert len(same('xfce4-panel'))==1 and len(same('xfdesktop'))==1
+    assert not same('xfdesktop-m6') and not same('m6-session')
+    for f in ('shell.py','bin/m6-ui','bin/xfdesktop-m6','bin/m6-dismiss','bin/m6-session','bin/setup-desktop.py'):
+        assert os.access(UI/f,os.X_OK) and (UI/f).stat().st_uid==0
+    for f in ('shell.py','bin/m6-session','bin/setup-desktop.py'):compile((UI/f).read_bytes(),f,'exec')
+    run('sh','-n',UI/'autostart')
+    run('sh','-n',BIN/'m6-ui')
+    try:
+        run(BIN/'setup-desktop.py','stage')
+        daemon(BIN/'m6-session','panel')
+        waitfor(panel_ready,'New panel responds')
+        time.sleep(.38)
+        assert panel_ready()
+        run('xfce4-panel','--quit')
+        waitfor(lambda:not same('xfce4-panel'),'Old panel exited')
+        run('labwc','--reconfigure')
+        run('xfdesktop','--quit')
+        waitfor(lambda:not same('xfdesktop'),'Old desktop exited')
+        run(BIN/'setup-desktop.py','icons')
+        daemon(BIN/'m6-session','desktop')
+        waitfor(desktop_ready,'New desktop running')
+        time.sleep(1.4)
+        check()
+    except Exception:
+        print('Reverting shell changes',flush=True)
+        restore()
+        raise
+if __name__=='__main__':{'activate':activate,'restore':restore,'check':check}[sys.argv[1]]()

@@ -1,0 +1,24 @@
+#!/bin/sh /etc/rc.common
+START=98
+STOP=01
+USE_PROCD=1
+start_service() {
+    rm -f /opt/m6-desktop/system/opt/tsingpaws-m6/stopping
+    procd_open_instance
+    procd_set_param command /usr/libexec/tsingpaws-m6
+    procd_set_param stdout 1
+    procd_set_param stderr 1
+    procd_set_param respawn 3600 5 4
+    procd_set_param term_timeout 50
+    procd_close_instance
+}
+stop_service() {
+    local path=/opt/m6-desktop/system/opt/tsingpaws-m6
+    [ -d "$path" ] || return 0
+    touch "$path/stopping"
+    for n in $(seq 1 38); do
+        [ ! -e "$path/../../home/m6/.local/share/miniai-services/stopped" ] || break
+        sleep 1
+    done
+    rm -f "$path/stopping"
+}

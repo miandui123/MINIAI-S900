@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+R=/opt/m6-desktop/system
+while ! mountpoint -q /opt || [ ! -e "$R/opt/tsingpaws-m6/services.py" ]; do sleep 3; done
+ulimit -c 0
+exec "$R/lib/ld-musl-aarch64.so.1" --library-path "$R/lib:$R/usr/lib" "$R/bin/busybox" unshare -m -p -f --propagation private --mount-proc \
+ "$R/lib/ld-musl-aarch64.so.1" --library-path "$R/lib:$R/usr/lib" "$R/usr/bin/bwrap" \
+ --ro-bind "$R" / --bind "$R/home/m6" /home/m6 --dev /dev --ro-bind /sys /sys \
+ --unshare-ipc --bind /proc /proc --tmpfs /run --perms 1777 --tmpfs /tmp --perms 1777 --tmpfs /dev/shm \
+ --clearenv --setenv PATH /usr/local/bin:/usr/bin:/bin:/sbin:/usr/sbin --setenv LANG zh_CN.UTF-8 \
+ --setenv TZ Asia/Shanghai --chdir / -- /bin/su -s /bin/sh m6 -c 'umask 077; cd /home/m6 && exec /usr/bin/python3 -IBu /opt/tsingpaws-m6/services.py'

@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+root=/opt/m6-desktop/system
+while ! mountpoint -q /opt; do sleep 2; done
+service="$root/opt/s800-desktop-v11/powerd.py"
+test -f "$service"
+umask 077
+ulimit -c 0
+cd /
+exec env -i PYTHONHOME="$root/usr" "$root/lib/ld-musl-aarch64.so.1" \
+  --library-path "$root/lib:$root/usr/lib" "$root/usr/bin/python3" -B -P -s -S -u "$service"

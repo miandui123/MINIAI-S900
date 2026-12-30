@@ -1,0 +1,18 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=WorkBuddy
+Name[zh_CN]=WorkBuddy
+GenericName=AI Desktop Assistant
+GenericName[zh_CN]=腾讯 AI 办公助手
+Comment=WorkBuddy Desktop
+Comment[zh_CN]=在本机处理文档、表格和日常办公任务
+TryExec=/usr/local/bin/workbuddy
+Exec=/usr/local/bin/workbuddy %U
+Icon=workbuddy
+Terminal=false
+StartupNotify=false
+StartupWMClass=workbuddy
+MimeType=x-scheme-handler/workbuddy;
+Categories=Office;Development;
+Keywords=WorkBuddy;Tencent;AI;腾讯;办公;智能助手;

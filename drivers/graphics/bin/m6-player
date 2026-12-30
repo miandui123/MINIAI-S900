@@ -1,0 +1,164 @@
+#!/usr/bin/python3
+"""M6 local video player. Keep the board-specific ABI private to mpv."""
+import sys,os,socket,json,subprocess as sp
+from pathlib import Path
+from functools import lru_cache
+A=Path('/opt/m6-accel')
+M=A/'media'
+PLAYER='视频播放器'
+IC='/opt/m6-shell/icons/raster/96/player.png'
+EXT='mp4 m4v mkv webm mov avi mpg mpeg ts mts m2ts 3gp ogv flv wmv vob asf rmvb'.split()
+@lru_cache(maxsize=1)
+def GTK():
+    import gi
+    gi.require_version('Gtk','3.0')
+    from gi.repository import GLib,Gtk,GdkPixbuf
+    GLib.set_prgname('m6-player')
+    GLib.set_application_name(PLAYER)
+    if Path(IC).is_file():Gtk.Window.set_default_icon_from_file(IC)
+    return Gtk,GLib
+def pick(current=None,player=None):
+    Gtk,GLib=GTK()
+    d=Gtk.FileChooserDialog(title='打开视频',action=Gtk.FileChooserAction.OPEN)
+    d.add_buttons('取消',Gtk.ResponseType.CANCEL,'打开',Gtk.ResponseType.OK)
+    d.set_default_response(Gtk.ResponseType.OK)
+    d.set_select_multiple(True)
+    d.set_local_only(True)
+    d.set_default_size(855,545)
+    folder=GLib.get_user_special_dir(GLib.UserDirectory.DIRECTORY_VIDEOS) or str(Path.home()/'视频')
+    if current and current.parent.is_dir():folder=str(current.parent)
+    if Path(folder).is_dir():d.set_current_folder(folder)
+    f=Gtk.FileFilter(); f.set_name('视频文件'); f.add_mime_type('video/*')
+    for ext in EXT:
+        f.add_pattern('*.'+ext)
+        f.add_pattern('*.'+ext.upper())
+    d.add_filter(f)
+    f=Gtk.FileFilter(); f.set_name('所有文件'); f.add_pattern('*');d.add_filter(f)
+    tip=Gtk.Label(label='空格暂停或继续     双击切换全屏     ← → 快退或快进     Ctrl + O 打开视频     Ctrl + I 播放信息')
+    tip.set_margin_top(8); tip.show()
+    d.set_extra_widget(tip)
+    def live():
+        if player.poll() is None:return GLib.SOURCE_CONTINUE
+        d.response(Gtk.ResponseType.CANCEL)
+        return GLib.SOURCE_REMOVE
+    timer=GLib.timeout_add(250,live) if player else None
+    files=d.get_filenames() if d.run()==Gtk.ResponseType.OK else []
+    if timer and GLib.MainContext.default().find_source_by_id(timer):GLib.source_remove(timer)
+    d.destroy()
+    while Gtk.events_pending():Gtk.main_iteration_do(False)
+    return files
+def error(path):
+    Gtk,_=GTK()
+    d=Gtk.MessageDialog(message_type=Gtk.MessageType.WARNING,buttons=Gtk.ButtonsType.NONE,text='无法播放这个视频')
+    d.format_secondary_text('“'+path.name[:100]+'”可能无法读取或格式不受支持。请确认文件完整，移动存储设备仍然连接。')
+    d.add_buttons('关闭',Gtk.ResponseType.CLOSE,'打开其他视频',Gtk.ResponseType.OK)
+    ok=d.run()==Gtk.ResponseType.OK
+    d.destroy()
+    while Gtk.events_pending():Gtk.main_iteration_do(False)
+    return ok
+def binary(exe):
+    return [str(M/'lib/ld-linux-aarch64.so.1'),'--library-path',
+            f'{A}/driver/g24:{A}/driver/media:{M}/lib',str(M/'bin'/exe)]
+def detect(path):
+    if not os.access('/dev/mpp_service',os.R_OK|os.W_OK) or not (A/'active').is_file():return False
+    try:
+        cmd=binary('ffprobe')+['-loglevel','error','-protocol_whitelist','file,pipe','-show_entries',
+                'stream=codec_name,pix_fmt,width,height,color_space,color_range,color_transfer','-select_streams','V:0','-of','json',str(path)]
+        r=sp.run(cmd,stdin=sp.DEVNULL,timeout=6,check=True,stdout=sp.PIPE,stderr=sp.DEVNULL)
+        s=json.loads(r.stdout)['streams'][0]
+        if not (s['codec_name'] in ('h264','hevc','vp9','vp8','av1') and s['pix_fmt'] in ('yuv420p','yuvj420p','nv12')
+                and 64<=s['width']<=4096 and 64<=s['height']<=2304):return False
+        if s.get('color_transfer') in ('smpte2084','arib-std-b67'):return False
+        matrix=s.get('color_space','unknown')
+        if matrix in ('smpte170m','bt470bg'):digits='601'
+        elif matrix=='bt709':digits='709'
+        elif matrix in ('unknown','unspecified'):
+            digits='709' if s['height']>=720 or s['width']>=1280 else '601'
+        else:return False
+        full=s.get('color_range')=='pc' or s['pix_fmt']=='yuvj420p'
+        return 'M6-'+('F' if full else 'L')+digits
+    except (KeyError,IndexError,TypeError,ValueError,sp.SubprocessError,OSError):return False
+def postprocess():
+    return ((A/'active').is_file() and os.access('/dev/mali0',os.R_OK|os.W_OK)
+            and (M/'mpv-sdr.so').is_file())
+def invoke(path,hw,number,total,extra=(),log=sp.DEVNULL):
+    # Keep a software output available when EGL or the display is unavailable.
+    choices=('vpu',) if hw else (('gpu','sw') if postprocess() else ('sw',))
+    for vo in choices:
+        try:
+            result=play(path,vo,number,total,extra,log,hw)
+        except OSError:result='error'
+        if result!='error':return result
+    return 'error'
+def play(path,vo,number,total,extra,log,color):
+    # One socket pair per process. No public TCP or local control socket.
+    args=['--no-config','--no-ytdl','--no-load-scripts','--no-terminal','--no-resume-playback',
+          '--wayland-app-id=m6-player','--audio-client-name=M6 '+PLAYER,'--ao=pulse','--audio-fallback-to-null=yes',
+          '--autofit=81%x81%','--autofit-smaller=34%x34%','--osd-font=Noto Sans CJK SC',
+          '--sub-font=Noto Sans CJK SC','--sub-auto=exact','--sub-codepage=auto','--osd-level=1',
+          '--osc=yes','--script-opts=osc-layout=bottombar,osc-seekbarstyle=bar,osc-seekbarkeyframes=no,osc-minmousemove=0,osc-deadzonesize=0,osc-timetotal=yes,osc-hidetimeout=2100,osc-fadeduration=130,osc-scalewindowed=1.08,osc-scalefullscreen=1.08',
+          '--input-conf='+str(M/'input.conf'),'--script='+str(M/'m6.lua'),'--keep-open=no',
+          '--title=${filename}  –  '+PLAYER+('     %d / %d'%(number,total) if total>1 else '')]
+    cmd=binary('mpv')
+    if vo=='vpu':
+        # mpv still paces frames by its audio or media clock. Avoid a second
+        # frame wait on the dma-buf path. The compositor continues to sync.
+        args+=['--wayland-disable-vsync=yes','--hwdec=rkmpp','--vo=dmabuf-wayland','--hwdec-codecs=all','--gpu-hwdec-interop=drmprime','--vd-lavc-software-fallback=no']
+    elif vo=='gpu':
+        cmd[1:1]=['--preload',str(M/'mpv-sdr.so')]
+        args+=['--hwdec=no','--vo=gpu','--gpu-api=opengl','--gpu-context=wayland',
+               '--opengl-es=yes','--gpu-hwdec-interop=no']
+    else:args+=['--hwdec=no','--vo=wlshm']
+    env=os.environ.copy()
+    if vo=='vpu' and color in ('M6-F709','M6-F601','M6-L709','M6-L601') and (M/'mpv-tag.so').is_file():
+        cmd[1:1]=['--preload',str(M/'mpv-tag.so')]
+        env['M6_NV12_RANGE']=color
+    env['FONTCONFIG_FILE']=str(M/'fonts.conf')
+    env.update(M6_MEDIA_INDEX=str(number),M6_MEDIA_COUNT=str(total))
+    reason=''; started=False; replacement=[]
+    local,child=socket.socketpair()
+    with local,child:
+        args+=['--input-ipc-client=fd://'+str(child.fileno()),*extra,'--',str(path)]
+        with sp.Popen(cmd+args,stdin=sp.DEVNULL,stdout=log,stderr=log,env=env,pass_fds=[child.fileno()]) as proc:
+            child.close()
+            with local.makefile('rb') as reader:
+                try:
+                    for line in reader:
+                        try:ev=json.loads(line)
+                        except (ValueError,UnicodeError):continue
+                        if ev.get('event')=='playback-restart':started=True
+                        if ev.get('event')=='end-file':reason=ev.get('reason','')
+                        if ev.get('event')=='client-message' and ev.get('args')==['m6-pick-request'] and not replacement:
+                            try:replacement=pick(path,proc)
+                            except (OSError,RuntimeError):replacement=[]
+                            if proc.poll() is None:
+                                cmd=['quit',45] if replacement else ['script-message','m6-cancel']
+                                local.sendall((json.dumps({'command':cmd})+'\n').encode())
+                except (ConnectionResetError,OSError):pass
+            code=proc.wait()
+    if code==45 and replacement:return replacement
+    if code in (45,46,47):return {45:'open',46:'next',47:'prev'}[code]
+    if reason=='eof':return 'next'
+    if code!=0 or reason=='error' or (not started and reason not in ('quit','stop')):return 'error'
+    return 'quit'
+def main():
+    if os.getuid()==0:return 2
+    files=sys.argv[1:] or pick()
+    idx=0
+    while 0<=idx<len(files):
+        p=Path(os.path.abspath(files[idx]))
+        status='error'
+        if p.is_file() and os.access(p,os.R_OK):
+            try:
+                hw=detect(p)
+                if hw:status=invoke(p,hw,idx+1,len(files))
+                if status=='error':status=invoke(p,False,idx+1,len(files))
+            except OSError:status='error'
+        if status=='error':status='open' if error(p) else 'quit'
+        if isinstance(status,list):files=status;idx=0
+        elif status=='open':files=pick();idx=0
+        elif status=='next':idx+=1
+        elif status=='prev':idx=max(0,idx-1)
+        else:break
+    return 0
+if __name__=='__main__':sys.exit(main())

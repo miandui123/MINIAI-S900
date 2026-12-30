@@ -1,0 +1,18 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Codex
+GenericName=ChatGPT desktop
+GenericName[zh_CN]=ChatGPT 桌面客户端
+Comment=OpenAI ChatGPT desktop with Codex
+Comment[zh_CN]=OpenAI ChatGPT 桌面客户端，使用 Codex 处理项目和文件
+TryExec=@BASE@/launch.py
+Exec=@BASE@/launch.py %u
+Icon=@BASE@/runtime/usr/share/pixmaps/chatgpt.png
+Terminal=false
+StartupNotify=false
+StartupWMClass=chatgpt
+MimeType=x-scheme-handler/codex;
+Categories=Development;
+Keywords=Codex;OpenAI;ChatGPT;AI;
+Keywords[zh_CN]=Codex;OpenAI;ChatGPT;AI;编程;代码;人工智能;

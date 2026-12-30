@@ -1,0 +1,64 @@
+/* S800. Keep the existing desktop and every non-Thunar GTK window unchanged. */
+.thunar toolbar, .thunar-window toolbar {
+  background: #f4f7fb;
+  padding: 5px 9px 6px;
+  border: 0;
+}
+.thunar toolbar button, .thunar-window toolbar button {
+  color: #344253;
+  background: transparent;
+  box-shadow: none;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 5px 6px;
+  -gtk-icon-shadow: none;
+  text-shadow: none;
+}
+.thunar toolbar button:disabled, .thunar-window toolbar button:disabled { color: #aab4bf; }
+.thunar toolbar button:hover, .thunar-window toolbar button:hover { background: #e4ebf3; }
+.thunar toolbar button:active, .thunar-window toolbar button:active,
+.thunar toolbar button:checked, .thunar-window toolbar button:checked {
+  background: #dfedfc;
+  color: #115996;
+}
+.thunar toolbar .linked, .thunar-window toolbar .linked,
+.thunar toolbar .path-bar, .thunar-window toolbar .path-bar {
+  background: white;
+  box-shadow: inset 0 0 0 1px #d8e0e9;
+  border-radius: 7px;
+}
+.thunar notebook > header, .thunar-window notebook > header {
+  background: #f4f7fb;
+  border: 0;
+  box-shadow: inset 0 -1px 0 #dfe6ed;
+  padding: 0 5px;
+}
+.thunar notebook > header tabs tab, .thunar-window notebook > header tabs tab {
+  font-size: 10pt;
+  padding: 3px 14px;
+  margin: 0 2px;
+  color: #596674;
+  border-radius: 8px 8px 0 0;
+  border: 1px solid transparent;
+  border-bottom: none;
+  box-shadow: none;
+}
+.thunar notebook > header tabs tab:hover, .thunar-window notebook > header tabs tab:hover { background: #e8eef5; }
+.thunar notebook > header tabs tab:checked, .thunar-window notebook > header tabs tab:checked {
+  background: #fff;
+  color: #192a3d;
+  border-color: #e2e8ee;
+  box-shadow: inset 0 2px 0 #0973d3;
+}
+.thunar .sidebar treeview, .thunar-window .sidebar treeview {
+  background: #f7f9fc;
+  color: #243549;
+  -GtkTreeView-vertical-separator: 11;
+}
+.thunar .sidebar treeview:hover, .thunar-window .sidebar treeview:hover { background: #e9eff6; }
+.thunar .sidebar treeview:selected, .thunar-window .sidebar treeview:selected {
+  background: #dfeefe;
+  color: #153f68;
+}
+.thunar paned > separator, .thunar-window paned > separator { background: #e1e7ee; }
+.thunar statusbar, .thunar-window statusbar { font-size: 9pt; color: #516176; }

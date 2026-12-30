@@ -1,0 +1,38 @@
+#!/bin/sh
+set -eu
+
+runtime=$XDG_RUNTIME_DIR
+pipewire_pid=
+pulse_pid=
+session_manager_pid=
+desktop_pid=
+usb_pid=
+
+cleanup() {
+    trap - EXIT
+    for pid in "$usb_pid" "$desktop_pid" "$pulse_pid" "$session_manager_pid" "$pipewire_pid"; do
+        [ -z "$pid" ] || kill "$pid" 2>/dev/null || true
+    done
+    wait
+}
+trap cleanup EXIT
+trap 'exit 0' HUP INT TERM
+
+pipewire >"$runtime/r5s-pipewire.log" 2>&1 &
+pipewire_pid=$!
+for attempt in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25; do
+    [ -S "$runtime/pipewire-0" ] && break
+    sleep 0.04
+done
+if [ -S "$runtime/pipewire-0" ]; then
+    pipewire-pulse >"$runtime/r5s-pipewire-pulse.log" 2>&1 &
+    pulse_pid=$!
+    wireplumber >"$runtime/r5s-wireplumber.log" 2>&1 &
+    session_manager_pid=$!
+fi
+"$@" &
+desktop_pid=$!
+/bin/ionice -c3 /usr/bin/python3 -IBS /usr/local/libexec/s800-idle37.py </dev/null >/dev/null 2>&1 &
+/usr/bin/python3 -IB /usr/local/libexec/miniai-usb.py </dev/null >/dev/null 2>&1 &
+usb_pid=$!
+wait "$desktop_pid"

@@ -1,0 +1,14 @@
+#!/bin/sh /etc/rc.common
+# Allow the stock authenticated local broker to listen before S11 draws a panel.
+# Leave the original procd registration, signed files and checks in place.
+START=10
+start() { return 0; }
+boot() {
+    local service=/etc/init.d/s800-power
+    [ -f /tmp/.miniai-unit-ok ] || return 0
+    grep -q '^/dev/nvme0n1p3 /opt ext4 rw,' /proc/mounts || return 0
+    [ -x "$service" ] && "$service" enabled || return 0
+    "$service" running >/dev/null 2>&1 && return 0
+    "$service" start || return 0
+    echo '<6>MINIAI: registered local power service before desktop' >/dev/kmsg
+}

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=设置
+GenericName=桌面设置
+Comment=管理显示、声音、个性化和任务栏
+Icon=/opt/m6-shell/icons/settings.svg
+Exec=/opt/m6-shell/bin/m6-ui settings
+Terminal=false
+StartupNotify=false
+StartupWMClass=m6-settings
+Categories=Settings;DesktopSettings;

@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=音频播放器
+Name[zh_CN]=音频播放器
+Exec=/usr/bin/env FONTCONFIG_FILE=/opt/m6-accel/media/fonts.conf /opt/m6-accel/media/lib/ld-linux-aarch64.so.1 --library-path /opt/m6-accel/driver/g24:/opt/m6-accel/driver/media:/opt/m6-accel/media/lib /opt/m6-accel/media/bin/mpv --no-config --no-ytdl --no-load-scripts --no-terminal --no-resume-playback --wayland-app-id=m6-player --ao=pulse --force-window=yes --keep-open=yes --vo=wlshm --geometry=680x310 --osc=yes --script-opts=osc-visibility=always,osc-layout=bottombar,osc-seekbarstyle=bar,osc-scalewindowed=2.35 --cover-art-auto=no --audio-file-auto=no --sub-auto=no --cover-art-file=/opt/tsingwin-icons-1.1/icons/raster/256/audio-cover.png --osd-level=1 --osd-font=sans-serif -- %f
+Icon=audio-x-generic
+Terminal=false
+NoDisplay=true
+StartupNotify=false
+StartupWMClass=m6-player
+Categories=AudioVideo;Audio;Player;
+MimeType=audio/mpeg;audio/mp4;audio/flac;audio/vnd.wave;audio/ogg;audio/x-vorbis+ogg;

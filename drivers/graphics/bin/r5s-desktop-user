@@ -1,0 +1,20 @@
+#!/bin/sh
+set -eu
+export HOME=/home/m6 USER=m6 LOGNAME=m6 XDG_RUNTIME_DIR=/run/user/1000
+export XDG_SESSION_TYPE=wayland XDG_CURRENT_DESKTOP=labwc
+export LIBSEAT_BACKEND=seatd SEATD_SOCK=/run/seatd.sock
+export WLR_RENDERER=pixman MOZ_ENABLE_WAYLAND=1 GDK_BACKEND=wayland GSK_RENDERER=cairo
+export WLR_DRM_DEVICES="$R5S_DRM_DEVICE" WLR_LIBINPUT_NO_DEVICES=1
+export LABWC_FALLBACK_OUTPUT=HEADLESS-1
+. /etc/profile.d/r5s-locale.sh
+if [ -d /opt/m6-accel/zh-share/mime ];then
+    export LANGUAGE=zh_CN:zh-Hans-CN:zh
+    export XDG_DATA_DIRS="/opt/m6-accel/zh-share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+fi
+cd "$HOME"
+if [ "${M6_GRAPHICS:-}" = gles2 ]; then
+    export WLR_RENDERER=gles2 WLR_RENDER_DRM_DEVICE=/dev/dri/renderD128
+    export WLR_DRM_NO_MODIFIERS=1
+    exec dbus-run-session -- /usr/local/libexec/r5s-desktop-audio /opt/m6-accel/session/bin/labwc -V
+fi
+exec dbus-run-session -- /usr/local/libexec/r5s-desktop-audio labwc

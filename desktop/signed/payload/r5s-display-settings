@@ -1,0 +1,326 @@
+#!/usr/bin/python3
+"""Change and restore the S800 desktop's native Wayland display settings."""
+
+import json
+import math
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import NamedTemporaryFile
+
+
+PROFILE = Path.home() / ".config/r5s-displays.json"
+SCALES = (1.0, 1.25, 1.5, 1.75, 2.0)
+
+
+def displays():
+    output = subprocess.check_output(["wlr-randr", "--json"], timeout=5)
+    return [display for display in json.loads(output) if display["enabled"]]
+
+
+def mode_key(mode):
+    return mode["width"], mode["height"], round(mode["refresh"] * 1000)
+
+
+def current_mode(display):
+    return next((mode for mode in display["modes"] if mode["current"]), None)
+
+
+def display_key(display):
+    return json.dumps([display[field] for field in ("name", "make", "model", "serial")])
+
+
+def profile():
+    if not PROFILE.exists():
+        return {}
+    return json.loads(PROFILE.read_text())
+
+
+def save(display, mode, scale):
+    data = profile()
+    data[display_key(display)] = {"mode": mode_key(mode) if mode else None, "scale": scale}
+    PROFILE.parent.mkdir(parents=True, exist_ok=True)
+    with NamedTemporaryFile(dir=PROFILE.parent, mode="w", delete=False) as output:
+        temporary = Path(output.name)
+        try:
+            json.dump(data, output, indent=2)
+            output.close()
+            temporary.replace(PROFILE)
+        finally:
+            temporary.unlink(missing_ok=True)
+
+
+def apply(display, mode, scale):
+    command = ["wlr-randr", "--output", display["name"]]
+    if mode and mode != current_mode(display):
+        width, height, refresh = mode_key(mode)
+        option = f"{width}x{height}"
+        if refresh:
+            option += f"@{refresh / 1000:.3f}Hz"
+        command.extend(["--mode", option])
+    if scale != display["scale"]:
+        command.extend(["--scale", str(scale)])
+    if len(command) > 3:
+        subprocess.run(command, check=True, timeout=5)
+
+
+def restore():
+    settings = profile()
+    for display in displays():
+        saved = settings.get(display_key(display))
+        if not saved:
+            continue
+        scale = saved.get("scale")
+        if not isinstance(scale, (int, float)) or not math.isfinite(scale) or not 0.5 <= scale <= 4:
+            continue
+        mode = next((mode for mode in display["modes"] if list(mode_key(mode)) == saved["mode"]), None)
+        apply(display, mode, scale)
+
+
+def watch_outputs():
+    import gi
+
+    gi.require_version("Gdk", "3.0")
+    from gi.repository import Gdk, GLib
+
+    Gdk.init([])
+    screen = Gdk.Display.get_default()
+    timer = None
+
+    def update():
+        nonlocal timer
+        timer = None
+        try:
+            for display in displays():
+                mode = current_mode(display)
+                if display["name"] == "HEADLESS-1" and mode and mode_key(mode)[:2] == (1920, 1080):
+                    subprocess.run(
+                        ["wlr-randr", "--output", display["name"], "--custom-mode", "1280x720"],
+                        check=True, timeout=5,
+                    )
+            restore()
+        except (OSError, ValueError, subprocess.SubprocessError) as error:
+            print(error, file=sys.stderr)
+        return GLib.SOURCE_REMOVE
+
+    def topology_changed(*_):
+        nonlocal timer
+        if timer is not None:
+            GLib.source_remove(timer)
+        timer = GLib.timeout_add(400, update)
+
+    screen.connect("monitor-added", topology_changed)
+    screen.connect("monitor-removed", topology_changed)
+    update()
+    GLib.MainLoop().run()
+
+
+def show_page(panel, ui):
+    """Render in the existing Settings window. Keep the display profile format."""
+    from gi.repository import GLib, Gtk, Pango
+    window = panel.settings
+    box, btn, pack, end, label, icon = (ui[n] for n in ('box','btn','pack','end','label','icon'))
+    header = pack(panel.detail, box('machine',gap=14))
+    pack(header,icon('monitor',54))
+    identity = pack(header,box(v=True,gap=4),True)
+    model = pack(identity,label('正在读取显示器…','strong',0,26))
+    summary = pack(identity,label('','muted',0,34))
+    refresh_button = end(header,btn('刷新',None,'secondary'))
+    refresh_button.set_valign(Gtk.Align.CENTER)
+    output,resolution,frequency,scaling = [Gtk.ComboBoxText() for i in range(4)]
+    for text,sym,control in [('显示器','screen',output),('分辨率','monitor',resolution),
+                             ('刷新率','graphics',frequency),('缩放','search',scaling)]:
+        control.get_accessible().set_name(text)
+        for cell in control.get_cells():
+            cell.set_property('ellipsize',Pango.EllipsizeMode.END)
+            cell.set_property('width-chars',14)
+        control.set_sensitive(False)
+        panel.option(sym,text,None,ctrl=control)
+    panel.subtle('更改后请在 15 秒内确认。若屏幕无法正常显示，系统会自动恢复。')
+    actions = pack(panel.detail,box(gap=12))
+    status = pack(actions,label('','muted'),True)
+    status.set_line_wrap(True)
+    status.set_max_width_chars(32)
+    commit = end(actions,btn('应用并保存',None,'primary'))
+    commit.set_sensitive(False)
+    connected, sizes, rates, scales = [], [], [], []
+    busy = False
+
+    def choose_size(*_):
+        rates.clear()
+        frequency.remove_all()
+        i,j = output.get_active(),resolution.get_active()
+        if i < 0 or j < 0:
+            return
+        d = connected[i]
+        choices = [m for m in d['modes'] if mode_key(m)[:2] == sizes[j]]
+        seen = set()
+        for mode in sorted(choices,key=lambda m:(not m['current'],-m['refresh'])):
+            rate = mode_key(mode)[2]
+            if rate in seen:
+                continue
+            seen.add(rate)
+            rates.append(mode)
+            frequency.append_text(f'{rate/1000:g} Hz' if rate else '默认')
+        frequency.set_sensitive(len(rates)>1)
+        if rates:
+            current = current_mode(d)
+            def selected(m):
+                return (not m['current'],not m.get('preferred'),abs(m['refresh']-current['refresh']) if current else 0)
+            frequency.set_active(min(range(len(rates)),key=lambda ix:selected(rates[ix])))
+
+    def select_display(*_):
+        resolution.remove_all()
+        frequency.remove_all()
+        scaling.remove_all()
+        i = output.get_active()
+        if i < 0:
+            return
+        d = connected[i]
+        cur = current_mode(d)
+        model.set_text(' '.join(v for v in [d.get('make'),d.get('model')] if v) or d['name'])
+        if cur:
+            summary.set_text(f"{cur['width']} × {cur['height']}   ·   {cur['refresh']:g} Hz   ·   {d['scale']:.0%}")
+        else:
+            summary.set_text('自定义显示模式')
+        sizes[:] = list(dict.fromkeys(mode_key(m)[:2] for m in d['modes']))
+        for width,height in sizes:
+            resolution.append_text(f'{width} × {height}')
+        if cur:
+            resolution.set_active(sizes.index(mode_key(cur)[:2]))
+        resolution.set_sensitive(len(sizes)>1)
+        scales[:] = sorted(set((*SCALES,d['scale'])))
+        for factor in scales:
+            scaling.append_text(f'{factor:.0%}')
+        scaling.set_active(scales.index(d['scale']))
+        scaling.set_sensitive(bool(cur))
+        commit.set_sensitive(bool(cur))
+
+    def populate(outputs, name=None):
+        if panel.settings is not window or panel.pref_mode!='display' or not header.get_parent():
+            return
+        refresh_button.set_sensitive(True)
+        output.remove_all()
+        connected[:] = outputs
+        output.set_sensitive(len(outputs)>1)
+        for d in outputs:
+            output.append_text(d['name'])
+        if outputs:
+            output.set_active(next((i for i,d in enumerate(outputs) if d['name']==name),0))
+        else:
+            for control in (resolution,frequency,scaling):
+                control.remove_all()
+                control.set_sensitive(False)
+            model.set_text('未检测到可用显示器')
+            summary.set_text('请检查连接后刷新')
+            commit.set_sensitive(False)
+
+    def refresh(*_):
+        if busy:
+            return
+        refresh_button.set_sensitive(False)
+        commit.set_sensitive(False)
+        status.set_text('')
+        name = output.get_active_text()
+        def probe():
+            try:
+                return displays()
+            except (OSError,ValueError,subprocess.SubprocessError):
+                return []
+        panel.async_io(probe,lambda out:populate(out,name))
+
+    def confirm():
+        dialog = Gtk.MessageDialog(
+            transient_for=window, modal=True, destroy_with_parent=True, message_type=Gtk.MessageType.QUESTION,
+            text="保留这个显示设置？",
+        )
+        dialog.add_button("恢复原设置", Gtk.ResponseType.CANCEL)
+        dialog.add_button("保留并保存", Gtk.ResponseType.ACCEPT)
+        dialog.set_default_response(Gtk.ResponseType.CANCEL)
+        seconds = 15
+
+        def tick():
+            nonlocal seconds
+            dialog.format_secondary_text(f"{seconds} 秒后自动恢复原设置。")
+            if seconds == 0:
+                dialog.response(Gtk.ResponseType.CANCEL)
+            seconds -= 1
+            return GLib.SOURCE_CONTINUE
+
+        tick()
+        timer = GLib.timeout_add_seconds(1, tick)
+        response = dialog.run()
+        GLib.source_remove(timer)
+        dialog.destroy()
+        return response == Gtk.ResponseType.ACCEPT
+
+    def change(*_):
+        nonlocal busy
+        if busy or min(output.get_active(),frequency.get_active(),scaling.get_active())<0:
+            return
+        selected = connected[output.get_active()]
+        chosen = rates[frequency.get_active()]
+        scale = scales[scaling.get_active()]
+        identity = display_key(selected)
+        def latest():
+            return next(d for d in displays() if display_key(d)==identity)
+        previous = None
+        keep = changed = False
+        busy = True
+        commit.set_sensitive(False)
+        try:
+            prev = latest()
+            if not current_mode(prev) or not any(mode_key(m)==mode_key(chosen) for m in prev['modes']):
+                raise ValueError('modes changed')
+            previous = prev
+            changed = mode_key(chosen)!=mode_key(current_mode(prev)) or scale!=prev['scale']
+            if changed:
+                apply(prev, chosen, scale)
+            if not changed or confirm():
+                actual = latest()
+                if not current_mode(actual) or mode_key(current_mode(actual))!=mode_key(chosen) or not math.isclose(actual['scale'],scale,abs_tol=.005):
+                    raise ValueError('mode not applied')
+                save(actual,current_mode(actual),actual['scale'])
+                keep = True
+                status.set_text('已保存显示设置')
+            else:
+                status.set_text('已恢复原设置')
+        except (OSError,ValueError,subprocess.SubprocessError,StopIteration):
+            status.set_text('未保存，请检查显示器连接后重试。')
+        finally:
+            try:
+                if changed and previous and not keep:
+                    apply(latest(),current_mode(previous),previous['scale'])
+                populate(displays(),selected['name'])
+            except (OSError,ValueError,subprocess.SubprocessError,StopIteration):
+                status.set_text('请检查显示器连接后刷新。')
+                refresh_button.set_sensitive(True)
+            busy = False
+
+    output.connect('changed',select_display)
+    resolution.connect('changed',choose_size)
+    refresh_button.connect('clicked',refresh)
+    commit.connect('clicked',change)
+    refresh()
+
+
+def open_settings():
+    # xfdesktop invokes this executable directly, outside the shell launcher.
+    command = ['gdbus','call','--session','--dest','local.m6.Desktop',
+               '--object-path','/local/m6/Desktop','--method']
+    try:
+        subprocess.run(command+['org.gtk.Actions.Describe','display'],check=True,timeout=3,
+                       stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+        subprocess.run(command+['org.gtk.Actions.Activate','display','[]','{}'],check=True,
+                       stdout=subprocess.DEVNULL,timeout=3)
+    except (OSError,subprocess.SubprocessError):
+        subprocess.run(['/opt/m6-shell/bin/m6-ui','settings'],check=True,timeout=4)
+
+
+if __name__ == "__main__":
+    if sys.argv[1:] == ["--restore"]:
+        restore()
+    elif sys.argv[1:] == ["--watch"]:
+        watch_outputs()
+    else:
+        open_settings()

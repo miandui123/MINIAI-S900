@@ -1,0 +1,11 @@
+#!/bin/sh /etc/rc.common
+START=09
+start() { return 0; }
+boot() {
+    # Run synchronously before S10boot, dropbear, network and desktop startup.
+    # On a mismatched medium leave the root account locked and never try other disks.
+    /usr/libexec/miniai-unit || {
+        printf '<3>MINIAI: startup medium or first-use check failed\n' >/dev/kmsg
+        return 1
+    }
+}

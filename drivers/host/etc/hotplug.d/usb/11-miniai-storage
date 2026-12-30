@@ -1,0 +1,68 @@
+#!/bin/sh
+# OpenWrt hotplug.d/usb. Only the tested direct connector and local device.
+[ "$DEVTYPE" = usb_device ] || exit 0
+case "$DEVPATH" in
+    /devices/platform/usbdrd3_0/fc000000.usb/xhci-hcd.*.auto/usb6/6-1|\
+    /devices/platform/usbdrd3_0/fc000000.usb/xhci-hcd.*.auto/usb5/5-1) ;;
+    *) exit 0 ;;
+esac
+usb=/sys/bus/usb/devices
+port=$usb/usb6/6-0:1.0/usb6-port1
+peer=$usb/usb5/5-0:1.0/usb5-port1
+[ -w "$port/disable" ] && [ "$(readlink -f "$port/peer")" = "$(readlink -f "$peer")" ] || exit 0
+state=/var/run/miniai-usb-compat
+rule=/opt/m6-desktop/system/etc/miniai-usb-compat
+[ -r "$rule" ] || exit 0
+matches() {
+    [ -r "$1/serial" ] || return 1
+    pair="$(cat "$1/idVendor"):$(cat "$1/idProduct")"
+    case "$pair" in 21c4:b068|0bda:9220) ;; *) return 1 ;; esac
+    digest=$(sha256sum "$1/serial") || return 1
+    [ "$pair ${digest%% *}" = "$(cat "$rule")" ]
+}
+restore() {
+    [ -f "$state" ] && [ ! -e "$usb/5-1" ] || return 0
+    if [ "$(cat "$port/disable")" = 1 ]; then
+        echo 0 > "$port/disable" || return 1
+    fi
+    rm -f "$state"
+    logger -t miniai-usb 'SuperSpeed ready'
+}
+case "$ACTION:${DEVPATH##*/}" in
+    remove:5-1)
+        [ -f "$state" ] || exit 0
+        (sleep 1; restore) </dev/null >/dev/null 2>&1 &
+        exit 0 ;;
+    add:6-1) ;;
+    *) exit 0 ;;
+esac
+device=$usb/6-1
+[ "$(readlink -f "$device")" = "/sys$DEVPATH" ] || exit 0
+matches "$device" || exit 0
+[ "$(cat "$port/disable")" = 0 ] && [ ! -e "$usb/5-1" ] || exit 0
+if [ -e "$state.failed" ]; then
+    last=$(cat "$state.failed")
+    now=$(cut -d. -f1 /proc/uptime)
+    [ "$((now - last))" -ge 60 ] || exit 0
+fi
+# Leave mounted, active, written or otherwise claimed devices alone.
+for b in /sys/class/block/sd*; do
+    [ -e "$b/stat" ] || continue
+    case "$(readlink -f "$b")" in */usb6/6-1/*) ;; *) continue ;; esac
+    [ -z "$(ls -A "$b/holders" 2>/dev/null)" ] || exit 0
+    if grep -qs "^/dev/${b##*/} " /proc/[0-9]*/mounts /proc/swaps; then exit 0; fi
+    awk '$5 || $9 {exit 1}' "$b/stat" || exit 0
+done
+matches "$device" || exit 0
+umask 077
+: > "$state" || exit 0
+if ! echo 1 > "$port/disable"; then rm -f "$state"; exit 0; fi
+logger -t miniai-usb 'Selected high-speed compatibility for verified storage'
+(
+    sleep 8
+    if [ -f "$state" ] && [ ! -e "$usb/5-1" ]; then
+        cut -d. -f1 /proc/uptime > "$state.failed"
+        restore
+    fi
+) </dev/null >/dev/null 2>&1 &
+exit 0

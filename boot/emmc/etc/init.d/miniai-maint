@@ -1,0 +1,16 @@
+#!/bin/sh /etc/rc.common
+# eMMC only. S09miniai-unit checks device identity before this point.
+START=10
+start() { return 0; }
+boot() {
+    [ ! -e /.miniai-state/targets ] || return 0
+    [ -s /etc/miniai-nvme/targets ] || return 0
+    if grep -q '^/dev/mmcblk2p10 /opt ' /proc/mounts; then
+        sync
+        umount /opt || mount -o remount,ro /opt || return 1
+    fi
+    echo '<4>MINIAI: SSD desktop unavailable; maintenance only' >/dev/kmsg
+    if [ -c /dev/tty1 ]; then
+        printf '\nMINIAI   |   SSD startup unavailable. Maintenance mode.\n' >/dev/tty1 2>/dev/null || :
+    fi
+}

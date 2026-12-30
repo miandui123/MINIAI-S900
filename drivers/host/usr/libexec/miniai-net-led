@@ -1,0 +1,59 @@
+#!/bin/sh
+# MINIAI LED1 follows the system's working Internet route, wired or wireless.
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+export PATH
+led=/sys/class/leds/user_led
+sleeper=
+wake=0
+
+check_url() {
+    # A portal, an ordinary HTML page and a TLS error must not turn LED1 on.
+    # Use the default route and DNS. No cookies, proxy, redirects or curlrc.
+    result=$(/usr/bin/curl -q --silent --noproxy '*' --proto '=https' \
+        --connect-timeout 2 --max-time 3 --max-filesize 128 \
+        --output /dev/null --write-out '%{http_code}:%{size_download}' "$1") || return 1
+    [ "$result" = 204:0 ]
+}
+
+online() {
+    check_url https://connectivitycheck.platform.hicloud.com/generate_204 ||
+        check_url https://connect.rom.miui.com/generate_204
+}
+
+light() {
+    IFS= read -r current < "$led/brightness" || return 1
+    [ "$current" = "$1" ] || printf '%s\n' "$1" > "$led/brightness"
+}
+
+wake_up() {
+    wake=1
+    if [ -n "$sleeper" ]; then kill "$sleeper" 2>/dev/null || :; fi
+}
+
+finish() {
+    trap - HUP TERM INT EXIT
+    wake_up
+    light 0
+    exit 0
+}
+
+[ -w "$led/brightness" ] && [ -w "$led/trigger" ] || exit 1
+trap wake_up HUP
+trap finish TERM INT EXIT
+printf 'none\n' > "$led/trigger" || exit 1
+while :; do
+    wake=0
+    if online; then
+        light 1 || exit 1
+        delay=15
+    else
+        light 0 || exit 1
+        delay=5
+    fi
+    [ "$wake" = 0 ] || continue
+    sleep "$delay" &
+    sleeper=$!
+    [ "$wake" = 0 ] || wake_up
+    wait "$sleeper" 2>/dev/null
+    sleeper=
+done

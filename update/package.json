@@ -1,0 +1,642 @@
+[
+  {
+    "mode": 493,
+    "path": "s800-desktop-v11"
+  },
+  {
+    "mode": 493,
+    "path": "s800-desktop-v11/before"
+  },
+  {
+    "mode": 493,
+    "path": "s800-desktop-v11/payload"
+  },
+  {
+    "mode": 493,
+    "path": "s800-desktop-v11/look"
+  },
+  {
+    "mode": 493,
+    "path": "s800-desktop-v11/look/bin"
+  },
+  {
+    "mode": 493,
+    "path": "s800-desktop-v11/look/services"
+  },
+  {
+    "mode": 493,
+    "path": "s800-desktop-v11/look/folders"
+  },
+  {
+    "mode": 493,
+    "path": "s800-desktop-v11/look/wallpapers"
+  },
+  {
+    "mode": 493,
+    "path": "s800-desktop-v11/look/thumbs"
+  },
+  {
+    "mode": 493,
+    "path": "s800-desktop-v11/media"
+  },
+  {
+    "mode": 493,
+    "path": "s800-desktop-v11/admin.py",
+    "sha256": "1fed20e4ded9c2f9b5d2f9f708947763d81fed0d74a1f1e470035965886744fc",
+    "source": "desktop/signed/admin.py"
+  },
+  {
+    "mode": 493,
+    "path": "s800-desktop-v11/before/chooser.py",
+    "sha256": "d5d7b41a7457c044cb924a247d91c99b496e989554fe7bcf441411672711938a",
+    "source": "desktop/signed/before/chooser.py"
+  },
+  {
+    "mode": 420,
+    "path": "s800-desktop-v11/before/client.py",
+    "sha256": "e46bc80fa7e03b3c7905a3a531329067ad7ff60d11e85d44c9cc805a6e832c87",
+    "source": "desktop/signed/before/client.py"
+  },
+  {
+    "mode": 420,
+    "path": "s800-desktop-v11/before/desktop.css",
+    "sha256": "346bc3f987aea0bd3f175b0eb9eee51f7f6600c607abc44c1fd472f345ef10ab",
+    "source": "desktop/signed/before/desktop.css"
+  },
+  {
+    "mode": 493,
+    "path": "s800-desktop-v11/before/engine.py",
+    "sha256": "04f2d76becdec06b6b5eb9dda1d485c190bfaa4de183ea98c522c1b946fbcca3",
+    "source": "desktop/signed/before/engine.py"
+  },
+  {
+    "external": "19f8734e0accbf53801c249d84ddafd1d186d9846018951a994b88cf1f7084f5",
+    "mode": 493,
+    "path": "s800-desktop-v11/before/labwc",
+    "sha256": "19f8734e0accbf53801c249d84ddafd1d186d9846018951a994b88cf1f7084f5"
+  },
+  {
+    "mode": 493,
+    "path": "s800-desktop-v11/before/m6-switch",
+    "sha256": "3d9713ee74b4fa5fac3cf0a517c108ab7934cb506e9769afee6093c672293726",
+    "source": "desktop/signed/before/m6-switch"
+  },
+  {
+    "mode": 420,
+    "path": "s800-desktop-v11/before/menu.css",
+    "sha256": "bf7b8474ab4416ef29d6129a1720626c5abf4a0bb690235b50f43e7889407fef",
+    "source": "desktop/signed/before/menu.css"
+  },
+  {
+    "mode": 493,
+    "path": "s800-desktop-v11/before/r5s-display-settings",
+    "sha256": "241b15a46ac36ebed45e69bdd2c17eec5b76722e6acacbb75f2b52a0f9fad7e8",
+    "source": "desktop/signed/before/r5s-display-settings"
+  },
+  {
+    "mode": 420,
+    "path": "s800-desktop-v11/before/rc.xml",
+    "sha256": "0c1b475b36d0c06570b1bfa889b50f96a98dd16251e30d1c8e947aa615130b5f",
+    "source": "desktop/signed/before/rc.xml"
+  },
+  {
+    "mode": 420,
+    "path": "s800-desktop-v11/before/release-core.sha256",
+    "sha256": "e031a8bc7c5fbd2e70debe26ace51f3812ec0f11613353cd2cf02b69a82c4042",
+    "source": "desktop/signed/before/release-core.sha256"
+  },
+  {
+    "mode": 493,
+    "path": "s800-desktop-v11/before/shell.py",
+    "sha256": "bdb7a87179ff61593005d561856e73a2451fadd135bb412d4620f0b9aa5035e8",
+    "source": "desktop/signed/before/shell.py"
+  },
+  {
+    "mode": 493,
+    "path": "s800-desktop-v11/before/start",
+    "sha256": "17a491c12b6172427b7bf3e048bd022cc38d7896da75d0e768d05b1b2288b6d3",
+    "source": "desktop/signed/before/start"
+  },
+  {
+    "mode": 420,
+    "path": "s800-desktop-v11/before/store_route.py",
+    "sha256": "db9a752566cad6f9d9b1a1d2e9d412e7caf605bf606a19fff58ae1598466a19b",
+    "source": "desktop/signed/before/store_route.py"
+  },
+  {
+    "mode": 420,
+    "path": "s800-desktop-v11/before/themerc",
+    "sha256": "7d5c83ec63de53d053f562ea0f3439c5ab498e1936bef3d6377cc2a2b384ce76",
+    "source": "desktop/signed/before/themerc"
+  },
+  {
+    "mode": 493,
+    "path": "s800-desktop-v11/before/vendor_workspace.py",
+    "sha256": "dd73dbf002dfa3684db4474ce3fb7881f9d428dfa5990aec5b2ffd2999112dcb",
+    "source": "desktop/signed/before/vendor_workspace.py"
+  },
+  {
+    "mode": 493,
+    "path": "s800-desktop-v11/before/wps_store_launch.py",
+    "sha256": "6ecbc7e7b4a3ccfb7b22d29aa5d418c60cbc5178bf424b0830f2b5193ce62b86",
+    "source": "desktop/signed/before/wps_store_launch.py"
+  },
+  {
+    "external": "dbe4ddd51e3237efb42b937a4540b45a62fbf430a0ccf74f6c0ede5d7dc62201",
+    "mode": 493,
+    "path": "s800-desktop-v11/before/xfdesktop-m6",
+    "sha256": "dbe4ddd51e3237efb42b937a4540b45a62fbf430a0ccf74f6c0ede5d7dc62201"
+  },
+  {
+    "mode": 493,
+    "path": "s800-desktop-v11/decode.py",
+    "sha256": "e9b405c14dfb26782db214320aec8364fcebab7409b3217142792f7d27f05933",
+    "source": "desktop/signed/decode.py"
+  },
+  {
+    "mode": 420,
+    "path": "s800-desktop-v11/device_support.py",
+    "sha256": "4dbb6cc13d2ed4831d4a9c4e19361764ca9f8cb0e57134c4c7b9239096544b4f",
+    "source": "desktop/signed/device_support.py"
+  },
+  {
+    "mode": 493,
+    "path": "s800-desktop-v11/device_view.py",
+    "sha256": "3c54d10c858eab6e4020e20920fd4e5e64aaea3528ddf6342d3d8affee6679a5",
+    "source": "desktop/signed/device_view.py"
+  },
+  {
+    "mode": 493,
+    "path": "s800-desktop-v11/files.py",
+    "sha256": "04a3eadb50c074d7b2d0853495acba8f2c27f1ff62f3a0a475d60a4595098b05",
+    "source": "desktop/signed/files.py"
+  },
+  {
+    "mode": 493,
+    "path": "s800-desktop-v11/graphics-verify",
+    "sha256": "adccbc2398905643c6a3d5702dfc29c4e5ec30ad1e7a914d67438e77485c9d3d",
+    "source": "desktop/signed/graphics-verify"
+  },
+  {
+    "mode": 420,
+    "path": "s800-desktop-v11/guide.html",
+    "sha256": "5650d955469f78c5e69cf21a9447f88115d111bea7f98cb3f8fbdb5c72eae0c3",
+    "source": "desktop/signed/guide.html"
+  },
+  {
+    "mode": 493,
+    "path": "s800-desktop-v11/host.py",
+    "sha256": "604c59da0fedae1cc392c28fdfa38d985a8d400083d247e24a3baf97b53f31e0",
+    "source": "desktop/signed/host.py"
+  },
+  {
+    "external": "76aa8775f1053a75c2025949e1451355d0715a7be0bbc28a80b92b3748948b50",
+    "mode": 493,
+    "path": "s800-desktop-v11/look/bin/thunar",
+    "sha256": "76aa8775f1053a75c2025949e1451355d0715a7be0bbc28a80b92b3748948b50"
+  },
+  {
+    "external": "7c9759f1b611e77284b3862233a7715cca3aba5ed7616712de80a44dfa629ed6",
+    "mode": 420,
+    "path": "s800-desktop-v11/look/folders/archive.png",
+    "sha256": "7c9759f1b611e77284b3862233a7715cca3aba5ed7616712de80a44dfa629ed6"
+  },
+  {
+    "external": "95b53e3d445a5e7edfc1d91348788fa0d0b3d264624097da7496a7a154885c93",
+    "mode": 420,
+    "path": "s800-desktop-v11/look/folders/code.png",
+    "sha256": "95b53e3d445a5e7edfc1d91348788fa0d0b3d264624097da7496a7a154885c93"
+  },
+  {
+    "external": "3c4bf86caa7b48febe9d10108780556c3bffdb499742f6d9a51cd4dc4260dad3",
+    "mode": 420,
+    "path": "s800-desktop-v11/look/folders/download.png",
+    "sha256": "3c4bf86caa7b48febe9d10108780556c3bffdb499742f6d9a51cd4dc4260dad3"
+  },
+  {
+    "external": "4a7eff4ad471061c7dcc7b073936d7a1daf57519857a2f8d4403a465b7e85d41",
+    "mode": 420,
+    "path": "s800-desktop-v11/look/folders/empty.png",
+    "sha256": "4a7eff4ad471061c7dcc7b073936d7a1daf57519857a2f8d4403a465b7e85d41"
+  },
+  {
+    "external": "c1097bf269ef7465f63b8040603e95de7dfb18c71c59bf285e3ff5215939d848",
+    "mode": 420,
+    "path": "s800-desktop-v11/look/folders/folder.png",
+    "sha256": "c1097bf269ef7465f63b8040603e95de7dfb18c71c59bf285e3ff5215939d848"
+  },
+  {
+    "external": "a6bef8a2b2547bb4bfdc61fa2c7ef98d1568f46b5668d1abfb1bb6d45fed1422",
+    "mode": 420,
+    "path": "s800-desktop-v11/look/folders/mixed.png",
+    "sha256": "a6bef8a2b2547bb4bfdc61fa2c7ef98d1568f46b5668d1abfb1bb6d45fed1422"
+  },
+  {
+    "external": "2bd6bc3de655386d62674a1e1ad7ca3e52653119688333f601661d9aca1154f9",
+    "mode": 420,
+    "path": "s800-desktop-v11/look/folders/movie.png",
+    "sha256": "2bd6bc3de655386d62674a1e1ad7ca3e52653119688333f601661d9aca1154f9"
+  },
+  {
+    "external": "270138b9cab879d6c7f1d2afbcd7ef085c4bb4a59e5dc5790475f6f0c64227bf",
+    "mode": 420,
+    "path": "s800-desktop-v11/look/folders/music.png",
+    "sha256": "270138b9cab879d6c7f1d2afbcd7ef085c4bb4a59e5dc5790475f6f0c64227bf"
+  },
+  {
+    "external": "cc879e991e6b24aa3e53f21dcac1c654a176661282def5f9b80a5bacd43998c2",
+    "mode": 420,
+    "path": "s800-desktop-v11/look/folders/paper.png",
+    "sha256": "cc879e991e6b24aa3e53f21dcac1c654a176661282def5f9b80a5bacd43998c2"
+  },
+  {
+    "external": "362935701be7dd56577589eda01197676500c35d9908f07fc961bdb394242065",
+    "mode": 420,
+    "path": "s800-desktop-v11/look/folders/pdf.png",
+    "sha256": "362935701be7dd56577589eda01197676500c35d9908f07fc961bdb394242065"
+  },
+  {
+    "external": "b8c770e5654fe9efd7598a9a5787a6128f5bdabf0c19557e5ef6d3538a15ae5e",
+    "mode": 420,
+    "path": "s800-desktop-v11/look/folders/photo.png",
+    "sha256": "b8c770e5654fe9efd7598a9a5787a6128f5bdabf0c19557e5ef6d3538a15ae5e"
+  },
+  {
+    "external": "707b0edce2092aa8c3a85804171ba0d3ff2d225922a51677772e3829188d75e5",
+    "mode": 420,
+    "path": "s800-desktop-v11/look/folders/screen.png",
+    "sha256": "707b0edce2092aa8c3a85804171ba0d3ff2d225922a51677772e3829188d75e5"
+  },
+  {
+    "external": "543e05ec4132715f5569f800226e3e0516e463f9fb9cb28eaf939984e22d2ba3",
+    "mode": 420,
+    "path": "s800-desktop-v11/look/folders/table.png",
+    "sha256": "543e05ec4132715f5569f800226e3e0516e463f9fb9cb28eaf939984e22d2ba3"
+  },
+  {
+    "mode": 420,
+    "path": "s800-desktop-v11/look/services/org.freedesktop.FileManager1.service",
+    "sha256": "6c169ebf3dea40c1828d91fc6e10d969ef9f99f157eb1b10db5024a8b16b83a8",
+    "source": "desktop/signed/look/services/org.freedesktop.FileManager1.service"
+  },
+  {
+    "mode": 420,
+    "path": "s800-desktop-v11/look/services/org.xfce.FileManager.service",
+    "sha256": "9fe0d0cd00ce0f5c6babaf7109ecd06797a8c4e29b03257a005d42dced339bd8",
+    "source": "desktop/signed/look/services/org.xfce.FileManager.service"
+  },
+  {
+    "mode": 420,
+    "path": "s800-desktop-v11/look/services/org.xfce.Thunar.service",
+    "sha256": "8438b67693585d7be96744f75ae5cdc8da62ad1206db37cb1a87011b51b09de3",
+    "source": "desktop/signed/look/services/org.xfce.Thunar.service"
+  },
+  {
+    "external": "428968c27c9ab48e35bae34ab92cab151810da3df4e8570890d1b9c63df830fd",
+    "mode": 420,
+    "path": "s800-desktop-v11/look/thumbs/TsingWin-Amethyst-thumb.png",
+    "sha256": "428968c27c9ab48e35bae34ab92cab151810da3df4e8570890d1b9c63df830fd"
+  },
+  {
+    "external": "8b8ffcf42721d76b1845d26b190e20b169368578b9945d12c10941c5a6f8c18b",
+    "mode": 420,
+    "path": "s800-desktop-v11/look/thumbs/TsingWin-Obsidian-thumb.png",
+    "sha256": "8b8ffcf42721d76b1845d26b190e20b169368578b9945d12c10941c5a6f8c18b"
+  },
+  {
+    "external": "0a8be822f14e8b2734456f6c1ad0f160dfed1ffcf03005285e4746a288cdfbe8",
+    "mode": 420,
+    "path": "s800-desktop-v11/look/thumbs/TsingWin-Porcelain-thumb.png",
+    "sha256": "0a8be822f14e8b2734456f6c1ad0f160dfed1ffcf03005285e4746a288cdfbe8"
+  },
+  {
+    "external": "2de449fffcc80d475b95b74a8d4b02b98eda2e33d994f34a65b54b54c4ccfd79",
+    "mode": 420,
+    "path": "s800-desktop-v11/look/thumbs/TsingWin-Signature-thumb.png",
+    "sha256": "2de449fffcc80d475b95b74a8d4b02b98eda2e33d994f34a65b54b54c4ccfd79"
+  },
+  {
+    "external": "17d970a01eb77c06a7cde62755e30b45bd242c6cbe89c8090edc8f152c1fd28c",
+    "mode": 420,
+    "path": "s800-desktop-v11/look/thumbs/TsingWin-Tide-thumb.png",
+    "sha256": "17d970a01eb77c06a7cde62755e30b45bd242c6cbe89c8090edc8f152c1fd28c"
+  },
+  {
+    "external": "246b3c09b9ae7063bca43df498184ebbc2ad3cfacbd391fc63aa4364e13b0438",
+    "mode": 420,
+    "path": "s800-desktop-v11/look/thumbs/TsingWin-Violet-Lake-thumb.png",
+    "sha256": "246b3c09b9ae7063bca43df498184ebbc2ad3cfacbd391fc63aa4364e13b0438"
+  },
+  {
+    "external": "56aaa81d6ca0109a7a46e9b73a2bbd6d40a8b0afa5bbbc0ff02ae4179c269f10",
+    "mode": 420,
+    "path": "s800-desktop-v11/look/thumbs/bloom-night-thumb.png",
+    "sha256": "56aaa81d6ca0109a7a46e9b73a2bbd6d40a8b0afa5bbbc0ff02ae4179c269f10"
+  },
+  {
+    "external": "1ea710ffc38a26e7c386dbaa7b9e617bacfb125de3ca650d0e64a3038b7f0a23",
+    "mode": 420,
+    "path": "s800-desktop-v11/look/thumbs/bloom-thumb.png",
+    "sha256": "1ea710ffc38a26e7c386dbaa7b9e617bacfb125de3ca650d0e64a3038b7f0a23"
+  },
+  {
+    "external": "eafd93e106663252401ddb68588d6c02aa90c063fcb80a68dfb87811494cbeef",
+    "mode": 420,
+    "path": "s800-desktop-v11/look/thumbs/r5s-mountain-thumb.png",
+    "sha256": "eafd93e106663252401ddb68588d6c02aa90c063fcb80a68dfb87811494cbeef"
+  },
+  {
+    "external": "7f007e56d867fd3cd195b7c815b597e3b179341d41bd75660ae1e8f8a09d7f81",
+    "mode": 420,
+    "path": "s800-desktop-v11/look/wallpapers/TsingWin-Amethyst.png",
+    "sha256": "7f007e56d867fd3cd195b7c815b597e3b179341d41bd75660ae1e8f8a09d7f81"
+  },
+  {
+    "external": "9d10ddd65a0d6cada96cae649b5fa443e479c09dd14f173bcc33329e4a15e31a",
+    "mode": 420,
+    "path": "s800-desktop-v11/look/wallpapers/TsingWin-Obsidian.png",
+    "sha256": "9d10ddd65a0d6cada96cae649b5fa443e479c09dd14f173bcc33329e4a15e31a"
+  },
+  {
+    "external": "3c91c9f9e9f7e76233ff985fef18ba4165357cf54751415bde176f15ee8f9cbd",
+    "mode": 420,
+    "path": "s800-desktop-v11/look/wallpapers/TsingWin-Porcelain.png",
+    "sha256": "3c91c9f9e9f7e76233ff985fef18ba4165357cf54751415bde176f15ee8f9cbd"
+  },
+  {
+    "external": "1535461522cd2ea3f8716e0f37da0e4b1281ed19c6134a596c529fddd73e3b9e",
+    "mode": 420,
+    "path": "s800-desktop-v11/look/wallpapers/TsingWin-Signature.png",
+    "sha256": "1535461522cd2ea3f8716e0f37da0e4b1281ed19c6134a596c529fddd73e3b9e"
+  },
+  {
+    "external": "496d0456452dd594b4daacf9b38bf40cbbb6789c5a007c2711a408bd0ac7f47c",
+    "mode": 420,
+    "path": "s800-desktop-v11/look/wallpapers/TsingWin-Tide.png",
+    "sha256": "496d0456452dd594b4daacf9b38bf40cbbb6789c5a007c2711a408bd0ac7f47c"
+  },
+  {
+    "external": "a1abe71ca8ba46a4a00b0e1950b5401b6fb14cd187a87d933ed71da744fde396",
+    "mode": 420,
+    "path": "s800-desktop-v11/look/wallpapers/TsingWin-Violet-Lake.png",
+    "sha256": "a1abe71ca8ba46a4a00b0e1950b5401b6fb14cd187a87d933ed71da744fde396"
+  },
+  {
+    "mode": 493,
+    "path": "s800-desktop-v11/lookctl.py",
+    "sha256": "3fa3530f5e633901671cc46d846cdb9f99702dbdcacc465de0a378dc040ddbc1",
+    "source": "desktop/signed/lookctl.py"
+  },
+  {
+    "mode": 420,
+    "path": "s800-desktop-v11/manifest.json",
+    "sha256": "95cf63365c2a5185cefc3e6d95530109be10e3da64ae5f18c614b079644a0059",
+    "source": "desktop/signed/manifest.json"
+  },
+  {
+    "external": "df0642baa45061f625d30db79403f7088e8b07b80c1a1cc6530d487597f4c8e4",
+    "mode": 493,
+    "path": "s800-desktop-v11/media/ffmpeg",
+    "sha256": "df0642baa45061f625d30db79403f7088e8b07b80c1a1cc6530d487597f4c8e4"
+  },
+  {
+    "external": "86c7cfb813f1df9413555142c5dfa80608aa5f56fd8b3fc7f515f93f61166bd3",
+    "mode": 493,
+    "path": "s800-desktop-v11/media/ffprobe",
+    "sha256": "86c7cfb813f1df9413555142c5dfa80608aa5f56fd8b3fc7f515f93f61166bd3"
+  },
+  {
+    "external": "e42fc3f42719e05333d4812a265baa5baa85a14f86ad74ef989ef266b444191d",
+    "mode": 493,
+    "path": "s800-desktop-v11/media/libavdevice.so.63",
+    "sha256": "e42fc3f42719e05333d4812a265baa5baa85a14f86ad74ef989ef266b444191d"
+  },
+  {
+    "external": "ff9447bf8494a7eb51507df8b8ca9ad63ccb49be4e255fb4299e5535b8a6c956",
+    "mode": 493,
+    "path": "s800-desktop-v11/media/libpoppler.so.155",
+    "sha256": "ff9447bf8494a7eb51507df8b8ca9ad63ccb49be4e255fb4299e5535b8a6c956"
+  },
+  {
+    "external": "65d4c389a197bcdec91b9ba18841ee6b4987bebb3893265b80906d35a754043d",
+    "mode": 493,
+    "path": "s800-desktop-v11/media/libv4l2.so.0",
+    "sha256": "65d4c389a197bcdec91b9ba18841ee6b4987bebb3893265b80906d35a754043d"
+  },
+  {
+    "external": "dbe7203ffc75e850c98a0f3353f40dd7c2ea47feb2419ed3a4241360931d4893",
+    "mode": 493,
+    "path": "s800-desktop-v11/media/libv4lconvert.so.0",
+    "sha256": "dbe7203ffc75e850c98a0f3353f40dd7c2ea47feb2419ed3a4241360931d4893"
+  },
+  {
+    "external": "cde882fb4e7ed6ba957a9f28baa687e54e01f7399b1ecf09117ce03719b3b291",
+    "mode": 493,
+    "path": "s800-desktop-v11/media/pdfinfo",
+    "sha256": "cde882fb4e7ed6ba957a9f28baa687e54e01f7399b1ecf09117ce03719b3b291"
+  },
+  {
+    "external": "1acb672082f4dde09fdc01481559231dc9c45d66b36c86958a44c05c9755e713",
+    "mode": 493,
+    "path": "s800-desktop-v11/media/pdftoppm",
+    "sha256": "1acb672082f4dde09fdc01481559231dc9c45d66b36c86958a44c05c9755e713"
+  },
+  {
+    "external": "26326d33d6d990292d138aa7265297ea6056f0bc25a004c416d4b1856bc7b3c3",
+    "mode": 493,
+    "path": "s800-desktop-v11/media/sheet",
+    "sha256": "26326d33d6d990292d138aa7265297ea6056f0bc25a004c416d4b1856bc7b3c3"
+  },
+  {
+    "mode": 493,
+    "path": "s800-desktop-v11/payload/chooser.py",
+    "sha256": "7c42bba3b0a6d61ceec5d5a4d8ce62cd1519402a4e0c1777a3acbb423f369029",
+    "source": "desktop/signed/payload/chooser.py"
+  },
+  {
+    "mode": 420,
+    "path": "s800-desktop-v11/payload/client.py",
+    "sha256": "b266bf9e16a1e465786e94c77bbbf0acfa3acde8aba8ab56ef0b998d65fc1523",
+    "source": "desktop/signed/payload/client.py"
+  },
+  {
+    "mode": 420,
+    "path": "s800-desktop-v11/payload/desktop.css",
+    "sha256": "015c54d437015f3bb3cfe408a2c3bfc4b7d659d75be96550e0db5aa4877cc4ee",
+    "source": "desktop/signed/payload/desktop.css"
+  },
+  {
+    "mode": 493,
+    "path": "s800-desktop-v11/payload/engine.py",
+    "sha256": "428dbda788bcee894856399862868be9452473e50926a843b96ec2dbfccd0615",
+    "source": "desktop/signed/payload/engine.py"
+  },
+  {
+    "external": "8fce69573cc3a42f0ef8d386be012d4352e7052271aedf56611856ea21868077",
+    "mode": 493,
+    "path": "s800-desktop-v11/payload/labwc",
+    "sha256": "8fce69573cc3a42f0ef8d386be012d4352e7052271aedf56611856ea21868077"
+  },
+  {
+    "mode": 493,
+    "path": "s800-desktop-v11/payload/m6-switch",
+    "sha256": "106a771562639c3c2f8d9998f621eb5b9c810ca45a5bc41105f5a2ec4253ab0b",
+    "source": "desktop/signed/payload/m6-switch"
+  },
+  {
+    "mode": 420,
+    "path": "s800-desktop-v11/payload/menu.css",
+    "sha256": "914c6f0d04d46e3e9f68ba40a779aade6cd01ab8f55a8d5fc129251e062fec18",
+    "source": "desktop/signed/payload/menu.css"
+  },
+  {
+    "mode": 493,
+    "path": "s800-desktop-v11/payload/r5s-display-settings",
+    "sha256": "b79b31b4f15fd6a96b7328cda26b1e66063d8ffdaa542c142ebb83a339316abc",
+    "source": "desktop/signed/payload/r5s-display-settings"
+  },
+  {
+    "mode": 420,
+    "path": "s800-desktop-v11/payload/rc.xml",
+    "sha256": "f569a080d91467f577bd3e9e64078075b39a442a35097be550ea1236919a5dbf",
+    "source": "desktop/signed/payload/rc.xml"
+  },
+  {
+    "mode": 420,
+    "path": "s800-desktop-v11/payload/release-core.sha256",
+    "sha256": "d491663856bcebf193ef7ed9dafb2f64b59c74dae881ccf2d5582bbaa0b09efd",
+    "source": "desktop/signed/payload/release-core.sha256"
+  },
+  {
+    "mode": 493,
+    "path": "s800-desktop-v11/payload/shell.py",
+    "sha256": "7f39d07e720be1dc4ceb40b996e0f42f0e1b39b84d95c126badd49c4592c64e3",
+    "source": "desktop/signed/payload/shell.py"
+  },
+  {
+    "mode": 493,
+    "path": "s800-desktop-v11/payload/start",
+    "sha256": "372705e0f2b48d253f177583e86bdcf8b3b5761d76f41f35db92def65708e1e7",
+    "source": "desktop/signed/payload/start"
+  },
+  {
+    "mode": 420,
+    "path": "s800-desktop-v11/payload/store_route.py",
+    "sha256": "b944c2ede4a1b55044cb61796f76a712ccdf3f5fb504c410768aab273bb1c5ed",
+    "source": "desktop/signed/payload/store_route.py"
+  },
+  {
+    "mode": 420,
+    "path": "s800-desktop-v11/payload/themerc",
+    "sha256": "7725df4b51587b05426432dc3451657ec53dc673c86cbc5d053c88d10403ac8a",
+    "source": "desktop/signed/payload/themerc"
+  },
+  {
+    "mode": 493,
+    "path": "s800-desktop-v11/payload/vendor_workspace.py",
+    "sha256": "fbe8c4b580f5ad74577c6ad360b602921d86035eb25cd5ead2478f13c9548d7b",
+    "source": "desktop/signed/payload/vendor_workspace.py"
+  },
+  {
+    "mode": 493,
+    "path": "s800-desktop-v11/payload/wps_store_launch.py",
+    "sha256": "4a5abca1edd787d6ae47b35bbc945394d07fbdb93fff5fe54993c4e230d65dab",
+    "source": "desktop/signed/payload/wps_store_launch.py"
+  },
+  {
+    "external": "2bc728ab08d3635009d68e469620048c10bc40d55f0577ebe26a8fcb7a945621",
+    "mode": 493,
+    "path": "s800-desktop-v11/payload/xfdesktop-m6",
+    "sha256": "2bc728ab08d3635009d68e469620048c10bc40d55f0577ebe26a8fcb7a945621"
+  },
+  {
+    "external": "3d116ac3484cd0865a08eb788efbed01a824c791023194414b810f74ccfbfe24",
+    "mode": 420,
+    "path": "s800-desktop-v11/pointer.atlas",
+    "sha256": "3d116ac3484cd0865a08eb788efbed01a824c791023194414b810f74ccfbfe24"
+  },
+  {
+    "mode": 493,
+    "path": "s800-desktop-v11/pointers.py",
+    "sha256": "b6ab211bbe766c48bba2742238a4f800f4492f8a5bae0740a7fc668722e3933d",
+    "source": "desktop/signed/pointers.py"
+  },
+  {
+    "mode": 493,
+    "path": "s800-desktop-v11/powerd.py",
+    "sha256": "246a38660028901cea60b0cece1fd26234120bb90951ecee83db6b5a1c9842a5",
+    "source": "desktop/signed/powerd.py"
+  },
+  {
+    "mode": 493,
+    "path": "s800-desktop-v11/preview.py",
+    "sha256": "ab72a1162e8f9fb7a645e79fe2a8f3d2b06f8468e9122891d87aeabe645332a8",
+    "source": "desktop/signed/preview.py"
+  },
+  {
+    "external": "87d3192b4312f0cd39e1ac007b2097a8e288badce3d9b2734e83877407746242",
+    "mode": 493,
+    "path": "s800-desktop-v11/rustdesk",
+    "sha256": "87d3192b4312f0cd39e1ac007b2097a8e288badce3d9b2734e83877407746242"
+  },
+  {
+    "mode": 420,
+    "path": "s800-desktop-v11/s800-guide.desktop",
+    "sha256": "9672122ee80e5dd787916ae116a1f209ec0fcc707cf2daef04ef32c1273b63d3",
+    "source": "desktop/signed/s800-guide.desktop"
+  },
+  {
+    "mode": 493,
+    "path": "s800-desktop-v11/s800-power.init",
+    "sha256": "503e49fc44d735562e4457fae1738c956bdd39ca7c0c5ec4ac3ba73ec4e2d651",
+    "source": "desktop/signed/s800-power.init"
+  },
+  {
+    "mode": 493,
+    "path": "s800-desktop-v11/s800-power.start",
+    "sha256": "55724428a1f2ae72cad9cc531f6dd35260e73cc41222dda47dd1c296a6a3d56a",
+    "source": "desktop/signed/s800-power.start"
+  },
+  {
+    "mode": 493,
+    "path": "s800-desktop-v11/s800-ui",
+    "sha256": "13668aa285b51d5cc1698682d4254a0d76b980922c09a8c808d1942b71d16828",
+    "source": "desktop/signed/s800-ui"
+  },
+  {
+    "mode": 493,
+    "path": "s800-desktop-v11/session.sh",
+    "sha256": "a9e82e4210efea5cdcc1027bdde6f91b9dc37c2c445c10e75cef7843629b537b",
+    "source": "desktop/signed/session.sh"
+  },
+  {
+    "mode": 420,
+    "path": "s800-desktop-v11/settings96.py",
+    "sha256": "26fa24114440706929fe639ede9e11824cb9bcd8ad04f2333eb455c963c5f6ee",
+    "source": "desktop/signed/settings96.py"
+  },
+  {
+    "mode": 493,
+    "path": "s800-desktop-v11/shortcut",
+    "sha256": "33f74488a3e435f238a27d523c065b1751f87174b82d10971ceb00255bee0177",
+    "source": "desktop/signed/shortcut"
+  },
+  {
+    "mode": 420,
+    "path": "s800-desktop-v11/store-origin",
+    "sha256": "f629471e1b40277f3b9cc910264eabb868427374583aad62c523a050638a4aaf",
+    "source": "update/store-origin"
+  },
+  {
+    "mode": 493,
+    "path": "s800-desktop-v11/update_apply.py",
+    "sha256": "2f5f24dd5afb579375d1ffab569143cc945cfd05a7a6d5ff67aceb9f56ec04c7",
+    "source": "update/update_apply.py"
+  },
+  {
+    "mode": 493,
+    "path": "s800-desktop-v11/user.py",
+    "sha256": "6cd1ece8e1c655cd01f3f06234ae778f766762f2e4fa4279f7fea52aab1cf14d",
+    "source": "desktop/signed/user.py"
+  }
+]

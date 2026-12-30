@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+case "${1:-start}" in
+ start|search|quick|date|personal|settings|windows|desktop|input|reload|quit|menu|refresh|run|power|hide|slot[1-9]|new[1-9]) ;;
+ *) exit 2 ;;
+esac
+exec gdbus call --session --dest local.m6.Desktop --object-path /local/m6/Desktop \
+   --method org.gtk.Actions.Activate "${1:-start}" '[]' '{}' >/dev/null

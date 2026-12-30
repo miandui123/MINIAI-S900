@@ -1,0 +1,39 @@
+#!/bin/sh
+# On this board mac80211 can be registered after the first wifi config.
+[ "$(cat /tmp/sysinfo/board_name)" = friendlyelec,nanopi-m6 ] || exit 0
+[ ! -s /etc/s800-net/pending ] || exit 0
+[ -d /sys/class/ieee80211/phy0 ] || exit 0
+[ -z "$(uci -q changes wireless)" ] || exit 0
+[ -s /etc/config/wireless ] || /sbin/wifi config
+if [ -z "$(uci -q show wireless)" ]; then
+    # Only use the M6 fallback for a single supported Realtek PHY.
+    [ ! -d /sys/class/ieee80211/phy1 ] || exit 0
+    case "$(basename "$(readlink -f /sys/class/ieee80211/phy0/device/driver)")" in
+        rtl88x2ce|rtw_8822ce|rtl88x2cs) ;;
+        *) exit 0 ;;
+    esac
+    uci -q batch <<'EOF'
+set wireless.radio0=wifi-device
+set wireless.radio0.type=mac80211
+set wireless.radio0.phy=phy0
+set wireless.radio0.country=CN
+set wireless.radio0.band=5g
+set wireless.radio0.htmode=VHT80
+set wireless.radio0.channel=157
+commit wireless
+EOF
+fi
+[ "$(uci -q get wireless.radio0.type)" = mac80211 ] || exit 0
+[ -z "$(uci -q get wireless.default_radio0)" ] || exit 0
+uci -q show wireless | grep -q '=wifi-iface$' && exit 0
+# Do not advertise an unclaimed network. The user sets the key before enabling.
+uci -q batch <<'EOF'
+set wireless.default_radio0=wifi-iface
+set wireless.default_radio0.device=radio0
+set wireless.default_radio0.network=lan
+set wireless.default_radio0.mode=ap
+set wireless.default_radio0.encryption=psk2
+set wireless.default_radio0.disabled=1
+set wireless.default_radio0.ssid=MINIAI-S900
+commit wireless
+EOF

@@ -1,0 +1,8 @@
+#!/bin/sh
+# Private Xwayland, identical XKB data and listening fds from labwc.
+set -eu
+A=/opt/m6-accel
+if [ "${WLR_RENDERER:-}" = gles2 ] && [ -f "$A/x11-gpu" ] && [ -x "$A/x11/bin/Xwayland" ] && [ -r /dev/mali0 ] && [ -w /dev/mali0 ] && [ -w /dev/dri/renderD128 ] && [ -w /dev/dma_heap/system-uncached ];then
+ exec "$A/x11/bin/Xwayland" "$@" -glamor es
+fi
+exec /usr/bin/Xwayland "$@" -glamor off

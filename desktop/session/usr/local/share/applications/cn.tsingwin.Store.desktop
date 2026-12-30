@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=应用商店
+Icon=/opt/miniai-store/store-v2-256.png
+Exec=/usr/bin/python3 -IB /opt/miniai-store/client.py
+Terminal=false
+Categories=System;
+Keywords=store;应用;商店;

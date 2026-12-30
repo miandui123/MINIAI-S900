@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+test "$(id -u)" = 1000
+if ! test -S /run/cups/cups.sock || ! LC_ALL=C CUPS_SERVER=/run/cups/cups.sock lpstat -r 2>/dev/null | grep -qx 'scheduler is running';then
+    if ! dbus-send --system --print-reply --reply-timeout=12000 --dest=org.freedesktop.DBus /org/freedesktop/DBus \
+       org.freedesktop.DBus.StartServiceByName string:cn.tsingwin.S800.LocalPrint uint32:0 >/dev/null;then
+        notify-send '打印机' '本地打印服务启动失败，请重新打开打印设置。' || :
+        exit 1
+    fi
+fi
+test -S /run/cups/cups.sock
+export CUPS_SERVER=/run/cups/cups.sock
+if test "$#" = 1 && test "$1" = "--ensure";then exit 0;fi
+exec /usr/bin/system-config-printer

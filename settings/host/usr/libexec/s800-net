@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+umask 077
+ulimit -c 0
+cd /
+case "$1" in guard|serve|recover) ;; *) exit 64;; esac
+root=/opt/m6-desktop/system
+while ! mountpoint -q /opt; do sleep 1; done
+exec env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin LANG=C HOME=/root PYTHONHOME="$root/usr" "$root/lib/ld-musl-aarch64.so.1" --library-path "$root/lib:$root/usr/lib" "$root/usr/bin/python3" -B -P -s -S -u /usr/libexec/s800-network.py "$1"

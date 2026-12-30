@@ -1,0 +1,122 @@
+{
+  "libglu1-mesa": {
+    "bytes": 161588,
+    "files": 5,
+    "sha256": "670bef3258dae7d5c3abbcb0d236b0b25e84a06df65d99f86ae9eec0ba6f0d58",
+    "size": 466576,
+    "url": "https://deb.debian.org/debian/pool/main/libg/libglu/libglu1-mesa_9.0.2-1.1+b3_arm64.deb",
+    "version": "9.0.2-1.1+b3"
+  },
+  "libgomp1": {
+    "bytes": 123520,
+    "files": 3,
+    "sha256": "43e84cb7971d8a4d8870cab6204e998ea4f23ee1339bb0ff556dd881bac82d25",
+    "size": 331528,
+    "url": "https://deb.debian.org/debian/pool/main/g/gcc-14/libgomp1_14.2.0-19_arm64.deb",
+    "version": "14.2.0-19"
+  },
+  "libxcb-cursor0": {
+    "bytes": 17096,
+    "files": 5,
+    "sha256": "1cb16052bb33d6d2479b4b1dde95b1252a7fcdc5672d0fff72676b3bdf5e66e1",
+    "size": 78127,
+    "url": "https://deb.debian.org/debian/pool/main/x/xcb-util-cursor/libxcb-cursor0_0.1.5-1_arm64.deb",
+    "version": "0.1.5-1"
+  },
+  "libxcb-icccm4": {
+    "bytes": 27208,
+    "files": 7,
+    "sha256": "4f9b048b98cd9cd7b0a553c8eff05bcd25cfc4fbfddbe4f83e9d6a9c82e2d876",
+    "size": 90232,
+    "url": "https://deb.debian.org/debian/pool/main/x/xcb-util-wm/libxcb-icccm4_0.4.2-1_arm64.deb",
+    "version": "0.4.2-1"
+  },
+  "libxcb-image0": {
+    "bytes": 21924,
+    "files": 6,
+    "sha256": "25ea3790081635a5f69c96afa2d44efbd04ad4e4c02d0357bf98ff000f12702a",
+    "size": 82916,
+    "url": "https://deb.debian.org/debian/pool/main/x/xcb-util-image/libxcb-image0_0.4.0-2+b2_arm64.deb",
+    "version": "0.4.0-2+b2"
+  },
+  "libxcb-keysyms1": {
+    "bytes": 16776,
+    "files": 7,
+    "sha256": "aa1d09f42d23dc8fb4d7e6069d8d15fe20080f8574321220bcf0d028c8e7a57f",
+    "size": 81256,
+    "url": "https://deb.debian.org/debian/pool/main/x/xcb-util-keysyms/libxcb-keysyms1_0.4.1-1_arm64.deb",
+    "version": "0.4.1-1"
+  },
+  "libxcb-render-util0": {
+    "bytes": 18456,
+    "files": 7,
+    "sha256": "f4a33bcc7780f404623a608823b48b91d9ac776a1396d56e9916cbfee49b182c",
+    "size": 81523,
+    "url": "https://deb.debian.org/debian/pool/main/x/xcb-util-renderutil/libxcb-render-util0_0.3.10-1_arm64.deb",
+    "version": "0.3.10-1"
+  },
+  "libxcb-util1": {
+    "bytes": 23564,
+    "files": 5,
+    "sha256": "a82432686fcb65dbbf5319b79cc68ab9c8a0102e969163219c6f0e0b657e393e",
+    "size": 84914,
+    "url": "https://deb.debian.org/debian/pool/main/x/xcb-util/libxcb-util1_0.4.1-1_arm64.deb",
+    "version": "0.4.1-1"
+  },
+  "libxcb-xinerama0": {
+    "bytes": 105180,
+    "files": 6,
+    "sha256": "a55fa7be97bdbd1ee544ddc3fcd990929e181a5221e28a8db93b837419b50050",
+    "size": 167696,
+    "url": "https://deb.debian.org/debian/pool/main/libx/libxcb/libxcb-xinerama0_1.17.0-2+b1_arm64.deb",
+    "version": "1.17.0-2+b1"
+  },
+  "libxcb-xinput0": {
+    "bytes": 129924,
+    "files": 6,
+    "sha256": "ebc39f2f1940a03963b0c1db916b19178e8078132adb669a27cfa8dd38c5d3c3",
+    "size": 299648,
+    "url": "https://deb.debian.org/debian/pool/main/libx/libxcb/libxcb-xinput0_1.17.0-2+b1_arm64.deb",
+    "version": "1.17.0-2+b1"
+  },
+  "libxkbfile1": {
+    "bytes": 72440,
+    "files": 6,
+    "sha256": "b63a122db743b338f65c9d50a15185aa1595f74cdcd42d70e61b48dcf6fd10ce",
+    "size": 214178,
+    "url": "https://deb.debian.org/debian/pool/main/libx/libxkbfile/libxkbfile1_1.1.0-1+b4_arm64.deb",
+    "version": "1:1.1.0-1+b4"
+  },
+  "libxv1": {
+    "bytes": 23252,
+    "files": 6,
+    "sha256": "2f03e7ab18a58c0a85f22b6b12b51fcf7c376abae6d270ea7b8d7a9bf450fec2",
+    "size": 84388,
+    "url": "https://deb.debian.org/debian/pool/main/libx/libxv/libxv1_1.0.11-1.1+b3_arm64.deb",
+    "version": "2:1.0.11-1.1+b3"
+  },
+  "qq": {
+    "bytes": 210318640,
+    "files": 1561,
+    "sha256": "d523b00a52fb8cc81cf40700943fa51dd57b925c2210fda80de5ebdfa364d167",
+    "size": 679914344,
+    "url": "https://qqdl.gtimg.cn/qqfile/QQNTV2/9.9.38/release/1f13231a/QQ_3.2.36_261216_arm64_01.deb",
+    "version": "3.2.36-55723"
+  },
+  "wechat": {
+    "bytes": 211831284,
+    "files": 153,
+    "sha256": "b9ee12ba417ff68840d57020ef7014abb23c7b4f4c00ce807672b100c90bc853",
+    "size": 752394358,
+    "url": "https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_arm64.deb",
+    "version": "4.1.13.29"
+  },
+  "wps": {
+    "bytes": 798001700,
+    "files": 8513,
+    "sha256": "9f775f9d62f75066df40a4715a7bb52157bfc02c4ccd8af7d3ec6b48854e85d0",
+    "size": 2290838361,
+    "url": "https://pubwps-wps365-obs.wpscdn.cn/download/Linux/30327/wps-office_12.1.2.30327.AK.preread.sw.365_873366_arm64.deb",
+    "version": "12.1.2.30327.AK.preread.sw"
+  }
+}
