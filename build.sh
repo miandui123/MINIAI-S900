@@ -2,12 +2,19 @@
 # Local builds use GitHub for the encrypted dependencies, never for disk writes.
 set -euo pipefail
 umask 077
-usage(){ echo 'bash build.sh [tf|ssd|desktop] [新的输出目录]'; }
+usage(){ echo 'bash build.sh [dev|dev-ssd|dev-desktop|test|tf|ssd|desktop] [新的输出目录]'; }
 [[ ${1:-} != -h && ${1:-} != --help ]] || { usage; exit 0; }
-target=${1:-tf}
-case "$target" in tf|ssd|desktop) ;; *) usage; exit 2;; esac
+request=${1:-tf}
+options=()
+case "$request" in
+    tf|ssd|desktop) target=$request ;;
+    dev|dev-ssd|dev-desktop|test)
+        options=(--development)
+        case "$request" in dev) target=tf;; dev-ssd) target=ssd;; *) target=desktop;; esac ;;
+    *) usage; exit 2 ;;
+esac
 [[ $# -le 2 && "$(uname -sm)" == "Linux x86_64" ]] || { echo '需要 x86-64 Linux 或 WSL 2。'; exit 2; }
-dest=$(realpath -m -- "${2:-$HOME/MINIAI-S900-builds/$target-$(date +%Y%m%d-%H%M%S)}")
+dest=$(realpath -m -- "${2:-$HOME/MINIAI-S900-builds/$request-$(date +%Y%m%d-%H%M%S)}")
 cache=$(realpath -m -- "${MINIAI_CACHE:-${XDG_CACHE_HOME:-$HOME/.cache}/miniai-s900}")
 cd "$(dirname "$0")"
 if [[ -e $dest || -L $dest || "$dest/" == "$PWD/"* || "$cache/" == "$PWD/"* ]]; then
@@ -33,6 +40,7 @@ if [[ $target != desktop ]]; then
 fi
 deps=(python3 python3-cryptography python3-gi gcc-aarch64-linux-gnu libc6-dev-arm64-cross qemu-user-static zstd util-linux e2fsprogs fdisk ca-certificates)
 missing=()
+if ((${#options[@]})); then deps+=(libsodium23); fi
 for pkg in "${deps[@]}"; do
     [[ $(dpkg-query -W -f='${db:Status-Status}' "$pkg" 2>/dev/null || true) == installed ]] || missing+=("$pkg")
 done
@@ -44,11 +52,13 @@ if (( ${#missing[@]} )); then
     }
 fi
 /usr/bin/python3 -IB -c 'import sys;assert sys.version_info >= (3,10), "需要 Python 3.10 或以上"'
-echo "本机构建目标 $target，输出目录 $dest"
+echo "本机构建目标 $request，输出目录 $dest"
 python3 -IB tools/scan.py
-python3 -IB ci/local.py "$target" "$dest" "$cache"
+python3 -IB ci/local.py "$target" "$dest" "$cache" "${options[@]}"
 unset GH_TOKEN GITHUB_TOKEN
-if [[ "$target" == desktop ]]; then
+if ((${#options[@]})); then
+    bash ci/develop.sh "$target" "$dest"
+elif [[ "$target" == desktop ]]; then
     bash tools/check.sh "$dest/native"
 else
     bash ci/make-image.sh "$target" "$dest"

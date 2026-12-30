@@ -66,7 +66,7 @@ def decrypt(entry, sealed, key):
     return AESGCM(key).decrypt(sealed[:12], sealed[12:], aad)
 
 
-def reconstruct(target, work, fetch):
+def reconstruct(target, work, fetch, *, development=False):
     work = work.resolve()
     if work.is_relative_to(ROOT) or work.exists():
         raise ValueError("Use a fresh external directory")
@@ -75,13 +75,16 @@ def reconstruct(target, work, fetch):
     archive.write_bytes(fetch(INDEX["package"]))
     inputs = work / "inputs"
     build.provision(archive, inputs)
-    blob = build.signed_archive(inputs)
-    if blob != archive.read_bytes():
-        raise ValueError("Archive drift")
     out = work / "out"
     out.mkdir()
-    (out / build.release()["filename"]).write_bytes(blob)
-    print("Byte-identical signed desktop package", len(blob), flush=True)
+    if not development:
+        blob = build.signed_archive(inputs)
+        if blob != archive.read_bytes():
+            raise ValueError("Archive drift")
+        (out / build.release()["filename"]).write_bytes(blob)
+        print("Byte-identical signed desktop package", len(blob), flush=True)
+    else:
+        print("Verified signed 1.1.84 input for isolated development", flush=True)
     if target == "desktop":
         return
     selector = json.loads(fetch(INDEX["selector"]))
@@ -115,6 +118,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("target", choices=["desktop", "tf", "ssd"])
     parser.add_argument("work", type=Path)
+    parser.add_argument("--development", action="store_true")
     args = parser.parse_args()
     os.umask(0o077)
     token = os.environ.pop("GH_TOKEN")
@@ -124,4 +128,4 @@ if __name__ == "__main__":
     def download(entry):
         return decrypt(entry, api("/releases/assets/%d" % ids[entry["name"]], token, True), key)
 
-    reconstruct(args.target, args.work, download)
+    reconstruct(args.target, args.work, download, development=args.development)

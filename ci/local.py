@@ -180,7 +180,7 @@ def populate(token,folder,entries):
                       100*completed/total,completed/elapsed/2**20),flush=True)
 
 
-def main(target,work,cache):
+def main(target,work,cache,development=False):
     token=credential()
     key=authorize(token)
     entries=[INDEX['package']]
@@ -193,9 +193,9 @@ def main(target,work,cache):
     prepare.INDEX=INDEX
     def fetch(entry):
         return prepare.decrypt(entry,(cache/entry['name']).read_bytes(),key)
-    prepare.reconstruct(target,work,fetch)
+    prepare.reconstruct(target,work,fetch,development=development)
 
 
 if __name__=='__main__':
     os.umask(0o077)
-    main(sys.argv[1],Path(sys.argv[2]).resolve(),Path(sys.argv[3]))
+    main(sys.argv[1],Path(sys.argv[2]).resolve(),Path(sys.argv[3]),sys.argv[4:]==['--development'])

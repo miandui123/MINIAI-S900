@@ -18,7 +18,12 @@ class GuardTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 build.safe(Path(t).resolve(),'../outside')
     def test_reject_missing_objects(self):
-        with TemporaryDirectory() as t:
+        # Exercise the missing binary first, independently of local source edits.
+        read=build.read_json
+        def binary_first(path):
+            obj=read(path)
+            return sorted(obj,key=lambda row: 'external' not in row) if path.name=='package.json' else obj
+        with TemporaryDirectory() as t, patch.object(build,'read_json',side_effect=binary_first):
             with self.assertRaises(FileNotFoundError):
                 build.signed_archive(Path(t).resolve())
     def test_no_storage_profile_overlap(self):

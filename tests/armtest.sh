@@ -11,6 +11,8 @@ mount -t overlay -o lowerdir="$R",upperdir="$sandbox/upper",workdir="$sandbox/wo
 install -m 0755 /usr/bin/qemu-aarch64-static "$root/arm-test"
 for d in null urandom;do touch "$root/dev/$d";mount --bind /dev/$d "$root/dev/$d";done
 export LANG=C.UTF-8
+export EXPECTED_DESKTOP=1.1.84
+if [ "${1:-}" = --development ];then export EXPECTED_DESKTOP=1.1.9001;fi
 cat > "$root/runcheck.py" <<'PY'
 import subprocess,sys,os,runpy,shutil
 orig=subprocess.Popen
@@ -43,7 +45,7 @@ allapps=engine.installed()
 assert set(allapps)=={'google-chrome',*('s800-'+k for k in ('wps','firefox','workbuddy','wechat','rustdesk','ai-album','tsingpaws'))}
 assert os.access('/opt/miniai-preload/chrome-159.0.8154.112-1/chrome',os.X_OK)
 print('Installed store inventory and application signatures OK',len(allapps))
-assert json.loads(P('/opt/s800-upgrade-state.json').read_bytes())['version']=='1.1.84'
+assert json.loads(P('/opt/s800-upgrade-state.json').read_bytes())['version']==os.environ['EXPECTED_DESKTOP']
 for k in ('wps','firefox','workbuddy','wechat','rustdesk','ai-album','tsingpaws'):
     i='s800-'+k
     d=ni.current(i);m=ni.meta(i)

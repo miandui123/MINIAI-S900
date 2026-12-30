@@ -15,5 +15,5 @@ if [[ "$1" == images ]]; then
     test "$(df -B1 --output=avail "$RUNNER_TEMP" | tail -1)" -gt 29000000000
 fi
 sudo env DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=25 -q update
-sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 install -qy --no-install-recommends python3-cryptography python3-gi python3-requests zstd fdisk gcc-aarch64-linux-gnu libc6-dev-arm64-cross qemu-user-static
+sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 install -qy --no-install-recommends python3-cryptography python3-gi python3-requests libsodium23 zstd fdisk gcc-aarch64-linux-gnu libc6-dev-arm64-cross qemu-user-static
 df -h "$RUNNER_TEMP"

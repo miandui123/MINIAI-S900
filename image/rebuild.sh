@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # Run under unshare -m --propagation private. The only writable target is a new image copy.
 set -euo pipefail
-[[ $EUID == 0 && $# == 2 && $(readlink /proc/self/ns/mnt) != "$(readlink /proc/1/ns/mnt)" ]]
+[[ $EUID == 0 && ( $# == 2 || ( $# == 3 && $3 == --development ) ) && $(readlink /proc/self/ns/mnt) != "$(readlink /proc/1/ns/mnt)" ]]
+extra=()
+if [[ ${3:-} == --development ]]; then extra=(--development);fi
 mount --make-rprivate /
 repo=$(realpath "$(dirname "$0")/..")
 I=$(realpath -e "$1")
@@ -26,7 +28,7 @@ parts(){
     mount -o "loop,$1,noexec,nodev,nosuid,offset=3099590656,sizelimit=18374197248" "$I" "$H/opt"
 }
 parts rw,noatime
-python3 -IB "$repo/image/install.py" "$layer"
+python3 -IB "$repo/image/install.py" "$layer" "${extra[@]}"
 sync -f "$H/opt"
 sync -f "$H"
 umount -R "$H"
@@ -38,8 +40,8 @@ for item in '286720 2621440' '2908160 3145728' '6053888 35887104';do
     loop=
 done
 parts ro,noload
-python3 -IB "$repo/image/install.py" "$layer" --verify
-bash "$repo/tests/armtest.sh"
+python3 -IB "$repo/image/install.py" "$layer" --verify "${extra[@]}"
+bash "$repo/tests/armtest.sh" "${extra[@]}"
 bash "$repo/tests/first_boot.sh"
 umount -R "$H"
 echo 'Offline TF rebuild checks passed. Output remains a test copy.'

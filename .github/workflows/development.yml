@@ -1,0 +1,74 @@
+name: MINIAI-S900 · 开发构建与回退测试
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['docs/**', 'README.md']
+  workflow_dispatch:
+    inputs:
+      medium:
+        description: 选择开发测试目标
+        required: true
+        default: desktop
+        type: choice
+        options: [desktop, tf, ssd, both]
+      sample_change:
+        description: 在临时检出中实际修改桌面图标文字阴影并检查回读
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'miandui123/MINIAI-S900' && github.ref == 'refs/heads/main' && github.event.repository.private
+    runs-on: ubuntu-22.04
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        medium: ${{ fromJSON(inputs.medium == 'both' && '["tf","ssd"]' || inputs.medium == 'tf' && '["tf"]' || inputs.medium == 'ssd' && '["ssd"]' || '["desktop"]') }}
+    env:
+      TARGET: ${{ matrix.medium }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: 准备 Ubuntu
+        env:
+          RUNNER_ENVIRONMENT: ${{ runner.environment }}
+        run: |
+          if [[ $TARGET == desktop ]]; then bash ci/hosted.sh desktop
+          else bash ci/hosted.sh images
+          fi
+      - name: 读取签名底包和加密依赖
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MINIAI_KEY: ${{ secrets.MINIAI_INPUTS_84 }}
+        run: /usr/bin/python3 -IB ci/prepare.py "$TARGET" "$RUNNER_TEMP/dev" --development
+      - name: 仅修改本次任务工作区
+        if: inputs.sample_change
+        run: |
+          sed -i '0,/#081933/s//#10243a/' desktop/signed/payload/desktop.css
+          git diff --exit-code --quiet -- desktop/signed/payload/desktop.css && exit 1
+          git diff --stat
+      - name: 在隔离环境构建并检查升级和回退
+        run: |
+          export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+          bash ci/develop.sh "$TARGET" "$RUNNER_TEMP/dev"
+          if [[ "${{ inputs.sample_change }}" == true ]]; then
+            cmp desktop/signed/payload/desktop.css "$RUNNER_TEMP/dev/devsrc/desktop/signed/payload/desktop.css"
+            tar xOzf "$RUNNER_TEMP/dev/out/DEV-desktop.tar.gz" s800-desktop-v11/payload/desktop.css | cmp - desktop/signed/payload/desktop.css
+          fi
+          cd "$RUNNER_TEMP/dev/out"
+          sha256sum -- * > ../checksums
+          mv ../checksums SHA256SUMS
+          sha256sum -c SHA256SUMS
+          cat SHA256SUMS >> "$GITHUB_STEP_SUMMARY"
+      - name: 保存验收清单，不分发测试安装包
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: DEV-${{ matrix.medium }}-report
+          if-no-files-found: error
+          retention-days: 14
+          path: |
+            ${{ runner.temp }}/dev/out/DEV-info.json
+            ${{ runner.temp }}/dev/out/SHA256SUMS
