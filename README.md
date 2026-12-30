@@ -1,6 +1,6 @@
 # MINIAI-S900
 
-## 同事首次构建
+## 修改代码后构建测试镜像
 
 在 x86-64 Ubuntu 22.04 或 WSL 2 的 Ubuntu 中，用可访问私有仓库并运行 Actions 的账号登录 GitHub CLI。建议预留 40 GiB。首次运行会用 sudo 安装缺少的构建工具，下载约 5.3 GiB 的加密依赖。已有代码时直接执行最后一行。
 
@@ -8,16 +8,19 @@
 gh auth login
 gh repo clone miandui123/MINIAI-S900
 cd MINIAI-S900
-bash build.sh
+bash build.sh dev
 ```
 
 | 需要的文件 | 本地命令 |
 |---|---|
-| 通用 TF 卡镜像、桌面升级包 | `bash build.sh` |
-| 配套 SSD 系统盘、eMMC 引导盘及升级包 | `bash build.sh ssd` |
-| 仅重建桌面升级包 | `bash build.sh desktop` |
+| 按工作区源码生成 TF 测试镜像 | `bash build.sh dev` |
+| 按工作区源码生成 SSD 和配套 eMMC 测试镜像 | `bash build.sh dev-ssd` |
+| 验证桌面开发包和升级回退，不构建整盘 | `bash build.sh test` 或 `bash build.sh dev-desktop` |
+| 原版 1.1.84 的 TF、SSD 配套盘、桌面归档复现 | 分别用 `bash build.sh`、`bash build.sh ssd`、`bash build.sh desktop` |
 
 可用第二个参数指定仓库外的新目录。默认结果在 `~/MINIAI-S900-builds/目标-时间/out/`，同时写入 SHA256SUMS。脚本只生成文件，不会自动写卡。详见[同事构建和验收](docs/ACTIONS.md)。
+
+开发命令直接读取已映射的源码，未提交的修改也能测试。每次自动生成仅用于该次演练的临时身份，开发者不接触正式私钥。DEV 镜像只用于可重刷的测试机。不得交付、上架或混用客户更新通道。详见[开发范围、回读和回退测试](docs/DEVELOPMENT.md)。
 
 从当前 `main` 分支构建。历史标签 `v1.1.84` 是归档时的代码，未包含后续的自动下载工具。本地构建需联网访问 GitHub，无需连接开发电脑、样机、NAS 或公司内网。镜像为待实机验收的候选版本。
 

@@ -1,5 +1,44 @@
 # 1.1.84 归档验收
 
+## 修改源码后构建和回退的验证
+
+开发入口见[开发构建说明](DEVELOPMENT.md)。以下均为隔离测试，未连接真实桌面会话或更改任何已发设备。未发布新版本。
+
+| 测试 | 结果与范围 |
+|---|---|
+| 重新克隆 `a8c93b0` | 在 WSL 工作区修改桌面文字阴影色并给面板源码加入临时标记。通过 GitHub 授权，复用按 Release 摘要校验的加密依赖 |
+| `dev`、`dev-ssd` | 生成 20 GiB TF、20 GiB SSD、3 GiB 配套 eMMC。逐项复核 SHA-256。只读挂载两份系统镜像，实际桌面和安装目录的 CSS 与源码逐字节一致，两处面板代码均包含测试标记 |
+| `dev-desktop`、`test` | 验签和篡改、版本倒退、重放、清单不符的拒绝路径通过。不同构建使用不同的临时测试公钥 |
+| 干净工作区 `bash build.sh tf` | 1.1.84 包仍与归档逐字节一致。原生产验签器拒绝开发签名 |
+| 1.1.84 的 ARM64 测试副本 | 在临时进程中使用本轮测试公钥。桌面安装、文件替换和恢复实际执行，模拟 HDMI、图形服务和重启。每轮核对 118 个文件的字节和权限，3 次安装后恢复、3 次启动故障自动回退全部通过 |
+| 原版 1.1.82 → 1.1.84 | 旧版公钥验证通过，安装成功。**回退不完整**。3 次模拟启动失败及 3 次安装后恢复都留下 5 个文件。新增验收检查会报告失败 |
+| 仅在隔离进程内模拟扩大旧版备份清单 | 13 项改为 18 项后，3 次模拟启动失败自动回退和 3 次安装后恢复均通过，每次对比 104 个文件的内容及权限。没有修改任一版本的签名包 |
+| 新增检查 | 含历史回退范围、测试身份和备份材料检查的 44 项测试通过。额外以旧版真实签名包复测，覆盖缺口被准确拒绝 |
+
+[本次 GitHub 整盘任务](https://github.com/miandui123/MINIAI-S900/actions/runs/52706031757)使用临时修改的桌面 CSS。工作流只保留校验清单，不公开或分发镜像。
+
+### 旧版回退范围
+
+在干净的 1.1.84 TF 镜像上创建临时覆盖层。使用原签名 1.1.82 包重建上一版桌面，用 1.1.84 内的 before 文件重建 5 个当时未纳入管理的集成文件。这个实验用于验证更新器行为，不能断言某台现场设备已出错。
+
+1.1.82 的更新器保存了 13 个受管文件。1.1.84 变更了 5 个额外路径，旧版原有检查没有覆盖它们。首次只看旧版备份范围的测试通过，扩大检查范围后发现以下文件回退不完整。
+
+- `/opt/m6-shell/bin/m6-switch`
+- `/opt/miniai-store/client.py`
+- `/opt/miniai-store/store_route.py`
+- `/opt/miniai-store/vendor_workspace.py`
+- `/opt/miniai-store/wps_store_launch.py`
+
+1.1.84 的更新器已覆盖这 5 个路径，但它只能保护从该版本出发的后续更新。不能替代旧版本在升级前的备份。仍使用 1.1.82 的设备需要先评估过渡升级或在维护窗口做完整备份，再安排升级。没有改写旧包、替换旧签名或向现场设备发送更新。
+
+使用两个已归档的正式包验证。前两条命令遇到上述覆盖缺口时应以非零状态退出。第三条只在测试进程中模拟扩大备份清单，不会修复现场设备。
+
+```bash
+python3 -IB ci/devcheck.py --field-pair "$legacy/S800-Desktop-v1.1.82-channel.json" "$legacy/S800-Desktop-v1.1.82.tar.gz" "$(dirname "$stock_image")/S800-Desktop-v1.1.84.tar.gz"
+sudo unshare -m -n --propagation private bash tests/arm_upgrade.sh "$stock_image" "$legacy" --field-pair
+sudo unshare -m -n --propagation private bash tests/arm_upgrade.sh "$stock_image" "$legacy" --simulate-extended-backup
+```
+
 ## GitHub 与本机构建复验
 
 本地命令及环境要求见[同事构建说明](ACTIONS.md)。请使用 `main`，历史标签 `v1.1.84` 留作初次归档。下表记录实际执行的代码版本。

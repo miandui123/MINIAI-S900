@@ -3,7 +3,6 @@ import gzip
 import io
 import json
 from pathlib import Path
-import re
 import shutil
 import sys
 import tarfile

@@ -2,6 +2,8 @@
 
 ## 第一次运行
 
+要测试自己修改的代码，请使用 [开发模式](DEVELOPMENT.md)。下文的旧版复现命令仍要求文件摘要与历史版本一致。
+
 使用 x86-64 Ubuntu 22.04 或 Windows 上的 WSL 2 Ubuntu 22.04，具备 sudo、loop 设备和独立挂载命名空间。建议至少 8 GiB 内存、40 GiB 可用空间。每多保留一套结果要另外留出对应空间。WSL 还需检查存放虚拟磁盘的 Windows 分区空间。
 
 安装 Git 和 GitHub CLI 后，在 Linux 终端运行以下命令。账号需有读取仓库和 Release、运行 Actions、读取该任务产物的权限。脚本不申请权限、不修改仓库成员。
@@ -10,13 +12,14 @@
 gh auth login
 gh repo clone miandui123/MINIAI-S900
 cd MINIAI-S900
-bash build.sh
+bash build.sh dev
 ```
 
 若已在 Windows 用 GitHub CLI 登录，WSL 可复用 `/mnt/c/Program Files/GitHub CLI/gh.exe` 的登录状态。可在 Windows 完成克隆后从 WSL 进入仓库，也可在 Linux 内安装 CLI。只配置 Git SSH 拉取权限时，还需使用具有 Actions 权限的账号登录。
 
 - 首次运行通过 Ubuntu 包管理器安装缺少的依赖。输入 sudo 密码时仅在自己的终端操作。
-- 默认生成 TF 候选镜像和桌面升级包。输出为 `~/MINIAI-S900-builds/tf-时间/out/`。
+- 上面的命令生成 TF 开发镜像和隔离测试包。输出为 `~/MINIAI-S900-builds/dev-时间/out/`。开发 SSD 配套盘可执行 `bash build.sh dev-ssd`。
+- 如果仅需复现 1.1.84 原始 TF 候选镜像和桌面升级包，使用干净检出执行 `bash build.sh`。输出为 `~/MINIAI-S900-builds/tf-时间/out/`。
 - 要生成配套的 SSD 与 eMMC 两个镜像，执行 `bash build.sh ssd`。
 - 只重建升级包执行 `bash build.sh desktop`，不下载整盘底包。
 - 要指定新输出目录，可执行 `bash build.sh tf /data/builds/tf-001`。脚本拒绝覆盖已有目录。
@@ -63,4 +66,4 @@ python3 -B ci/unseal.py ./sealed-download /安全目录/CI84.aes /data/new-outpu
 | GitHub 授权未通过 | 打开脚本输出的任务链接。维护人员检查工作流、默认分支及依赖密钥版本。不要发送任何私钥或令牌 |
 | 下载中断或缓存校验失败 | 确认网络后再次执行入口，脚本只重新获取缺失或损坏的分片 |
 | 磁盘或挂载失败 | 检查 WSL 2、Linux 分区与 Windows 宿主盘余量。避免在 WSL 1 或受限容器中运行 |
-| 修改代码后签名核验报错 | 历史归档有意锁定已签名的内容。新版本须走独立的签发和基线更新流程 |
+| 修改代码后签名核验报错 | 历史归档锁定已签名的内容。改用 `bash build.sh dev` 或 `bash build.sh dev-ssd` 生成开发版。客户版本需独立签发 |

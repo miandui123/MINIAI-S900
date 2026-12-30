@@ -7,6 +7,13 @@
 *.p12
 *.key
 *.key.*
+*.dpapi
+*.pk8
+*.pk8.enc
+*.aes
+RECOVERY-CODE*
+*.sealed
+*.partial
 *.img
 *.img.*
 *.iso

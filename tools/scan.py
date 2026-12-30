@@ -6,6 +6,7 @@ from pathlib import Path
 
 repo=Path(__file__).resolve().parents[1]
 blocked=re.compile(r'(?i)(?:^|/)(?:inputs|private|secrets|logs|node_modules|__pycache__|\.ssh|\.env(?:\..*)?|id_rsa|shadow|authorized_keys|unit\.local\.json)(?:/|$)|\.(?:jpe?g|png|webp|img|raw|iso|zst|zip|xz|gz|tar|7z|bin|key|p12|pfx|pem|apk|so(?:\.\d+)*|exe|db|sqlite|log|bak|pyc|o|pdf|docx?)$')
+recovery=re.compile(r'(?i)(?:^|/)RECOVERY-CODE[^/]*$|\.(?:dpapi|pk8(?:\.enc)?|aes|sealed|partial)$')
 patterns={
     'private key': r'-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----',
     'interactive credential':r'github_pat_[0-9A-Za-z_]{32,}|gh[pousr]_[\w-]{30,}|sk-[A-Za-z0-9_-]{24,}|AKIA[A-Z0-9]{16}|xox[baprs]-[\w-]{18,}',
@@ -49,7 +50,7 @@ def scan(records):
     rules={name:re.compile(exp) for name,exp in patterns.items()}
     for path,b in records:
         count+=1
-        if blocked.search(path) or len(b)>3500000 or b'\0' in b:
+        if blocked.search(path) or recovery.search(path) or len(b)>3500000 or b'\0' in b:
             hits+=1
             print(path,'blocked path, binary or oversize')
             continue
