@@ -56,7 +56,7 @@ class Redirect(urllib.request.HTTPRedirectHandler):
         return super().redirect_request(req,fp,code,msg,headers,newurl)
 
 
-def request(token,path,*,binary=False,data=None,cap=2**24):
+def request(token,path,*,binary=False,data=None,cap=2**24,sink=None):
     body=None if data is None else json.dumps(data).encode('utf8')
     if not path.startswith('/'):
         raise ValueError('Expected repository API path')
@@ -70,6 +70,19 @@ def request(token,path,*,binary=False,data=None,cap=2**24):
             req.add_header('Content-Type','application/json')
         try:
             with urllib.request.build_opener(Redirect()).open(req,timeout=180) as res:
+                if sink is not None:
+                    sink.seek(0)
+                    sink.truncate()
+                    h=hashlib.sha256()
+                    while block:=res.read(512*1024):
+                        if sink.tell()+len(block)>cap:
+                            raise ValueError('Oversize release attachment')
+                        sink.write(block)
+                        h.update(block)
+                    if sink.tell()==cap:
+                        return h.hexdigest()
+                    reason='truncated download'
+                    continue
                 raw=res.read(cap+1)
             if len(raw)>cap:
                 raise ValueError('Response too large')
@@ -139,21 +152,32 @@ def populate(token,folder,entries):
     if missing:
         raise RuntimeError('GitHub 依赖分片未齐全，缺少 '+str(len(missing))+' 个')
     def download(e):
+        if cached(e,folder):
+            return e['size']
         name=e['name']
-        blob=request(token,'/releases/assets/'+str(assets[name]),binary=True,cap=e['size'])
-        if hashlib.sha256(blob).hexdigest()!=e['sha256']:
-            raise ValueError('Invalid download: '+name)
         path=folder/name
         temp=path.with_suffix('.'+secrets.token_hex(8)+'.partial')
-        with temp.open('xb') as f:
-            f.write(blob)
-        temp.replace(path)
-    print('正在从 GitHub 获取加密依赖，需下载 %d 个文件'%len(pending),flush=True)
-    with ThreadPoolExecutor(max_workers=6) as pool:
+        try:
+            with temp.open('xb') as f:
+                digest=request(token,'/releases/assets/'+str(assets[name]),cap=e['size'],sink=f)
+            if digest!=e['sha256']:
+                raise ValueError('Invalid download: '+name)
+            temp.replace(path)
+        finally:
+            temp.unlink(missing_ok=True)
+        return e['size']
+    total=sum(e['size'] for e in pending)
+    completed=0
+    started=time.monotonic()
+    workers=max(1,min(24,int(os.environ.get('MINIAI_JOBS','18'))))
+    print('从 GitHub 下载 %d 个文件，共 %.1f MiB'%(len(pending),total/2**20),flush=True)
+    with ThreadPoolExecutor(max_workers=workers) as pool:
         for count, task in enumerate(as_completed([pool.submit(download,e) for e in pending]),1):
-            task.result()
-            if count%10==0 or count==len(pending):
-                print('已校验 %d/%d'%(count,len(pending)),flush=True)
+            completed+=task.result()
+            if count%4==0 or count==len(pending):
+                elapsed=max(0.001,time.monotonic()-started)
+                print('已校验 %d/%d · %.1f%% · %.1f MiB/s'%(count,len(pending),
+                      100*completed/total,completed/elapsed/2**20),flush=True)
 
 
 def main(target,work,cache):

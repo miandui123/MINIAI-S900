@@ -1,5 +1,7 @@
 # 构建与复核
 
+本文供维护人员在已有离线材料时复核历史基线和原机差异。首次从 GitHub 克隆请使用 [build.sh 本机构建](ACTIONS.md)，无需 SSH 连接或采集任何设备。
+
 使用 Linux 或 WSL 2，在设备以外的环境构建。验证环境为 Ubuntu 22.04、Python 3.10、python3-cryptography、git、gcc-aarch64-linux-gnu、libc6-dev-arm64-cross、python3-gi、qemu-user-static、e2fsprogs 和 util-linux。正常的代码构建与单元测试不需要 root。TF 副本的挂载和隔离测试需要在专用 Linux 构建环境运行。
 
 ## 先准备仓库外的输入

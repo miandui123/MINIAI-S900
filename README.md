@@ -1,5 +1,28 @@
 # MINIAI-S900
 
+## 同事首次构建
+
+在 x86-64 Ubuntu 22.04 或 WSL 2 的 Ubuntu 中，用可访问私有仓库并运行 Actions 的账号登录 GitHub CLI。建议预留 40 GiB。首次运行会用 sudo 安装缺少的构建工具，下载约 5.3 GiB 的加密依赖。已有代码时直接执行最后一行。
+
+```bash
+gh auth login
+gh repo clone miandui123/MINIAI-S900
+cd MINIAI-S900
+bash build.sh
+```
+
+| 需要的文件 | 本地命令 |
+|---|---|
+| 通用 TF 卡镜像、桌面升级包 | `bash build.sh` |
+| 配套 SSD 系统盘、eMMC 引导盘及升级包 | `bash build.sh ssd` |
+| 仅重建桌面升级包 | `bash build.sh desktop` |
+
+可用第二个参数指定仓库外的新目录。默认结果在 `~/MINIAI-S900-builds/目标-时间/out/`，同时写入 SHA256SUMS。脚本只生成文件，不会自动写卡。详见[同事构建和验收](docs/ACTIONS.md)。
+
+从当前 `main` 分支构建。历史标签 `v1.1.84` 是归档时的代码，未包含后续的自动下载工具。本地构建需联网访问 GitHub，无需连接开发电脑、样机、NAS 或公司内网。镜像为待实机验收的候选版本。
+
+## 版本基线
+
 行胜数字桌面系统 1.1.84 的私有维护工程。基线取自 19 号 SSD 桌面、配套 eMMC 引导脚本和完成首次初始化之前的 TF 测试底包。内部路径保留已有组件名，以兼容更新签名和应用安装记录。
 
 ## 能从这里构建什么
@@ -25,7 +48,7 @@
 
 查找改动时先看 [路径映射](config/overlay.json)。相同内容只保存一份源码，例如正式桌面的主程序位于 [shell.py](desktop/signed/payload/shell.py)。
 
-- [构建与复核](docs/BUILD.md)
+- [离线维护与历史基线复核](docs/BUILD.md)
 - [本次验证记录](docs/VALIDATION.md)
 
 ## 分支与交付
