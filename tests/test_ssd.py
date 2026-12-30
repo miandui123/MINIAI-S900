@@ -9,6 +9,9 @@ import unittest
 boot=Path(__file__).resolve().parents[1]/'boot/emmc/usr/libexec/miniai-nvme-boot'
 
 class SSDTests(unittest.TestCase):
+    def source(self):
+        return boot.read_text()
+
     def setUp(self):
         temp=tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
@@ -26,7 +29,7 @@ class SSDTests(unittest.TestCase):
             (self.root/name).write_text(data)
         drive=hashlib.sha256(b'sample').hexdigest()
         (self.ctrl/'targets').write_text(f'drive={drive}\nro_id=p1\nrw_id=p2\nopt_id=p3\n')
-        s=boot.read_text()
+        s=self.source()
         for old,new in {
             'ctl=/etc/miniai-nvme':'ctl=./ctrl','lo=/mnt/.mn-ro':'lo=./lo','rw=/mnt/.mn-rw':'rw=./rw',
             'next=/mnt/.mn-system':'next=./next','/dev/kmsg':'./messages','/proc/cmdline':'./cmdline',
@@ -75,3 +78,45 @@ fake_handover() { touch ./handover; }
         (self.root/'next/opt/.miniai-nvme-id').write_text('other')
         self.assertFalse(self.attempt(1))
         self.assertEqual((self.ctrl/'last-failure').read_text().strip(),'application identity')
+
+
+class FactoryPairTests(SSDTests):
+    def source(self):
+        import sys
+        sys.path.insert(0,str(boot.parents[4]/'ci'))
+        import pair
+        return pair.boot_script().decode()
+
+    def factory(self):
+        (self.ctrl/'targets').write_text('drive=new\nro_id=p1\nrw_id=p2\nopt_id=p3\n')
+        (self.ctrl/'factory').touch()
+
+    def test_bind_once(self):
+        self.factory()
+        self.assertTrue(self.attempt(0))
+        self.assertFalse((self.ctrl/'factory').exists())
+        self.assertIn(hashlib.sha256(b'sample').hexdigest(),(self.ctrl/'targets').read_text())
+        (self.ctrl/'attempt').unlink()
+        (self.root/'handover').unlink()
+        self.assertTrue(self.attempt(0))
+        (self.ctrl/'attempt').unlink()
+        (self.root/'handover').unlink()
+        (self.root/'serial').write_text('different')
+        self.assertFalse(self.attempt(1))
+
+    def test_wrong_volumes_never_bind(self):
+        self.factory()
+        (self.root/'next/etc/miniai-nvme-id').write_text('other')
+        self.assertFalse(self.attempt(1))
+        self.assertTrue((self.ctrl/'factory').exists())
+        self.assertIn('drive=new',(self.ctrl/'targets').read_text())
+
+    def test_no_serial(self):
+        self.factory()
+        (self.root/'serial').write_text('')
+        self.assertFalse(self.attempt(1))
+
+    def test_no_factory_permission(self):
+        self.factory()
+        (self.ctrl/'factory').unlink()
+        self.assertFalse(self.attempt(1))

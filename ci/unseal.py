@@ -27,7 +27,15 @@ def read_index(folder, key):
 
 
 def restore(folder, dest, key):
-    import zstandard
+    try:
+        import zstandard
+    except ModuleNotFoundError:
+        import subprocess
+        def unpack(data):
+            return subprocess.run(['zstd','-qdc'],input=data,stdout=subprocess.PIPE,check=True).stdout
+    else:
+        def unpack(data):
+            return zstandard.ZstdDecompressor().decompress(data,max_output_size=BLOCK)
     index = read_index(folder,key)
     dest.mkdir(mode=0o700, parents=True, exist_ok=False)
     for medium, info in index['images'].items():
@@ -48,7 +56,7 @@ def restore(folder, dest, key):
                         h.update(prefix)
                         h.update(raw)
                         data=decrypt(key, "%s/%s/%d"%(index["label"],medium,i),raw)
-                        block=zstandard.ZstdDecompressor().decompress(data,max_output_size=BLOCK)
+                        block=unpack(data)
                         if len(block)!=BLOCK:
                             raise ValueError("Unexpected block length")
                         digest.update(block)

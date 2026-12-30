@@ -13,7 +13,6 @@ import time
 from urllib.parse import urlsplit
 
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
-import requests
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -26,6 +25,7 @@ INDEX = json.loads((ROOT / "ci/inputs-84.json").read_bytes())
 
 
 def api(path, token, binary=False):
+    import requests
     headers = {"Authorization": "Bearer " + token, "Accept": "application/octet-stream" if binary else "application/vnd.github+json"}
     for delay in (0, 2, 5, 10, 20):
         time.sleep(delay)

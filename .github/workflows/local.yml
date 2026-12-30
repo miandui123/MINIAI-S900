@@ -1,0 +1,36 @@
+name: MINIAI-S900 · 本机构建授权
+run-name: local-${{ inputs.request }}
+on:
+  workflow_dispatch:
+    inputs:
+      request:
+        description: 由 build.sh 生成的随机请求号
+        required: true
+        type: string
+      recipient:
+        description: 本次构建的临时公钥，勿填私钥
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  permit:
+    if: github.repository == 'miandui123/MINIAI-S900' && github.ref == 'refs/heads/main' && github.event.repository.private
+    runs-on: ubuntu-22.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: 仅授权这份本地构建依赖
+        env:
+          MINIAI_KEY: ${{ secrets.MINIAI_INPUTS_84 }}
+          RECIPIENT: ${{ inputs.recipient }}
+          REQUEST: ${{ inputs.request }}
+        run: /usr/bin/python3 -IB ci/permit.py "$RUNNER_TEMP/permit.bin"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          path: ${{ runner.temp }}/permit.bin
+          name: sealed-permit
+          retention-days: 1
+          if-no-files-found: error
