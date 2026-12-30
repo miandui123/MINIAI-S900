@@ -56,3 +56,5 @@ node_modules/
 **/home/
 **/shadow
 **/authorized_keys
+r2-root.hash
+.miniai-r2

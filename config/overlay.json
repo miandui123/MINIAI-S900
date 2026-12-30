@@ -1258,7 +1258,7 @@
     },
     "host/usr/libexec/miniai-identity.py": {
       "mode": 493,
-      "sha256": "b4b2e00e4f1789cde38322db98e0b18b03c610773f7911f9c03e31d7fe19e037",
+      "sha256": "d096e110643f12fb5786317d8f3c1e61f6c90f8d01ee5cf06bb91f5aa5a38c24",
       "source": "image/tf/host/usr/libexec/miniai-identity.py"
     },
     "host/usr/libexec/miniai-unit": {

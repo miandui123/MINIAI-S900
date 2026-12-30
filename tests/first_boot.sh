@@ -23,29 +23,34 @@ def arm(args,*a,**kw):
     return orig(['/arm-test',*args],*a,**kw)
 sp.Popen=arm
 u=runpy.run_path('/usr/libexec/miniai-identity.py')['Unit'](P('/'))
-assert u.fields()[2][1]==b"!" and u.claim_required() and u.initialize() and u.claim_required()
+preset=u.preset_value()
+assert u.fields()[2][1]==b"!" and u.initialize() and not u.claim_required()
+assert u.fields()[2][1]==preset and not u.preset.exists() and not (u.state/'claim').exists()
 r=P('/opt/m6-desktop/system')
 def ids():
     dirs=[P('/'),r]+[r/'opt'/n/'runtime' for n in ['s800-office','s800-workstation','workbuddy','s800-chatgpt','sogou']]
     return [(p/'etc/machine-id').read_text().strip() for p in dirs]+[u.names.read_text().strip()]
 orig_ids=ids()
 assert len(set(orig_ids))==8
-assert not u.initialize() and ids()==orig_ids and u.claim_required()
-old=u.fields()[2][1]
-assert old.startswith(b'$6$')
+assert not u.initialize() and ids()==orig_ids and not u.claim_required()
 life=runpy.run_path('/usr/libexec/s800-life.py')
 cmd=life['dispatch']
-try:cmd(dict(op='setup',name='MINIAI',new=''))
+life['publish'](life['current']())
+assert json.loads(life['PROFILE'].read_bytes())['router_setup'] is False
+try:cmd(dict(op='router_setup',secret=secrets.token_urlsafe(16)))
 except ValueError:pass
-else:raise AssertionError('expected the first-use password check')
-assert u.claim_required()
-cmd(dict(op='router_setup',secret=secrets.token_urlsafe(16)))
-assert not u.claim_required() and old!=u.fields()[2][1] and not u.initialize()
-assert ids()==orig_ids
+else:raise AssertionError('R2 must refuse the legacy password claim')
+assert u.fields()[2][1]==preset
 cmd(dict(op='setup',name='MINIAI',new=''))
 assert not life['current']()['first'] and ids()==orig_ids
+new=sp.run(['/usr/bin/openssl','passwd','-6','-stdin'],input=secrets.token_urlsafe(16).encode()+b'\n',
+           stdout=sp.PIPE,check=True).stdout.strip()
+assert new.startswith(b'$6$') and new!=preset
+u.change(preset,new)
+assert not u.initialize() and u.fields()[2][1]==new and not u.claim_required()
+assert ids()==orig_ids
 assert "option enable '0'" in P('/etc/config/dropbear').read_text()
-print('Initial setup, credential claim and ID persistence passed')
+print('R2: preset verified, no router prompt, local setup OK, changed password preserved, SSH disabled')
 PY
     unset PYTHONHOME
 done

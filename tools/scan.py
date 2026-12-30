@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 repo=Path(__file__).resolve().parents[1]
-blocked=re.compile(r'(?i)(?:^|/)(?:inputs|private|secrets|logs|node_modules|__pycache__|\.ssh|\.env(?:\..*)?|id_rsa|shadow|authorized_keys|unit\.local\.json)(?:/|$)|\.(?:jpe?g|png|webp|img|raw|iso|zst|zip|xz|gz|tar|7z|bin|key|p12|pfx|pem|apk|so(?:\.\d+)*|exe|db|sqlite|log|bak|pyc|o|pdf|docx?)$')
+blocked=re.compile(r'(?i)(?:^|/)(?:inputs|private|secrets|logs|node_modules|__pycache__|\.ssh|\.env(?:\..*)?|id_rsa|shadow|authorized_keys|unit\.local\.json|r2-root\.hash|\.miniai-r2)(?:/|$)|\.(?:jpe?g|png|webp|img|raw|iso|zst|zip|xz|gz|tar|7z|bin|key|p12|pfx|pem|apk|so(?:\.\d+)*|exe|db|sqlite|log|bak|pyc|o|pdf|docx?)$')
 recovery=re.compile(r'(?i)(?:^|/)RECOVERY-CODE[^/]*$|\.(?:dpapi|pk8(?:\.enc)?|aes|sealed|partial)$')
 patterns={
     'private key': r'-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----',

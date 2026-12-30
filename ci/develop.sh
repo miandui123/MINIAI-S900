@@ -15,9 +15,9 @@ if [[ $target == desktop ]]; then
 else
     bash ci/make-image.sh "$target" "$work" --development
     grep -Fxq "$target" "$work/check-passed"
-    mv -n -- "$work/verify.img.building" "$work/out/MINIAI-S900-DEV-$target.img"
+    mv -n -- "$work/verify.img.building" "$work/out/MINIAI-S900-DEV-$target-R2.img"
     if [[ $target == ssd ]]; then
-        mv -n -- "$work/emmc.img.building" "$work/out/MINIAI-S900-DEV-emmc.img"
+        mv -n -- "$work/emmc.img.building" "$work/out/MINIAI-S900-DEV-emmc-R2.img"
     fi
 fi
 echo "开发测试完成。DEV 文件仅用于隔离测试，不能发布到客户更新通道。"

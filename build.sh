@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Local builds use GitHub for the encrypted dependencies, never for disk writes.
+# Use external R2 inputs or private GitHub dependencies. Never write a physical disk.
 set -euo pipefail
 umask 077
 usage(){ echo 'bash build.sh [dev|dev-ssd|dev-desktop|test|tf|ssd|desktop] [新的输出目录]'; }
@@ -13,7 +13,12 @@ case "$request" in
         case "$request" in dev) target=tf;; dev-ssd) target=ssd;; *) target=desktop;; esac ;;
     *) usage; exit 2 ;;
 esac
-[[ $# -le 2 && "$(uname -sm)" == "Linux x86_64" ]] || { echo '需要 x86-64 Linux 或 WSL 2。'; exit 2; }
+[[ $# -le 2 ]] || { usage; exit 2; }
+case "$(uname -sm)" in
+    "Linux x86_64") compiler=(gcc-aarch64-linux-gnu libc6-dev-arm64-cross) ;;
+    "Linux aarch64") compiler=(gcc libc6-dev) ;;
+    *) echo '需要 x86-64 或 ARM64 Linux。' >&2; exit 2 ;;
+esac
 dest=$(realpath -m -- "${2:-$HOME/MINIAI-S900-builds/$request-$(date +%Y%m%d-%H%M%S)}")
 cache=$(realpath -m -- "${MINIAI_CACHE:-${XDG_CACHE_HOME:-$HOME/.cache}/miniai-s900}")
 cd "$(dirname "$0")"
@@ -21,8 +26,16 @@ if [[ -e $dest || -L $dest || "$dest/" == "$PWD/"* || "$cache/" == "$PWD/"* ]]; 
     echo '请选择仓库以外的新输出目录，缓存也须在仓库外。' >&2
     exit 2
 fi
-if ! command -v gh >/dev/null && ! command -v gh.exe >/dev/null && [[ ! -x '/mnt/c/Program Files/GitHub CLI/gh.exe' && -z ${GH_TOKEN:-} && -z ${GITHUB_TOKEN:-} ]]; then
-    echo '请先安装 GitHub CLI 并运行 gh auth login，再重试。' >&2
+if [[ $target != desktop && -z ${MINIAI_OFFLINE_TF:-} && -z ${MINIAI_PERMIT_DIR:-} && -d $HOME/.config/miniai-s900/inputs ]]; then
+    MINIAI_OFFLINE_TF=$HOME/.config/miniai-s900/inputs
+fi
+if [[ -n ${MINIAI_OFFLINE_TF:-} ]]; then
+    [[ $target != desktop && -z ${MINIAI_PERMIT_DIR:-} ]] || {
+        echo '离线底包仅用于 TF 或 SSD 整盘构建，不能同时指定在线授权。' >&2; exit 2
+    }
+    export MINIAI_OFFLINE_TF
+elif [[ -z ${MINIAI_PERMIT_DIR:-} ]] && ! command -v gh >/dev/null && ! command -v gh.exe >/dev/null && [[ ! -x '/mnt/c/Program Files/GitHub CLI/gh.exe' && -z ${GH_TOKEN:-} && -z ${GITHUB_TOKEN:-} ]]; then
+    echo '公开仓库整盘构建请按 docs/R2.md 准备离线材料。私有授权模式请先运行 gh auth login。' >&2
     exit 2
 fi
 export PATH="/usr/sbin:/usr/bin:/sbin:/bin:$PATH"
@@ -38,7 +51,7 @@ if [[ $target != desktop ]]; then
         exit 1
     fi
 fi
-deps=(python3 python3-cryptography python3-gi gcc-aarch64-linux-gnu libc6-dev-arm64-cross qemu-user-static zstd util-linux e2fsprogs fdisk ca-certificates)
+deps=(python3 python3-cryptography python3-gi "${compiler[@]}" qemu-user-static zstd util-linux e2fsprogs fdisk ca-certificates)
 missing=()
 if ((${#options[@]})); then deps+=(libsodium23); fi
 for pkg in "${deps[@]}"; do
@@ -55,7 +68,7 @@ fi
 echo "本机构建目标 $request，输出目录 $dest"
 python3 -IB tools/scan.py
 python3 -IB ci/local.py "$target" "$dest" "$cache" "${options[@]}"
-unset GH_TOKEN GITHUB_TOKEN
+unset GH_TOKEN GITHUB_TOKEN MINIAI_PERMIT_DIR MINIAI_OFFLINE_TF MINIAI_R2_HASH MINIAI_R2_HASH_FILE
 if ((${#options[@]})); then
     bash ci/develop.sh "$target" "$dest"
 elif [[ "$target" == desktop ]]; then
@@ -63,9 +76,9 @@ elif [[ "$target" == desktop ]]; then
 else
     bash ci/make-image.sh "$target" "$dest"
     grep -Fxq "$target" "$dest/check-passed"
-    mv -n -- "$dest/verify.img.building" "$dest/out/MINIAI-S900-1.1.84-$target.img"
+    mv -n -- "$dest/verify.img.building" "$dest/out/MINIAI-S900-1.1.84-$target-R2.img"
     if [[ "$target" == ssd ]]; then
-        mv -n -- "$dest/emmc.img.building" "$dest/out/MINIAI-S900-1.1.84-emmc.img"
+        mv -n -- "$dest/emmc.img.building" "$dest/out/MINIAI-S900-1.1.84-emmc-R2.img"
     fi
 fi
 cd "$dest/out"

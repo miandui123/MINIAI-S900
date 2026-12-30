@@ -1,5 +1,7 @@
 # 在本地构建修改后的系统
 
+> 公开仓库的 TF、SSD 整盘请按 [R2 说明](R2.md) 准备离线材料，开发目标可选 dev 或 dev-ssd。以下 GitHub 授权和单独桌面构建步骤仅适用于私有授权环境。
+
 在 Ubuntu 22.04 x86-64 或 WSL 2 Ubuntu 里安装 Git 和 GitHub CLI，使用有私有库访问和 Actions 运行权限的账号。构建整盘需要 sudo、loop 和独立挂载命名空间。建议在 Linux 文件系统保留 40 GiB 可用空间，两套整盘同时保留建议至少 60 GiB。
 
 ```bash
@@ -15,8 +17,8 @@ bash build.sh test
 |---|---|---|
 | 先检查桌面包、升级和回退 | `bash build.sh test` | DEV 桌面包、测试清单、校验文件 |
 | 只构建测试桌面包 | `bash build.sh dev-desktop` | 和 test 相同，包含回退验证 |
-| TF 测试镜像 | `bash build.sh dev` | MINIAI-S900-DEV-tf.img |
-| SSD 和引导盘 | `bash build.sh dev-ssd` | MINIAI-S900-DEV-ssd.img 和 MINIAI-S900-DEV-emmc.img，必须成套使用 |
+| TF 测试镜像 | `bash build.sh dev` | MINIAI-S900-DEV-tf-R2.img |
+| SSD 和引导盘 | `bash build.sh dev-ssd` | MINIAI-S900-DEV-ssd-R2.img 和 MINIAI-S900-DEV-emmc-R2.img，必须成套使用 |
 
 默认目标为 `~/MINIAI-S900-builds/命令名-时间/out/`。可指定尚不存在的目录，例如 `bash build.sh dev "$HOME/builds/try-001"`。进入对应 out 目录执行 `sha256sum -c SHA256SUMS`。不会自动写盘。
 

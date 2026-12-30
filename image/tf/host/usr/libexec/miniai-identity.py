@@ -1,6 +1,6 @@
 """Run on the local unit only. No listener. State is committed before services start."""
 from pathlib import Path
-import os,sys,secrets,hashlib,json,stat,re,subprocess,fcntl,tempfile,contextlib
+import os,sys,secrets,stat,re,fcntl,tempfile,contextlib
 
 def ensure(flag):
     if not flag:raise RuntimeError("factory state unavailable")
@@ -21,17 +21,6 @@ def atomic(p,data,mode=0o600):
     finally:
         Path(tmp).unlink(missing_ok=True)
 
-def encode(secret):
-    # No cleartext in process arguments, files, system logs or return values.
-    ensure(type(secret)==str and re.fullmatch('[!-~]{8,64}',secret))
-    result=subprocess.run(['/usr/bin/openssl','passwd','-6','-stdin'],input=secret.encode('ascii')+b'\n',
-             stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,env={'PATH':'/usr/bin:/bin','LANG':'C'},timeout=12,check=True)
-    s=result.stdout.strip()
-    ensure(re.fullmatch(rb'\$6\$[a-zA-Z0-9./]{1,16}\$[a-zA-Z0-9./]{86}',s))
-    return s
-
-def fingerprint(value):return hashlib.sha256(value).hexdigest()
-
 class Unit:
     def __init__(self,root):
         self.root=root
@@ -40,7 +29,7 @@ class Unit:
         self.shadow=self.etc/'shadow'
         self.r=root/'opt/m6-desktop/system'
         self.stamp=self.state/'initialized'
-        self.pending=self.state/'claim'
+        self.preset=root/'opt/.miniai-r2'
         self.names=self.state/'hostname'
     @contextlib.contextmanager
     def lock(self):
@@ -89,41 +78,36 @@ class Unit:
                 ensure(db.read_text().strip()==mid and db.resolve()==db)
         return self.token(self.names,r'MINIAI-S900-[0-9A-F]{12}',lambda:'MINIAI-S900-'+secrets.token_hex(6).upper(),0o600)
     def claim_required(self):
-        if not self.stamp.is_file():return True
-        if not self.pending.exists():return False
-        ensure(self.pending.resolve()==self.pending)
-        return self.pending.read_text().strip()==fingerprint(self.fields()[2][1])
+        # Block setup until provisioning completes. There is no interactive claim in R2.
+        return not self.stamp.is_file()
+    def preset_value(self):
+        p=self.preset
+        st=p.lstat()
+        ensure(stat.S_ISREG(st.st_mode) and st.st_uid==0 and st.st_nlink==1
+               and stat.S_IMODE(st.st_mode)==0o600 and st.st_size<=128 and p.resolve()==p)
+        value=p.read_bytes().rstrip(b'\n')
+        ensure(re.fullmatch(rb'\$6\$[a-zA-Z0-9./]{1,16}\$[a-zA-Z0-9./]{86}',value))
+        return value
     def initialize(self):
         with self.lock():
-            if self.stamp.is_file():
-                self.complete_claim()
-                return False
-            self.ids()
-            previous=self.fields()[2][1]
-            if previous==b'!':
-                ph=encode(secrets.token_urlsafe(32))
-                atomic(self.pending,(fingerprint(ph)+'\n').encode())
-                self.change(previous,ph)
-            else:
-                ensure(self.pending.is_file() and self.pending.read_text().strip()==fingerprint(previous))
-            ensure(self.fields()[2][1].startswith(b'$6$'))
-            atomic(self.stamp,b'1\n')
-            return True
-    def complete_claim(self):
-        if self.pending.exists() and not self.claim_required():
-            ensure(self.fields()[2][1] not in (b'!',b'*',b''))
-            self.pending.unlink()
-            syncdir(self.state)
+            fresh=not self.stamp.is_file()
+            if fresh:
+                value=self.preset_value()
+                self.ids()
+                previous=self.fields()[2][1]
+                if previous==b'!':
+                    self.change(previous,value)
+                else:
+                    # Resume only our own interrupted first boot.
+                    ensure(previous==value)
+                atomic(self.stamp,b'1\n')
+            # Once initialized, never replace a password changed by the owner.
+            if self.preset.exists():
+                self.preset.unlink()
+                syncdir(self.preset.parent)
+            return fresh
     def claim(self,secret):
-        if type(secret)!=str or not re.fullmatch('[!-~]{8,64}',secret):
-            raise ValueError('请输入 8 至 64 位英文、数字或符号')
-        with self.lock():
-            if not self.stamp.is_file() or not self.claim_required():raise ValueError('管理密码已设置')
-            previous=self.fields()[2][1]
-            ensure(self.pending.read_text().strip()==fingerprint(previous))
-            self.change(previous,encode(secret))
-            self.complete_claim()
-            ensure(not self.pending.exists())
+        raise ValueError('路由管理密码已预设')
 if __name__=='__main__':
     if not __debug__ or os.getuid()!=0 or len(sys.argv)!=1 or not os.path.ismount('/opt'):raise SystemExit(64)
     Unit(Path('/')).initialize()

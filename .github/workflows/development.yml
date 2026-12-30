@@ -43,6 +43,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           MINIAI_KEY: ${{ secrets.MINIAI_INPUTS_84 }}
+          MINIAI_R2_HASH: ${{ secrets.MINIAI_R2_HASH }}
         run: /usr/bin/python3 -IB ci/prepare.py "$TARGET" "$RUNNER_TEMP/dev" --development
       - name: 仅修改本次任务工作区
         if: inputs.sample_change

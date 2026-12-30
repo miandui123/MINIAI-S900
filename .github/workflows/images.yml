@@ -39,6 +39,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           MINIAI_KEY: ${{ secrets.MINIAI_INPUTS_84 }}
+          MINIAI_R2_HASH: ${{ secrets.MINIAI_R2_HASH }}
         run: /usr/bin/python3 -IB ci/prepare.py "$TARGET" "$RUNNER_TEMP/s900"
       - name: 构建、回读、模拟首启及扩容
         run: bash ci/make-image.sh "$TARGET" "$RUNNER_TEMP/s900"

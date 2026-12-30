@@ -1,6 +1,6 @@
 # 构建与复核
 
-本文供维护人员在已有离线材料时复核历史基线和原机差异。首次从 GitHub 克隆请使用 [build.sh 本机构建](ACTIONS.md)，无需 SSH 连接或采集任何设备。
+本文供维护人员在已有离线材料时复核历史基线和原机差异。首次从 GitHub 克隆请使用 [R2 本机构建](R2.md)，无需 SSH 连接或采集任何设备。
 
 使用 Linux 或 WSL 2，在设备以外的环境构建。验证环境为 Ubuntu 22.04、Python 3.10、python3-cryptography、git、gcc-aarch64-linux-gnu、libc6-dev-arm64-cross、python3-gi、qemu-user-static、e2fsprogs 和 util-linux。正常的代码构建与单元测试不需要 root。TF 副本的挂载和隔离测试需要在专用 Linux 构建环境运行。
 
@@ -16,7 +16,7 @@ mkdir -p "$work"/{inputs,verified}
 
 1. 沿用已留存的外部 `inputs` 目录，或按下节从授权的基线设备重新提取选择参数。选择文件只保存兼容逻辑所需的主机选择值与可选的原机 SSD 卷标识。
 2. 将已签名的正式升级包放到 `$work/verified/S800-Desktop-v1.1.84.tar.gz`。已有外部 `inputs/objects` 时可以省略 `--package` 参数。首次复现时构建器用已验证的升级包提供二进制依赖。
-3. 如需验证 TF，额外准备带首次设密向导的 1.1.84 通用底包，放到 `$work/verified/base.img`。程序核对文件长度和完整摘要。R2 采用另一套初始管理策略，不能混用。
+3. 如需验证 TF，额外准备带首次设密向导的 1.1.84 通用底包，放到 `$work/verified/base.img`。程序核对文件长度和完整摘要。构建时在该底包副本中安装 R2 策略，已生成的 R2 成品不能用作底包。
 
 ## 从授权设备刷新基线
 
@@ -47,15 +47,9 @@ python3 -B tools/compare.py "$work/code/ssd" "$work/verified/capture.tar"
 
 输出目录必须是新目录。只构建 TF 时使用 `--profile tf` 并跳过 SSD 比对。构建产物中含有设备选择值，须留在仓库外。输出的文件树用来比对与构建，不能直接覆盖正在运行的根目录。
 
-## 重建 TF 测试副本
+## 重建 TF 和 SSD 测试副本
 
-```bash
-python3 -IB image/copy_base.py "$work/verified/base.img" "$work/verify.img.building"
-sudo unshare -m --propagation private bash image/rebuild.sh \
-  "$work/verify.img.building" "$work/code/tf"
-```
-
-测试只允许使用常规文件。脚本检查底包摘要、重新写入目标代码、回读文件、检查三个 ext4 分区，并在临时覆盖层中运行首启和桌面测试。副本保留 `.building` 后缀，未经过实体机冷启动验收前不作为出厂文件发布。文件系统时间和日志会影响整盘摘要。
+按 [R2 说明](R2.md) 将本地选择文件、密码预设和已验证材料放在同一个私有目录。通过 `bash build.sh tf` 或 `bash build.sh ssd` 生成整盘，构建器会先校验输入，再安装、回读、检查文件系统并模拟首启。仅使用检查通过的 out 目录，禁止交付中间文件。文件系统时间和日志会影响整盘摘要。
 
 ## 入库检查
 

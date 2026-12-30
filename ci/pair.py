@@ -231,7 +231,12 @@ def verify_pair(ssd, boot, ids):
                 call('e2fsck','-fn',dev)
                 if disk==ssd:
                     check(call('blkid','-p','-s','UUID','-o','value',dev)==ids[i],'Volume UUID changed')
+    with part(ssd,2,True) as optdev, mounted(optdev,True) as opt:
+        import r2
+        preset=opt/'.miniai-r2'
+        check(preset.lstat().st_uid==0 and r2.read_private(preset)==r2.read_private(ssd.parent/'inputs'/r2.NAME),'SSD R2 mismatch')
     with part(boot,0,True) as emdev, mounted(emdev,True) as em:
+        check((em/'etc/shadow').read_bytes().startswith(b'root:!:') and not (em/'opt/.miniai-r2').exists(), 'Maintenance root must stay locked')
         control=em/'etc/miniai-nvme'
         check((control/'factory').is_file() and (control/'enabled').is_file(),'No initial binding flag')
         check((control/'targets').read_text().splitlines()==['drive=new','ro_id='+ids[0],'rw_id='+ids[1],'opt_id='+ids[2]],'Pair drift')

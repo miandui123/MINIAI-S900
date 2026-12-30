@@ -17,6 +17,7 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import build
+import r2
 
 REPO = "miandui123/MINIAI-S900"
 API = "https://api.github.com/repos/" + REPO
@@ -87,6 +88,7 @@ def reconstruct(target, work, fetch, *, development=False):
         print("Verified signed 1.1.84 input for isolated development", flush=True)
     if target == "desktop":
         return
+    r2.provision(inputs)
     selector = json.loads(fetch(INDEX["selector"]))
     if set(selector) != {"LEGACY_HOST"}:
         raise ValueError("Unexpected unit fields")

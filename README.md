@@ -1,32 +1,34 @@
 # MINIAI-S900
 
-## 修改代码后构建测试镜像
+## 默认构建 1.1.84 R2 免设路由密码版
 
-在 x86-64 Ubuntu 22.04 或 WSL 2 的 Ubuntu 中，用可访问私有仓库并运行 Actions 的账号登录 GitHub CLI。建议预留 40 GiB。首次运行会用 sudo 安装缺少的构建工具，下载约 5.3 GiB 的加密依赖。已有代码时直接执行最后一行。
+从 `main` 构建的 TF 和 SSD 配套版均预设路由器 root 密码。首启跳过路由设密，保留本地桌面账户创建。**无 eMMC 的同型板请选 TF 版**，需要支持 TF 启动并将卡识别为 `/dev/mmcblk0`。SSD 版必须配套 eMMC。
+
+公开仓库只提供源码。先按 [R2 构建说明](docs/R2.md) 一次性准备授权底包、原签名桌面包、本地选择文件和私有密码预设。材料放在 `~/.config/miniai-s900/inputs/` 后即可在 x86-64 或 [ARM64 Linux](docs/ARM64.md) 上运行以下命令。
 
 ```bash
-gh auth login
-gh repo clone miandui123/MINIAI-S900
+git clone https://github.com/miandui123/MINIAI-S900.git
 cd MINIAI-S900
-bash build.sh dev
+bash build.sh tf
+# 如需 SSD 和配套 eMMC，运行 bash build.sh ssd
 ```
 
 | 需要的文件 | 本地命令 |
 |---|---|
 | 按工作区源码生成 TF 测试镜像 | `bash build.sh dev` |
 | 按工作区源码生成 SSD 和配套 eMMC 测试镜像 | `bash build.sh dev-ssd` |
-| 验证桌面开发包和升级回退，不构建整盘 | `bash build.sh test` 或 `bash build.sh dev-desktop` |
-| 原版 1.1.84 的 TF、SSD 配套盘、桌面归档复现 | 分别用 `bash build.sh`、`bash build.sh ssd`、`bash build.sh desktop` |
+| 单独验证桌面开发包和升级回退（需私有授权） | `bash build.sh test` 或 `bash build.sh dev-desktop` |
+| 1.1.84 R2 的 TF、SSD 配套盘、原签名桌面归档（单独桌面目标需私有授权） | 分别用 `bash build.sh`、`bash build.sh ssd`、`bash build.sh desktop` |
 
-可用第二个参数指定仓库外的新目录。默认结果在 `~/MINIAI-S900-builds/目标-时间/out/`，同时写入 SHA256SUMS。脚本只生成文件，不会自动写卡。详见[同事构建和验收](docs/ACTIONS.md)。
+可用第二个参数指定仓库外的新目录。默认结果在 `~/MINIAI-S900-builds/目标-时间/out/`，同时写入 SHA256SUMS。脚本只生成文件，不会自动写卡。详见 [R2 使用与验收](docs/R2.md)。
 
 开发命令直接读取已映射的源码，未提交的修改也能测试。每次自动生成仅用于该次演练的临时身份，开发者不接触正式私钥。DEV 镜像只用于可重刷的测试机。不得交付、上架或混用客户更新通道。详见[开发范围、回读和回退测试](docs/DEVELOPMENT.md)。
 
-从当前 `main` 分支构建。历史标签 `v1.1.84` 是归档时的代码，未包含后续的自动下载工具。本地构建需联网访问 GitHub，无需连接开发电脑、样机、NAS 或公司内网。镜像为待实机验收的候选版本。
+从当前 `main` 分支构建。历史标签 `v1.1.84` 是归档时的代码，未包含后续的自动下载工具。公开状态下请使用离线整盘构建。[私有授权流程](docs/ACTIONS.md) 仅供符合条件的环境使用。镜像为待实机验收的候选版本。
 
 ## 版本基线
 
-行胜数字桌面系统 1.1.84 的私有维护工程。基线取自 19 号 SSD 桌面、配套 eMMC 引导脚本和完成首次初始化之前的 TF 测试底包。内部路径保留已有组件名，以兼容更新签名和应用安装记录。
+行胜数字桌面系统 1.1.84 的维护工程。基线取自 19 号 SSD 桌面、配套 eMMC 引导脚本和完成首次初始化之前的 TF 测试底包。内部路径保留已有组件名，以兼容更新签名和应用安装记录。
 
 ## 能从这里构建什么
 

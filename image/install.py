@@ -15,6 +15,10 @@ if not (host.is_mount() and (host/'opt').is_mount() and host==host.resolve()
         and not list((host/'etc/miniai-device').iterdir())
         and (host/'etc/shadow').read_bytes().startswith(b'root:!:')):
     raise RuntimeError('Refusing to operate outside the offline factory image')
+import sys
+sys.path.insert(0,str(repo/'tools'))
+import r2
+r2.install(args.layer,host,args.verify)
 plans=json.loads((repo/'config/overlay.json').read_bytes())
 todo={**plans['shared'],**plans['tf']}
 for name,entry in todo.items():
