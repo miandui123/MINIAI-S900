@@ -2,6 +2,7 @@
 import base64
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import hashlib
+import http.client
 import io
 import json
 import os
@@ -64,7 +65,7 @@ def request(token,path,*,binary=False,data=None,cap=2**24):
         time.sleep(delay)
         req=urllib.request.Request(API+path,data=body)
         req.add_unredirected_header('Authorization','Bearer '+token)
-        req.add_header('Accept','application/octet-stream' if binary else 'application/vnd.github+json')
+        req.add_header('Accept','application/octet-stream' if path.startswith('/releases/assets/') else 'application/vnd.github+json')
         if body:
             req.add_header('Content-Type','application/json')
         try:
@@ -75,9 +76,9 @@ def request(token,path,*,binary=False,data=None,cap=2**24):
             return raw if binary else (json.loads(raw) if raw else {})
         except urllib.error.HTTPError as e:
             reason='HTTP '+str(e.code)
-            if e.code in (401,403,404,422) and e.url.startswith(API):
+            if e.code in (401,403,404,415,422) and e.url.startswith(API):
                 break
-        except (OSError,urllib.error.URLError,EOFError):
+        except (OSError,urllib.error.URLError,EOFError,http.client.IncompleteRead):
             pass
     raise RuntimeError('GitHub '+reason+' '+path.split('?')[0]+'，请检查仓库权限与网络。')
 
