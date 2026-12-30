@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import subprocess
 import sys
 import time
 from urllib.parse import urlsplit
@@ -87,7 +88,6 @@ def reconstruct(target, work, fetch):
     if set(selector) != {"LEGACY_HOST"}:
         raise ValueError("Unexpected unit fields")
     (inputs / "unit.local.json").write_text(json.dumps(selector))
-    import zstandard
     if shutil.disk_usage(work).free < INDEX["bytes"] + 4 * 1024**3:
         raise RuntimeError("Insufficient temporary space")
     digest = hashlib.sha256()
@@ -98,9 +98,8 @@ def reconstruct(target, work, fetch):
     with base.open("xb") as f, ThreadPoolExecutor(max_workers=4) as pool:
         for i in range(0, len(parts), 4):
             for frame in pool.map(fetch, parts[i:i+4]):
-                if zstandard.frame_content_size(frame) != UNIT:
-                    raise ValueError("Invalid frame size")
-                block = zstandard.ZstdDecompressor().decompress(frame, max_output_size=UNIT)
+                block = subprocess.run(["zstd", "-qdc"], input=frame,
+                                       stdout=subprocess.PIPE, check=True).stdout
                 if len(block) != UNIT:
                     raise ValueError("Incomplete image block")
                 digest.update(block)

@@ -20,7 +20,8 @@ jobs:
           df -h "$RUNNER_TEMP"
           sudo unshare -m --propagation private bash -ec 'losetup -f; mount -t tmpfs -o size=8m tmpfs /mnt; umount /mnt'
           sudo apt-get -q update
-          sudo apt-get install -qy --no-install-recommends python3-cryptography python3-gi python3-requests python3-zstandard gcc-aarch64-linux-gnu libc6-dev-arm64-cross qemu-user-static
+          sudo apt-get install -qy --no-install-recommends python3-cryptography python3-gi python3-requests zstd gcc-aarch64-linux-gnu libc6-dev-arm64-cross qemu-user-static
+          sudo du -sh /usr/local/lib/android /usr/share/dotnet /usr/local/.ghcup /opt/ghc /opt/hostedtoolcache || true
           /usr/bin/python3 -IB tools/scan.py
       - name: 获取加密资源并重建签名包
         env:
