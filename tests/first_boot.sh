@@ -69,7 +69,11 @@ m=runpy.run_path(str(host/'usr/libexec/miniai-grow.py'))
 cfg=json.loads((host/'usr/share/miniai-card.json').read_bytes())
 def run(argv,**kw):
     return sp.run(['chroot',str(host),'/arm-test',*argv],stdout=sp.PIPE,stderr=sp.PIPE,check=True,timeout=60,**kw).stdout
-for n in [245452800,500000000]:
+profile=(host/'opt/.miniai-medium').read_text().strip()
+assert profile in ('NVME','SD')
+index=2 if profile=='NVME' else 9
+assert len(cfg['partitions'])==index+1
+for n in ([1000215216,1953525168] if profile=='NVME' else [245452800,500000000]):
     fake=host/'simulated-card'
     with fake.open('wb') as out,img.open('rb') as src:
         out.truncate(n*512)
@@ -77,7 +81,7 @@ for n in [245452800,500000000]:
         out.seek(img.stat().st_size-33*512);out.write(src.read())
     assert m['extend'](run,'/simulated-card',cfg,n)
     assert not m['extend'](run,'/simulated-card',cfg,n)
-    assert m['table'](run,'/simulated-card')['partitions'][9]['size']==m['capacity'](n)
+    assert m['table'](run,'/simulated-card')['partitions'][index]['size']==m['capacity'](n)
     print('ARM64 sfdisk expanded an isolated copy of this GPT',n,'sectors. Repeat preserved partition table.')
 try:m['capacity'](120000000)
 except RuntimeError:pass

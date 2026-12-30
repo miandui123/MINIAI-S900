@@ -1,0 +1,49 @@
+name: MINIAI-S900 · 整盘候选镜像
+on:
+  workflow_dispatch:
+    inputs:
+      medium:
+        description: 选择目标盘。SSD 包含配套 eMMC 引导镜像
+        required: true
+        default: tf
+        type: choice
+        options: [tf, ssd, both]
+permissions:
+  contents: read
+concurrency:
+  group: miniai-images
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.repository == 'miandui123/MINIAI-S900' && github.ref == 'refs/heads/main' && github.event.repository.private
+    strategy:
+      fail-fast: false
+      matrix:
+        target: ${{ fromJSON(inputs.medium == 'both' && '["tf","ssd"]' || inputs.medium == 'ssd' && '["ssd"]' || '["tf"]') }}
+    name: ${{ matrix.target }} · 构建和检查
+    permissions:
+      contents: write
+    runs-on: ubuntu-22.04
+    timeout-minutes: 55
+    env:
+      TARGET: ${{ matrix.target }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: 准备临时构建机
+        env:
+          RUNNER_ENVIRONMENT: ${{ runner.environment }}
+        run: bash ci/hosted.sh images
+      - name: 解密并核对底包
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MINIAI_KEY: ${{ secrets.MINIAI_INPUTS_84 }}
+        run: /usr/bin/python3 -IB ci/prepare.py "$TARGET" "$RUNNER_TEMP/s900"
+      - name: 构建、回读、模拟首启及扩容
+        run: bash ci/make-image.sh "$TARGET" "$RUNNER_TEMP/s900"
+      - name: 加密并保存到私有预发布区
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MINIAI_KEY: ${{ secrets.MINIAI_INPUTS_84 }}
+        run: /usr/bin/python3 -B ci/publish.py "$RUNNER_TEMP/s900" "$TARGET"
