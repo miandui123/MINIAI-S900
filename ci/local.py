@@ -35,11 +35,13 @@ def credential():
     for exe in options:
         if not exe or not Path(exe).is_file():
             continue
-        p=subprocess.run([exe,'auth','token','--hostname','github.com'],capture_output=True)
+        # WSL interop cannot start some Windows executables from an ext4 cwd.
+        wd='/mnt/c' if exe.lower().endswith('.exe') and Path('/mnt/c').is_dir() else None
+        p=subprocess.run([exe,'auth','token','--hostname','github.com'],capture_output=True,cwd=wd)
         if p.returncode==0 and p.stdout.strip():
             return p.stdout.decode().strip()
         # Older distribution packages lack the auth token command.
-        p=subprocess.run([exe,'config','get','oauth_token','--host','github.com'],capture_output=True)
+        p=subprocess.run([exe,'config','get','oauth_token','--host','github.com'],capture_output=True,cwd=wd)
         if p.returncode==0 and p.stdout.strip():
             return p.stdout.decode().strip()
     raise RuntimeError('请先用 gh auth login 登录可运行本仓库 Actions 的 GitHub 账号。')
